@@ -1,0 +1,5577 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0d12" />
+    <meta
+      name="description"
+      content="资产配置专题：从 3% 到 10% 的不同配置、场外候选基金池（费率/限购）、免费指数估值面板、如何买、何时买、构建与再平衡、胜率。教育性内容，不构成投资建议。"
+    />
+    <title>资产配置专题 · 从 3% 到 10% 的不同配置与买法</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --bg: #0a0d12;
+        --bg-2: #0d1117;
+        --surface: #11161e;
+        --surface-2: #161c26;
+        --line: rgba(244, 241, 232, 0.1);
+        --line-strong: rgba(244, 241, 232, 0.18);
+        --text: #f4f1e8;
+        --muted: #a6a8b1;
+        --muted-2: #6f727d;
+        --gold: #d9a441;
+        --gold-2: #f0c86b;
+        --green: #7fb77e;
+        --green-2: #a8d6a2;
+        --sky: #7dd3fc;
+        --coral: #ff7a45;
+        --violet: #c4b5fd;
+        --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+        --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong",
+          Georgia, "Times New Roman", serif;
+        --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(900px 600px at 85% -10%, rgba(217, 164, 65, 0.1), transparent 60%),
+          radial-gradient(800px 500px at -10% 25%, rgba(127, 183, 126, 0.06), transparent 60%),
+          var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      ::selection {
+        background: var(--gold);
+        color: #0a0d12;
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 44px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border: 1px solid rgba(217, 164, 65, 0.4);
+        border-radius: 9px;
+        background: rgba(217, 164, 65, 0.08);
+        color: var(--gold);
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+      }
+
+      .brand-text strong {
+        font-size: 13px;
+      }
+
+      .brand-text small {
+        margin-top: 2px;
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.14em;
+      }
+
+      .top-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 16px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 10px;
+      }
+
+      .top-links a:hover {
+        color: var(--gold);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: center;
+        gap: 44px;
+        padding: 68px 0 54px;
+      }
+
+      .eyebrow {
+        color: var(--gold);
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 16px 0 18px;
+        font-family: var(--serif);
+        font-size: clamp(38px, 5.4vw, 64px);
+        font-weight: 600;
+        letter-spacing: -0.045em;
+        line-height: 1.12;
+      }
+
+      h1 em {
+        color: var(--gold);
+        font-style: normal;
+      }
+
+      .lead {
+        max-width: 640px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.85;
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-top: 28px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+      }
+
+      .hero-stat strong {
+        display: block;
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 20px;
+        letter-spacing: -0.04em;
+      }
+
+      .hero-stat span {
+        display: block;
+        margin-top: 3px;
+        color: var(--muted-2);
+        font-size: 9px;
+      }
+
+      .hero-card {
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      }
+
+      .hero-card-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .hero-card-head strong {
+        font-size: 12px;
+      }
+
+      .hero-card-head span {
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 8px;
+      }
+
+      .risk-row {
+        display: grid;
+        grid-template-columns: 58px 1fr 36px;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 0;
+        border-bottom: 1px dashed var(--line);
+      }
+
+      .risk-row:last-child {
+        border-bottom: 0;
+      }
+
+      .risk-row span {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 9px;
+      }
+
+      .risk-track {
+        height: 5px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.07);
+      }
+
+      .risk-track i {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--green), var(--gold), var(--coral));
+      }
+
+      .risk-row strong {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 9px;
+        font-weight: 500;
+        text-align: right;
+      }
+
+      .risk-strip {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 8px;
+        padding: 15px 18px;
+        border: 1px solid rgba(255, 122, 69, 0.28);
+        border-radius: 14px;
+        background: rgba(255, 122, 69, 0.05);
+      }
+
+      .risk-strip strong {
+        flex-shrink: 0;
+        color: var(--coral);
+        font-family: var(--mono);
+        font-size: 9px;
+        letter-spacing: 0.1em;
+      }
+
+      .risk-strip p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.75;
+      }
+
+      section {
+        padding: 52px 0;
+        border-top: 1px solid var(--line);
+        scroll-margin-top: 20px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 28px;
+        margin-bottom: 26px;
+      }
+
+      .section-head h2 {
+        margin: 8px 0 0;
+        font-family: var(--serif);
+        font-size: clamp(27px, 3.6vw, 42px);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.2;
+      }
+
+      .section-head p {
+        max-width: 440px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      table {
+        width: 100%;
+        min-width: 860px;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+
+      th,
+      td {
+        padding: 13px 12px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      thead th {
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+      }
+
+      tbody tr {
+        cursor: pointer;
+        transition: background 0.2s ease;
+      }
+
+      tbody tr:hover {
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      tbody tr.is-selected {
+        background: rgba(217, 164, 65, 0.07);
+      }
+
+      tbody tr.is-selected td:first-child {
+        box-shadow: inset 3px 0 0 var(--gold);
+      }
+
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
+
+      td:first-child {
+        color: var(--text);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .target-tag {
+        display: inline-block;
+        margin-left: 6px;
+        padding: 2px 6px;
+        border: 1px solid rgba(255, 122, 69, 0.3);
+        border-radius: 999px;
+        color: var(--coral);
+        font-family: var(--mono);
+        font-size: 8px;
+        font-weight: 400;
+      }
+
+      .table-note {
+        margin-top: 12px;
+        color: var(--muted-2);
+        font-size: 10px;
+        line-height: 1.7;
+      }
+
+      .sim-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 14px;
+      }
+
+      .sim-card {
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+      }
+
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 18px;
+      }
+
+      .pill {
+        padding: 7px 11px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 10px;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .pill:hover {
+        border-color: var(--line-strong);
+        color: var(--text);
+      }
+
+      .pill.is-active {
+        border-color: var(--gold);
+        background: var(--gold);
+        color: #0a0d12;
+        font-weight: 700;
+      }
+
+      .sim-summary {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .sim-summary div {
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: rgba(0, 0, 0, 0.15);
+      }
+
+      .sim-summary span {
+        display: block;
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.04em;
+      }
+
+      .sim-summary strong {
+        display: block;
+        margin-top: 4px;
+        color: var(--gold);
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+
+      .alloc-bar {
+        display: flex;
+        height: 12px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .alloc-bar span {
+        display: block;
+        height: 100%;
+        transition: width 0.25s ease;
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 10px;
+      }
+
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: var(--muted);
+        font-size: 9px;
+      }
+
+      .legend i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+      }
+
+      .sim-good-bad {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .sim-good-bad div {
+        padding: 10px 12px;
+        border-radius: 11px;
+        font-size: 10px;
+        line-height: 1.65;
+      }
+
+      .sim-good-bad .good {
+        border: 1px solid rgba(127, 183, 126, 0.25);
+        background: rgba(127, 183, 126, 0.05);
+        color: var(--muted);
+      }
+
+      .sim-good-bad .bad {
+        border: 1px solid rgba(255, 122, 69, 0.25);
+        background: rgba(255, 122, 69, 0.05);
+        color: var(--muted);
+      }
+
+      .sim-good-bad strong {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--green);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.08em;
+      }
+
+      .sim-good-bad .bad strong {
+        color: var(--coral);
+      }
+
+      .amount-label {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .amount-label output {
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        height: 22px;
+        margin: 8px 0 14px;
+        accent-color: var(--gold);
+        cursor: pointer;
+      }
+
+      .breakdown {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .bd-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: rgba(0, 0, 0, 0.12);
+        font-size: 10px;
+      }
+
+      .bd-row span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--muted);
+      }
+
+      .bd-row i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+      }
+
+      .bd-row strong {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 500;
+      }
+
+      .barbell {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px dashed var(--line);
+      }
+
+      .barbell h3 {
+        margin: 0 0 8px;
+        font-size: 12px;
+      }
+
+      .barbell-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+
+      .barbell-head h3 {
+        margin: 0;
+      }
+
+      .bucket-controls {
+        margin: 8px 0 6px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: rgba(0, 0, 0, 0.12);
+      }
+
+      .bucket-controls .field {
+        margin-top: 8px;
+      }
+
+      .bucket-controls .field:first-child {
+        margin-top: 0;
+      }
+
+      .barbell ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .barbell li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 5px 0;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.6;
+      }
+
+      .barbell li strong {
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .barbell p {
+        margin: 8px 0 0;
+        color: var(--muted-2);
+        font-size: 9px;
+        line-height: 1.65;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+
+      .step {
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .step .num {
+        color: var(--gold);
+        font-family: var(--mono);
+        font-size: 10px;
+      }
+
+      .step h3 {
+        margin: 8px 0 5px;
+        font-size: 13px;
+      }
+
+      .step p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.7;
+      }
+
+      .asset-table {
+        min-width: 760px;
+      }
+
+      .asset-table td:first-child {
+        color: var(--text);
+      }
+
+      .asset-table td:nth-child(2) {
+        color: var(--gold);
+        font-family: var(--mono);
+        font-size: 9px;
+        white-space: nowrap;
+      }
+
+      .buy-order {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .buy-order span {
+        padding: 7px 11px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.025);
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .buy-order span b {
+        color: var(--gold);
+        font-family: var(--mono);
+        font-size: 9px;
+        margin-right: 4px;
+      }
+
+      .buy-order i {
+        color: var(--muted-2);
+        font-style: normal;
+      }
+
+      .callout {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-top: 14px;
+        padding: 13px 15px;
+        border: 1px solid rgba(217, 164, 65, 0.25);
+        border-radius: 12px;
+        background: rgba(217, 164, 65, 0.05);
+      }
+
+      .callout strong {
+        flex-shrink: 0;
+        color: var(--gold);
+        font-family: var(--mono);
+        font-size: 9px;
+        letter-spacing: 0.08em;
+      }
+
+      .callout p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.7;
+      }
+
+      .traffic-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .light {
+        padding: 17px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .light .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin-right: 6px;
+        border-radius: 50%;
+      }
+
+      .light.green .dot {
+        background: var(--green);
+        box-shadow: 0 0 10px rgba(127, 183, 126, 0.5);
+      }
+
+      .light.yellow .dot {
+        background: var(--gold);
+        box-shadow: 0 0 10px rgba(217, 164, 65, 0.5);
+      }
+
+      .light.red .dot {
+        background: var(--coral);
+        box-shadow: 0 0 10px rgba(255, 122, 69, 0.5);
+      }
+
+      .light h3 {
+        margin: 0 0 6px;
+        font-size: 13px;
+      }
+
+      .light p {
+        margin: 0 0 8px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.7;
+      }
+
+      .light strong {
+        display: block;
+        color: var(--text);
+        font-size: 10px;
+        line-height: 1.6;
+      }
+
+      .rule-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .rule {
+        padding: 13px 15px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .rule strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 11px;
+      }
+
+      .rule p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.7;
+      }
+
+      .win-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 14px;
+      }
+
+      .win-table {
+        min-width: 0;
+        font-size: 11px;
+      }
+
+      .win-table th,
+      .win-table td {
+        padding: 10px 9px;
+        text-align: center;
+      }
+
+      .win-table td:first-child,
+      .win-table th:first-child {
+        text-align: left;
+        white-space: nowrap;
+      }
+
+      .win-table td:first-child {
+        box-shadow: none !important;
+        cursor: default;
+      }
+
+      .win-table tbody tr {
+        cursor: default;
+      }
+
+      .win-table tbody tr:hover {
+        background: transparent;
+      }
+
+      .win-note {
+        margin-top: 10px;
+        color: var(--muted-2);
+        font-size: 9px;
+        line-height: 1.7;
+      }
+
+      .win-rules {
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .win-rules h3 {
+        margin: 0 0 8px;
+        font-size: 13px;
+      }
+
+      .win-rules ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .win-rules li {
+        position: relative;
+        padding: 5px 0 5px 16px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.65;
+      }
+
+      .win-rules li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--green);
+        font-family: var(--mono);
+        font-size: 9px;
+      }
+
+      .ips-card {
+        padding: 24px;
+        border: 1px solid rgba(217, 164, 65, 0.25);
+        border-radius: 18px;
+        background:
+          radial-gradient(400px 200px at 100% 0%, rgba(217, 164, 65, 0.08), transparent 70%),
+          var(--surface);
+      }
+
+      .ips-card h3 {
+        margin: 0 0 4px;
+        font-family: var(--serif);
+        font-size: 24px;
+        font-weight: 600;
+      }
+
+      .ips-card > p {
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .ips-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .ips-item {
+        padding: 11px 13px;
+        border: 1px dashed var(--line-strong);
+        border-radius: 10px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.7;
+      }
+
+      .ips-item b {
+        display: block;
+        margin-bottom: 2px;
+        color: var(--gold);
+        font-family: var(--mono);
+        font-size: 8px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+      }
+
+      .mistakes {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 40px;
+      }
+
+      .mistake {
+        display: flex;
+        gap: 11px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .mistake .x {
+        color: var(--coral);
+        font-family: var(--mono);
+        font-size: 13px;
+      }
+
+      .mistake strong {
+        display: block;
+        font-size: 11px;
+      }
+
+      .mistake p {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.7;
+      }
+
+      .disclaimer {
+        margin-top: 28px;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        color: var(--muted-2);
+        font-size: 10px;
+        line-height: 1.8;
+      }
+
+      .footer {
+        padding: 30px 0 46px;
+        border-top: 1px solid var(--line);
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.04em;
+        line-height: 1.8;
+      }
+
+      .footer a {
+        color: var(--gold);
+      }
+
+      /* ---------- 数据 / 基金池 / 估值 / 调仓 新增样式 ---------- */
+
+      .data-stamp {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 14px;
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 9px;
+        line-height: 1.6;
+      }
+
+      .data-stamp b {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: var(--green-2);
+        font-weight: 500;
+      }
+
+      .data-stamp b::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 8px rgba(127, 183, 126, 0.6);
+      }
+
+      .data-stamp a {
+        color: var(--gold-2);
+        border-bottom: 1px dashed rgba(240, 200, 107, 0.4);
+      }
+
+      .callout.warn {
+        border-color: rgba(255, 122, 69, 0.3);
+        background: rgba(255, 122, 69, 0.05);
+      }
+
+      .callout.warn strong {
+        color: var(--coral);
+      }
+
+      .callout.info {
+        border-color: rgba(125, 211, 252, 0.22);
+        background: rgba(125, 211, 252, 0.04);
+      }
+
+      .callout.info strong {
+        color: var(--sky);
+      }
+
+      .callout p + p {
+        margin-top: 6px;
+      }
+
+      .stat-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 14px;
+      }
+
+      .stat-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.025);
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.5;
+      }
+
+      .stat-chip b {
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .stat-chip.green b {
+        color: var(--green-2);
+      }
+
+      .stat-chip.gold b {
+        color: var(--gold-2);
+      }
+
+      .stat-chip.coral b {
+        color: var(--coral);
+      }
+
+      .filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 0 0 12px;
+      }
+
+      .filter-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .filter-pill {
+        appearance: none;
+        padding: 6px 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 10px;
+        line-height: 1.4;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .filter-pill:hover {
+        border-color: var(--line-strong);
+        color: var(--text);
+      }
+
+      .filter-pill.is-active {
+        border-color: var(--gold);
+        background: var(--gold);
+        color: #0a0d12;
+        font-weight: 700;
+      }
+
+      .toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--muted);
+        font-size: 10px;
+        cursor: pointer;
+        user-select: none;
+        white-space: nowrap;
+      }
+
+      .toggle input {
+        width: 14px;
+        height: 14px;
+        accent-color: var(--gold);
+        cursor: pointer;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 7px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        font-family: var(--mono);
+        font-size: 8px;
+        font-weight: 500;
+        line-height: 1.6;
+        white-space: nowrap;
+      }
+
+      .badge.cls {
+        color: var(--gold-2);
+        border-color: rgba(217, 164, 65, 0.35);
+        background: rgba(217, 164, 65, 0.06);
+      }
+
+      .badge.open {
+        color: var(--green-2);
+        border-color: rgba(127, 183, 126, 0.35);
+        background: rgba(127, 183, 126, 0.07);
+      }
+
+      .badge.limited {
+        color: var(--gold-2);
+        border-color: rgba(240, 200, 107, 0.4);
+        background: rgba(217, 164, 65, 0.08);
+      }
+
+      .badge.suspended {
+        color: var(--coral);
+        border-color: rgba(255, 122, 69, 0.4);
+        background: rgba(255, 122, 69, 0.08);
+      }
+
+      .badge.muted {
+        color: var(--muted-2);
+      }
+
+      .fund-table {
+        min-width: 1080px;
+      }
+
+      .fund-table th {
+        vertical-align: bottom;
+      }
+
+      .fund-table td {
+        font-size: 10px;
+        line-height: 1.65;
+        vertical-align: top;
+      }
+
+      .fund-table td:first-child {
+        min-width: 104px;
+        white-space: normal;
+      }
+
+      .fund-cat {
+        display: block;
+        margin-bottom: 2px;
+        color: var(--gold);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.04em;
+      }
+
+      .fund-role {
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .fund-name {
+        display: block;
+        color: var(--text);
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.55;
+      }
+
+      .fund-name .code {
+        display: inline-block;
+        margin-left: 5px;
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 9px;
+        font-weight: 400;
+        white-space: nowrap;
+      }
+
+      .fund-sub {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted-2);
+        font-size: 9px;
+        line-height: 1.55;
+      }
+
+      .fund-sub.warn-text {
+        color: var(--coral);
+      }
+
+      .fee-main {
+        display: block;
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .fee-sub {
+        display: block;
+        margin-top: 1px;
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 8px;
+        line-height: 1.55;
+        white-space: nowrap;
+      }
+
+      .status-main {
+        display: block;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .status-main.open {
+        color: var(--green-2);
+      }
+
+      .status-main.limited {
+        color: var(--gold-2);
+      }
+
+      .status-main.suspended {
+        color: var(--coral);
+      }
+
+      .status-sub {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted-2);
+        font-size: 9px;
+        line-height: 1.55;
+      }
+
+      .status-sub.warn-text {
+        color: var(--coral);
+      }
+
+      .mini-btn {
+        padding: 5px 9px;
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        background: transparent;
+        color: var(--gold-2);
+        font-family: var(--sans);
+        font-size: 9px;
+        line-height: 1.4;
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          background 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .mini-btn:hover,
+      .mini-btn.is-active {
+        border-color: var(--gold);
+        background: rgba(217, 164, 65, 0.1);
+      }
+
+      .fund-empty {
+        padding: 22px;
+        color: var(--muted);
+        font-size: 11px;
+        text-align: center;
+      }
+
+      .calc-grid {
+        display: grid;
+        grid-template-columns: 0.82fr 1.18fr;
+        gap: 14px;
+        margin-top: 16px;
+      }
+
+      .calc-panel {
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+      }
+
+      .calc-panel h3 {
+        margin: 0 0 4px;
+        font-size: 14px;
+      }
+
+      .calc-panel h3 span {
+        margin-left: 6px;
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 9px;
+        font-weight: 400;
+      }
+
+      .calc-desc {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.7;
+      }
+
+      .field {
+        margin-top: 14px;
+      }
+
+      .field-label {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .field-label output {
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .field input[type="range"] {
+        margin: 6px 0 2px;
+      }
+
+      .field-hint {
+        margin-top: 4px;
+        color: var(--muted-2);
+        font-size: 9px;
+        line-height: 1.6;
+      }
+
+      .select-input {
+        width: 100%;
+        margin-top: 6px;
+        padding: 9px 10px;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 11px;
+      }
+
+      .fee-compare {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .fee-card {
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(0, 0, 0, 0.14);
+      }
+
+      .fee-card.is-cheaper {
+        border-color: rgba(127, 183, 126, 0.45);
+        background: rgba(127, 183, 126, 0.05);
+      }
+
+      .fee-card.is-blocked {
+        border-color: rgba(255, 122, 69, 0.26);
+      }
+
+      .fee-card-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .fee-card-head strong {
+        display: block;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .fee-card-head small {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 8px;
+        line-height: 1.5;
+      }
+
+      .fee-lines {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .fee-lines li {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 5px 0;
+        border-bottom: 1px dashed var(--line);
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .fee-lines li span:last-child {
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 10px;
+        text-align: right;
+      }
+
+      .fee-lines li.total {
+        margin-top: 4px;
+        padding-top: 8px;
+        border-bottom: 0;
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .fee-lines li.total span:last-child {
+        color: var(--gold-2);
+        font-size: 12px;
+      }
+
+      .fee-result-note {
+        margin-top: 10px;
+        padding-top: 9px;
+        border-top: 1px dashed var(--line);
+        color: var(--muted-2);
+        font-size: 9px;
+        line-height: 1.65;
+      }
+
+      .fee-result-note strong {
+        color: var(--gold-2);
+        font-weight: 500;
+      }
+
+      .fee-result-note.warn strong {
+        color: var(--coral);
+      }
+
+      .fee-result-note.ok strong {
+        color: var(--green-2);
+      }
+
+      .fee-verdict {
+        margin-top: 12px;
+        padding: 11px 13px;
+        border: 1px solid rgba(217, 164, 65, 0.25);
+        border-radius: 11px;
+        background: rgba(217, 164, 65, 0.05);
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.7;
+      }
+
+      .fee-verdict strong {
+        color: var(--gold-2);
+      }
+
+      .fee-verdict.bad {
+        border-color: rgba(255, 122, 69, 0.3);
+        background: rgba(255, 122, 69, 0.05);
+      }
+
+      .fee-verdict.bad strong {
+        color: var(--coral);
+      }
+
+      .val-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .val-card {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        padding: 15px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+      }
+
+      .val-card.tone-green {
+        border-color: rgba(127, 183, 126, 0.38);
+      }
+
+      .val-card.tone-red {
+        border-color: rgba(255, 122, 69, 0.34);
+      }
+
+      .val-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .val-head strong {
+        display: block;
+        font-family: var(--serif);
+        font-size: 17px;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+
+      .val-head small {
+        display: block;
+        margin-top: 3px;
+        color: var(--muted-2);
+        font-size: 9px;
+        line-height: 1.5;
+      }
+
+      .val-light {
+        flex-shrink: 0;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-family: var(--mono);
+        font-size: 8px;
+        font-weight: 700;
+        line-height: 1.6;
+        white-space: nowrap;
+      }
+
+      .tone-green .val-light {
+        background: var(--green);
+        color: #0a0d12;
+      }
+
+      .tone-yellow .val-light {
+        background: var(--gold);
+        color: #0a0d12;
+      }
+
+      .tone-red .val-light {
+        background: var(--coral);
+        color: #0a0d12;
+      }
+
+      .val-metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+
+      .val-metric {
+        padding: 8px 9px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.14);
+      }
+
+      .val-metric > span {
+        display: block;
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 8px;
+      }
+
+      .val-metric b {
+        display: block;
+        margin-top: 2px;
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .val-metric b em {
+        margin-left: 3px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 9px;
+        font-style: normal;
+        font-weight: 400;
+      }
+
+      .val-bar {
+        position: relative;
+        height: 4px;
+        margin-top: 6px;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          rgba(127, 183, 126, 0.55),
+          rgba(217, 164, 65, 0.45) 55%,
+          rgba(255, 122, 69, 0.55)
+        );
+      }
+
+      .val-bar i {
+        position: absolute;
+        top: -2px;
+        width: 2px;
+        height: 8px;
+        border-radius: 2px;
+        background: var(--text);
+        transform: translateX(-1px);
+      }
+
+      .val-metric small {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted-2);
+        font-size: 8px;
+        line-height: 1.45;
+      }
+
+      .val-score {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 8px;
+      }
+
+      .val-score span {
+        padding: 2px 6px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+
+      .val-score span.score-pos {
+        color: var(--green-2);
+        border-color: rgba(127, 183, 126, 0.32);
+      }
+
+      .val-score span.score-neg {
+        color: var(--coral);
+        border-color: rgba(255, 122, 69, 0.32);
+      }
+
+      .val-score span.score-zero {
+        color: var(--muted);
+      }
+
+      .val-action {
+        margin-top: auto;
+        padding-top: 9px;
+        border-top: 1px dashed var(--line);
+        color: var(--muted);
+        font-size: 9px;
+        line-height: 1.65;
+      }
+
+      .val-action strong {
+        display: block;
+        color: var(--text);
+        font-size: 10px;
+        font-weight: 600;
+      }
+
+      .val-foot {
+        color: var(--muted-2);
+        font-size: 8px;
+        line-height: 1.55;
+      }
+
+      .build-steps {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .build-step {
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .build-step .num {
+        color: var(--gold);
+        font-family: var(--mono);
+        font-size: 10px;
+      }
+
+      .build-step h3 {
+        margin: 6px 0 6px;
+        font-size: 13px;
+      }
+
+      .build-step p {
+        margin: 0 0 6px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.7;
+      }
+
+      .build-step p:last-child {
+        margin-bottom: 0;
+      }
+
+      .build-step ul {
+        margin: 0;
+        padding-left: 16px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.7;
+      }
+
+      .build-step li + li {
+        margin-top: 3px;
+      }
+
+      .build-step code {
+        color: var(--gold-2);
+        font-family: var(--mono);
+        font-size: 9px;
+      }
+
+      .subhead {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin: 28px 0 12px;
+      }
+
+      .subhead h3 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: -0.01em;
+      }
+
+      .subhead span {
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 9px;
+        text-align: right;
+      }
+
+      .build-table {
+        min-width: 1040px;
+      }
+
+      .build-table td {
+        font-size: 10px;
+        line-height: 1.65;
+        vertical-align: top;
+      }
+
+      .build-table th {
+        vertical-align: bottom;
+      }
+
+      .build-table td:first-child {
+        min-width: 150px;
+        white-space: normal;
+      }
+
+      .build-table tbody tr {
+        cursor: default;
+      }
+
+      .build-table tbody tr:hover {
+        background: transparent;
+      }
+
+      .build-amount {
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 11px;
+        white-space: nowrap;
+      }
+
+      .build-status {
+        display: block;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .build-status.ok {
+        color: var(--green-2);
+      }
+
+      .build-status.limited {
+        color: var(--gold-2);
+      }
+
+      .build-status.warn {
+        color: var(--coral);
+      }
+
+      .table-note strong {
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .scroll-hint {
+        display: none;
+        margin: 0 0 6px;
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 9px;
+        line-height: 1.6;
+      }
+
+      .rb-grid {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 14px;
+        margin-top: 16px;
+      }
+
+      .rb-card {
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+      }
+
+      .rb-card h3 {
+        margin: 0 0 4px;
+        font-size: 14px;
+      }
+
+      .rb-inputs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .rb-input label {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .rb-input input {
+        width: 100%;
+        padding: 9px 10px;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.2);
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 11px;
+      }
+
+      .rb-input input:focus {
+        outline: 1px solid var(--gold);
+        border-color: var(--gold);
+      }
+
+      .rb-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .rb-total {
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 9px;
+      }
+
+      .rb-table {
+        width: 100%;
+        min-width: 0;
+        font-size: 10px;
+      }
+
+      .rb-table th,
+      .rb-table td {
+        padding: 8px 6px;
+        text-align: right;
+      }
+
+      .rb-table th:first-child,
+      .rb-table td:first-child {
+        text-align: left;
+        white-space: nowrap;
+      }
+
+      .rb-table tbody tr {
+        cursor: default;
+      }
+
+      .rb-table tbody tr:hover {
+        background: transparent;
+      }
+
+      .rb-table td:first-child {
+        font-weight: 600;
+        box-shadow: none !important;
+      }
+
+      .rb-table .pos {
+        color: var(--coral);
+        font-family: var(--mono);
+      }
+
+      .rb-table .neg {
+        color: var(--green-2);
+        font-family: var(--mono);
+      }
+
+      .rb-table .trig {
+        color: var(--coral);
+        font-weight: 600;
+      }
+
+      .rb-table .ok {
+        color: var(--green-2);
+      }
+
+      .rb-verdict {
+        margin-top: 10px;
+        padding: 11px 13px;
+        border: 1px solid rgba(217, 164, 65, 0.25);
+        border-radius: 11px;
+        background: rgba(217, 164, 65, 0.05);
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.7;
+      }
+
+      .rb-verdict strong {
+        color: var(--gold-2);
+      }
+
+      .rb-verdict.trigger {
+        border-color: rgba(255, 122, 69, 0.3);
+        background: rgba(255, 122, 69, 0.05);
+      }
+
+      .rb-verdict.trigger strong {
+        color: var(--coral);
+      }
+
+      .rb-verdict p {
+        margin: 0;
+      }
+
+      .rb-verdict p + p {
+        margin-top: 4px;
+      }
+
+      .data-missing {
+        display: none;
+        margin: 0 0 14px;
+        padding: 12px 14px;
+        border: 1px solid rgba(255, 122, 69, 0.3);
+        border-radius: 12px;
+        background: rgba(255, 122, 69, 0.06);
+        color: var(--coral);
+        font-size: 10px;
+        line-height: 1.7;
+      }
+
+      .data-missing.is-visible {
+        display: block;
+      }
+
+      /* ---------- 风险测评 / 假设 / 压力测试 / 目标测算 ---------- */
+
+      .quiz-card {
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .quiz-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .quiz-q {
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.12);
+      }
+
+      .quiz-q h4 {
+        margin: 0 0 8px;
+        color: var(--text);
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      .quiz-options {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .quiz-option {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.55;
+        cursor: pointer;
+      }
+
+      .quiz-option input {
+        margin-top: 2px;
+        accent-color: var(--gold);
+        cursor: pointer;
+      }
+
+      .quiz-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .quiz-result {
+        margin-top: 10px;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.12);
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.75;
+      }
+
+      .quiz-result.has-result {
+        border-color: rgba(217, 164, 65, 0.3);
+        background: rgba(217, 164, 65, 0.05);
+      }
+
+      .quiz-result strong {
+        color: var(--gold-2);
+      }
+
+      .quiz-result .mini-btn {
+        margin-top: 8px;
+      }
+
+      .sim-gap {
+        margin-top: 12px;
+        padding: 13px 16px;
+        border: 1px solid rgba(217, 164, 65, 0.25);
+        border-radius: 12px;
+        background: rgba(217, 164, 65, 0.05);
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.75;
+      }
+
+      .sim-gap.warn {
+        border-color: rgba(255, 122, 69, 0.3);
+        background: rgba(255, 122, 69, 0.05);
+      }
+
+      .sim-gap p {
+        margin: 0;
+      }
+
+      .sim-gap p + p {
+        margin-top: 4px;
+      }
+
+      .sim-gap strong {
+        color: var(--gold-2);
+      }
+
+      .sim-gap.warn strong {
+        color: var(--coral);
+      }
+
+      .assume-panel {
+        margin-top: 12px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+      }
+
+      .assume-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 12px;
+      }
+
+      .assume-head h3 {
+        margin: 0 0 3px;
+        font-size: 14px;
+      }
+
+      .assume-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.6;
+      }
+
+      .assume-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+      }
+
+      .assume-field span {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--muted);
+        font-size: 9px;
+      }
+
+      .assume-field input {
+        width: 100%;
+        padding: 8px 9px;
+        border: 1px solid var(--line-strong);
+        border-radius: 9px;
+        background: rgba(0, 0, 0, 0.2);
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 11px;
+      }
+
+      .assume-field input:focus {
+        outline: 1px solid var(--gold);
+        border-color: var(--gold);
+      }
+
+      .assume-metrics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .metric-box {
+        padding: 9px 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.14);
+      }
+
+      .metric-box span {
+        display: block;
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 8px;
+        line-height: 1.5;
+      }
+
+      .metric-box strong {
+        display: block;
+        margin-top: 3px;
+        color: var(--gold-2);
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .metric-box small {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted-2);
+        font-size: 8px;
+        line-height: 1.5;
+      }
+
+      .stress-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+
+      .stress-card {
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .stress-card h4 {
+        margin: 0 0 6px;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .stress-card .big {
+        display: block;
+        color: var(--coral);
+        font-family: var(--mono);
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.2;
+      }
+
+      .stress-card .sub {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 9px;
+        line-height: 1.6;
+      }
+
+      .stress-card .desc {
+        display: block;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px dashed var(--line);
+        color: var(--muted-2);
+        font-size: 9px;
+        line-height: 1.6;
+      }
+
+      .goal-grid {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 14px;
+      }
+
+      .goal-card {
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+      }
+
+      .goal-card h3 {
+        margin: 0 0 4px;
+        font-size: 14px;
+      }
+
+      .goal-inputs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .goal-start {
+        display: block;
+        padding: 9px 10px;
+        border: 1px dashed var(--line-strong);
+        border-radius: 10px;
+        color: var(--gold-2);
+        font-family: var(--mono);
+        font-size: 11px;
+      }
+
+      .goal-summary {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .goal-sum {
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.14);
+      }
+
+      .goal-sum span {
+        display: block;
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 8px;
+      }
+
+      .goal-sum strong {
+        display: block;
+        margin-top: 3px;
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .goal-sum small {
+        display: block;
+        margin-top: 3px;
+        color: var(--muted-2);
+        font-size: 8px;
+        line-height: 1.5;
+      }
+
+      .goal-note {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.7;
+      }
+
+      .goal-note strong {
+        color: var(--gold-2);
+      }
+
+      .goal-note.warn strong {
+        color: var(--coral);
+      }
+
+      .rb-input.full {
+        grid-column: 1 / -1;
+      }
+
+      .fund-sub.stale {
+        color: var(--coral);
+      }
+
+      @media (max-width: 920px) {
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 26px;
+          padding: 44px 0 38px;
+        }
+
+        .hero-card {
+          max-width: 520px;
+        }
+
+        .sim-grid,
+        .win-grid,
+        .calc-grid,
+        .rb-grid,
+        .goal-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .val-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .stress-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .assume-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .assume-metrics {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .build-steps {
+          grid-template-columns: 1fr;
+        }
+
+        .steps {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .traffic-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .wrap {
+          width: calc(100% - 32px);
+        }
+
+        .topbar {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 10px;
+          padding: 16px 0;
+        }
+
+        .top-links {
+          justify-content: flex-start;
+          gap: 10px;
+        }
+
+        h1 {
+          font-size: 34px;
+        }
+
+        .hero-stats {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .section-head {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .sim-summary {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .sim-good-bad,
+        .rule-list,
+        .ips-grid,
+        .mistakes,
+        .val-grid,
+        .fee-compare,
+        .quiz-grid,
+        .stress-grid,
+        .goal-summary {
+          grid-template-columns: 1fr;
+        }
+
+        .assume-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .assume-metrics {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .quiz-card,
+        .assume-panel,
+        .goal-card {
+          padding: 16px;
+        }
+
+        .steps {
+          grid-template-columns: 1fr;
+        }
+
+        .filter-row {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .subhead {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 4px;
+        }
+
+        .subhead span {
+          text-align: left;
+        }
+
+        .calc-panel,
+        .rb-card {
+          padding: 16px;
+        }
+
+        .rb-inputs {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .scroll-hint {
+          display: block;
+        }
+
+        section {
+          padding: 40px 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="./">
+          <span class="brand-mark">A</span>
+          <span class="brand-text">
+            <strong>资产配置专题</strong>
+            <small>ALLOCATION LAB · 2026</small>
+          </span>
+        </a>
+        <nav class="top-links" aria-label="页面导航">
+          <a href="#targets">配置表</a>
+          <a href="#simulator">模拟器</a>
+          <a href="#how">如何买</a>
+          <a href="#funds">基金池</a>
+          <a href="#valuation">估值</a>
+          <a href="#when">何时买</a>
+          <a href="#build">构建调仓</a>
+          <a href="#winrate">胜率</a>
+          <a href="#ips">IPS</a>
+          <a href="./dashboard.html">作战室</a>
+          <a href="./advisor-lab.html">顾问实验室</a>
+          <a href="./">返回实验室</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" style="border-top: 0">
+          <div>
+            <p class="eyebrow">ASSET ALLOCATION FIELD GUIDE</p>
+            <h1>
+              从 3% 到 10%，<br />
+              不同目标，<em>不同配置</em>。
+            </h1>
+            <p class="lead">
+              不是预测市场，而是用一套规则，把“胜率”从猜涨跌变成纪律：目标 → 配置 → 选基 → 买入 → 再平衡。
+              新增候选场外基金池、免费估值快照、费率与限购测算；不承诺收益，只帮你把风险和动作说清楚。
+            </p>
+            <div class="hero-stats">
+              <div class="hero-stat"><strong>6</strong><span>档收益目标</span></div>
+              <div class="hero-stat"><strong id="statIndices">8</strong><span>个指数估值</span></div>
+              <div class="hero-stat"><strong id="statFunds">36</strong><span>只场外候选</span></div>
+              <div class="hero-stat"><strong>10Y+</strong><span>长期视角</span></div>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="不同目标对应的权益比例">
+            <div class="hero-card-head">
+              <strong>风险阶梯</strong>
+              <span>EQUITY %</span>
+            </div>
+            <div class="risk-row">
+              <span>3-4%</span>
+              <div class="risk-track"><i style="width: 20%"></i></div>
+              <strong>20%</strong>
+            </div>
+            <div class="risk-row">
+              <span>4-5%</span>
+              <div class="risk-track"><i style="width: 35%"></i></div>
+              <strong>35%</strong>
+            </div>
+            <div class="risk-row">
+              <span>5-6%</span>
+              <div class="risk-track"><i style="width: 50%"></i></div>
+              <strong>50%</strong>
+            </div>
+            <div class="risk-row">
+              <span>6-7%</span>
+              <div class="risk-track"><i style="width: 65%"></i></div>
+              <strong>65%</strong>
+            </div>
+            <div class="risk-row">
+              <span>7-8%</span>
+              <div class="risk-track"><i style="width: 80%"></i></div>
+              <strong>80%</strong>
+            </div>
+            <div class="risk-row">
+              <span>8-10%</span>
+              <div class="risk-track"><i style="width: 95%"></i></div>
+              <strong>95%</strong>
+            </div>
+          </aside>
+        </section>
+
+        <div class="risk-strip">
+          <strong>风险提示</strong>
+          <p>
+            这是教育性框架，不是投资建议。预期收益由可编辑的长期假设推导，是名义、费前区间而非承诺；页面同时给出示例基金费后/扣通胀后的参考，但不含全部税费与一次性成本。历史回撤、压力测试与目标测算均为情景示意，未来可能更差。投资有风险，可能亏损本金；具体配置请咨询持牌顾问，并结合你的目标、期限和风险承受能力。
+          </p>
+        </div>
+
+        <section id="targets">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">01 / TARGET → ALLOCATION</p>
+              <h2>先选目标，再选配置</h2>
+            </div>
+            <p>点击任意一行，下面的模拟器会切换到对应配置。收益目标越高，权益比例越高，回撤也越大。</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>目标年化</th>
+                  <th>权益</th>
+                  <th>债券</th>
+                  <th>黄金</th>
+                  <th>现金</th>
+                  <th>参考回撤</th>
+                  <th>适合谁</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-row="p1">
+                  <td>保守 3-4%</td>
+                  <td>20%</td>
+                  <td>60%</td>
+                  <td>10%</td>
+                  <td>10%</td>
+                  <td>-10~15%</td>
+                  <td>1-3 年内要用的钱、极度厌恶波动、退休期</td>
+                </tr>
+                <tr data-row="p2">
+                  <td>稳健 4-5%</td>
+                  <td>35%</td>
+                  <td>50%</td>
+                  <td>10%</td>
+                  <td>5%</td>
+                  <td>-15~20%</td>
+                  <td>3-5 年不用的钱、能接受小波动、想比存款好一点</td>
+                </tr>
+                <tr data-row="p3" class="is-selected">
+                  <td>平衡 5-6%</td>
+                  <td>50%</td>
+                  <td>40%</td>
+                  <td>5%</td>
+                  <td>5%</td>
+                  <td>-22~28%</td>
+                  <td>大多数人的起点；5-10 年不用的钱</td>
+                </tr>
+                <tr data-row="p4">
+                  <td>成长 6-7%</td>
+                  <td>65%</td>
+                  <td>25%</td>
+                  <td>5%</td>
+                  <td>5%</td>
+                  <td>-30~35%</td>
+                  <td>10 年以上、能接受 30% 回撤、想跑赢通胀</td>
+                </tr>
+                <tr data-row="p5">
+                  <td>进取 7-8%</td>
+                  <td>80%</td>
+                  <td>15%</td>
+                  <td>3%</td>
+                  <td>2%</td>
+                  <td>-38~45%</td>
+                  <td>10 年以上、强心脏、能坚持定投和再平衡</td>
+                </tr>
+                <tr data-row="p6">
+                  <td>激进 8-10%<span class="target-tag">高风险</span></td>
+                  <td>95%</td>
+                  <td>5%</td>
+                  <td>0%</td>
+                  <td>0%</td>
+                  <td>-45~55%</td>
+                  <td>极少数人：能承受腰斩、全球分散、低成本、10 年以上、不加杠杆</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">
+            目标年化是配置要努力靠近的长期目标，不等于承诺。默认资本市场假设：权益 7-8%、债券 2.5-3.5%、黄金 1-3%、现金 1.5-2%（名义、费前、长期中枢，可在下方模拟器修改）；按这个假设算出的组合预期会低于部分高档目标，页面会明确标出缺口。回撤为历史压力测试示意，不是上限。
+          </p>
+
+          <div class="subhead" style="margin-top: 26px">
+            <h3>不知道选哪档？做 6 道风险测评</h3>
+            <span>SUITABILITY CHECK · 意愿 + 能力双重约束</span>
+          </div>
+          <div class="quiz-card" id="riskQuiz">
+            <div class="quiz-grid" id="quizQuestions"></div>
+            <div class="quiz-actions">
+              <button class="mini-btn" type="button" id="quizSubmit">计算建议档位</button>
+              <span class="field-hint">只用于梳理期限、回撤承受力和现金流，不是正式适当性评估或投资建议；测评会同时看“想不想”与“能不能”。</span>
+            </div>
+            <div class="quiz-result" id="quizResult">选择上方选项后点击「计算建议档位」。</div>
+          </div>
+        </section>
+
+        <section id="simulator">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">02 / SIMULATOR</p>
+              <h2>配置模拟器：把账算清楚</h2>
+            </div>
+            <p>选一个目标，看看不同金额怎么分。所有预期收益都从同一个可编辑假设推导；回撤换算成金额，压力测试和目标缺口一起摆出来。</p>
+          </div>
+
+          <div class="sim-grid">
+            <div class="sim-card">
+              <div class="pills" id="simPills" role="group" aria-label="选择收益目标">
+                <button class="pill" type="button" data-pill="p1">3-4% 保守</button>
+                <button class="pill" type="button" data-pill="p2">4-5% 稳健</button>
+                <button class="pill is-active" type="button" data-pill="p3">5-6% 平衡</button>
+                <button class="pill" type="button" data-pill="p4">6-7% 成长</button>
+                <button class="pill" type="button" data-pill="p5">7-8% 进取</button>
+                <button class="pill" type="button" data-pill="p6">8-10% 激进</button>
+              </div>
+
+              <div class="sim-summary">
+                <div><span>目标年化</span><strong id="simTarget">5-6%</strong></div>
+                <div><span>假设区间（费前）</span><strong id="simExpected">4.6-5.7%</strong></div>
+                <div><span>参考回撤</span><strong id="simDrawdown">-22~28%</strong></div>
+                <div><span>持有期</span><strong id="simHorizon">5-10 年</strong></div>
+              </div>
+
+              <div class="alloc-bar" id="simBar" aria-hidden="true"></div>
+              <div class="legend">
+                <span><i style="background: #d9a441"></i>权益 <b id="simEquity">50%</b></span>
+                <span><i style="background: #7fb77e"></i>债券 <b id="simBond">40%</b></span>
+                <span><i style="background: #f0c86b"></i>黄金 <b id="simGold">5%</b></span>
+                <span><i style="background: #7dd3fc"></i>现金 <b id="simCash">5%</b></span>
+              </div>
+
+              <div class="sim-good-bad">
+                <div class="good"><strong>适合</strong><span id="simGood"></span></div>
+                <div class="bad"><strong>不适合</strong><span id="simBad"></span></div>
+              </div>
+            </div>
+
+            <div class="sim-card">
+              <label class="amount-label" for="amountInput">
+                <span id="amountLabel">可投资金额</span>
+                <output id="amountOut">¥2,000,000</output>
+              </label>
+              <input id="amountInput" type="range" min="100000" max="10000000" step="100000" value="2000000" />
+              <div class="field-hint" id="amountHint">拖动滑块；如果另有应急金/卫星桶，可直接用下方「先分桶」拆出核心资金。</div>
+              <div class="breakdown" id="breakdown"></div>
+
+              <div class="barbell">
+                <div class="barbell-head">
+                  <h3>资金分层（可选）</h3>
+                  <label class="toggle">
+                    <input type="checkbox" id="bucketMode" />
+                    先分桶，再配置核心资金
+                  </label>
+                </div>
+                <div class="bucket-controls" id="bucketFields" style="display: none">
+                  <div class="field">
+                    <label class="field-label" for="liqPctInput">
+                      <span>流动性桶（1-2 年生活费/应急）</span>
+                      <output id="liqPctOut">20%</output>
+                    </label>
+                    <input id="liqPctInput" type="range" min="0" max="40" step="5" value="20" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="satPctInput">
+                      <span>卫星/进攻桶（副业/产品/收购）</span>
+                      <output id="satPctOut">10%</output>
+                    </label>
+                    <input id="satPctInput" type="range" min="0" max="30" step="5" value="10" />
+                  </div>
+                </div>
+                <ul>
+                  <li><span>核心组合（按目标配置）</span><strong id="coreAmt">¥2,000,000</strong></li>
+                  <li><span>流动性桶（现金/短债）</span><strong id="liquidAmt">¥0</strong></li>
+                  <li><span>卫星/进攻桶（副业/产品/收购）</span><strong id="satAmt">¥0</strong></li>
+                </ul>
+                <p id="bucketNote">当前口径：全部金额按目标配置。若你有独立的应急金/卫星桶，请把它们从上方金额中剔除；或勾选上面的「先分桶」。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-gap" id="simGap"></div>
+
+          <div class="assume-panel">
+            <div class="assume-head">
+              <div>
+                <h3>收益假设与费后 / 实际收益</h3>
+                <p>默认是长期名义、费前中枢假设，不是预测。你可以改成自己的假设，下面组合预期、压力测试和目标测算会一起变。</p>
+              </div>
+              <span class="field-hint">区间宽度固定：权益 ±0.5% · 债券 ±0.5% · 黄金 ±1% · 现金 ±0.25%</span>
+            </div>
+            <div class="assume-grid">
+              <label class="assume-field"><span>权益（%/年）</span><input id="assumeEquity" type="number" min="0" max="15" step="0.5" value="7.5" /></label>
+              <label class="assume-field"><span>债券（%/年）</span><input id="assumeBond" type="number" min="0" max="8" step="0.25" value="3" /></label>
+              <label class="assume-field"><span>黄金（%/年）</span><input id="assumeGold" type="number" min="-2" max="8" step="0.5" value="2" /></label>
+              <label class="assume-field"><span>现金（%/年）</span><input id="assumeCash" type="number" min="0" max="6" step="0.25" value="1.75" /></label>
+              <label class="assume-field"><span>通胀（%/年）</span><input id="assumeInflation" type="number" min="0" max="8" step="0.25" value="2" /></label>
+            </div>
+            <div class="assume-metrics" id="assumeMetrics"></div>
+          </div>
+
+          <div class="subhead">
+            <h3>压力测试（示意）</h3>
+            <span>STRESS TEST · 资产类别线性冲击</span>
+          </div>
+          <div class="stress-grid" id="stressGrid"></div>
+          <p class="table-note">
+            压力测试用于建立“最坏情况大概亏多少”的心理预期；仅按资产类别做线性近似，未考虑地区/风格/汇率/相关性变化与实际路径，不是预测，也不是回撤上限。
+          </p>
+
+          <div class="subhead">
+            <h3>目标可行性测算</h3>
+            <span>GOAL CHECK · 确定性情景，不是 Monte Carlo</span>
+          </div>
+          <div class="goal-grid">
+            <div class="goal-card">
+              <h3>你的目标</h3>
+              <p class="calc-desc">当前可投资金额跟随上方模拟器（分桶模式下为核心资金）；以下按费后收益做确定性推演。</p>
+              <div class="goal-inputs">
+                <div class="rb-input">
+                  <label for="goalMonthly">每月定投（元）</label>
+                  <input id="goalMonthly" type="number" min="0" step="500" value="10000" inputmode="numeric" />
+                </div>
+                <div class="rb-input">
+                  <label for="goalYears">目标年限（年）</label>
+                  <input id="goalYears" type="number" min="1" max="40" step="1" value="10" inputmode="numeric" />
+                </div>
+                <div class="rb-input">
+                  <label for="goalTarget">目标金额（元）</label>
+                  <input id="goalTarget" type="number" min="0" step="100000" value="5000000" inputmode="numeric" />
+                </div>
+                <div class="rb-input">
+                  <label>当前可投资金额</label>
+                  <strong class="goal-start" id="goalStart">¥2,000,000</strong>
+                </div>
+              </div>
+            </div>
+            <div class="goal-card">
+              <h3>结果</h3>
+              <div id="goalResult">正在测算…</div>
+            </div>
+          </div>
+          <p class="table-note">
+            目标测算为确定性情景，不使用随机模拟；未考虑税费、平台费差异、一次性申购/再平衡费与真实路径波动，实际结果可能显著偏离。定投按每月初投入、年化收益按月复利近似。
+          </p>
+        </section>
+
+        <section id="how">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">03 / HOW TO BUY</p>
+              <h2>如何买：先防守，再进攻</h2>
+            </div>
+            <p>买什么、在哪买、按什么顺序买。场外基金还要多看四件事：A/C 份额、确认时间、费率、单日限额与暂停申购。</p>
+          </div>
+
+          <div class="steps">
+            <div class="step">
+              <span class="num">01</span>
+              <h3>先做防守</h3>
+              <p>应急金 6-12 个月；医疗/重疾/定寿；先还高息债。没有这些，别谈 8%。</p>
+            </div>
+            <div class="step">
+              <span class="num">02</span>
+              <h3>开对账户</h3>
+              <p>基金平台/银行/券商买场外联接与 QDII；证券账户买场内 ETF；国债/存款在银行。</p>
+            </div>
+            <div class="step">
+              <span class="num">03</span>
+              <h3>选低成本标的</h3>
+              <p>同指数优先 1 只；宽基为主；规模 ≥ 2 亿元；总费率低；场外必须查限额与申购状态。</p>
+            </div>
+            <div class="step">
+              <span class="num">04</span>
+              <h3>分批买入</h3>
+              <p>大额分 6-12 个月或用估值/限购规则拆单；每月定投；用新钱再平衡；不频繁交易。</p>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-top: 16px">
+            <table class="asset-table">
+              <thead>
+                <tr>
+                  <th>资产类别</th>
+                  <th>角色</th>
+                  <th>示例工具（非推荐）</th>
+                  <th>注意</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>国内权益</td>
+                  <td>增长</td>
+                  <td>沪深300 / 中证500 / 中证1000 / 中证红利 ETF 联接（场外 A/C）</td>
+                  <td>低成本、宽基优先；别押单一行业</td>
+                </tr>
+                <tr>
+                  <td>全球权益</td>
+                  <td>分散</td>
+                  <td>标普500 / 纳指100 QDII（场外联接/LOF）</td>
+                  <td>场外常限购/暂停；注意额度、汇率、场内溢价</td>
+                </tr>
+                <tr>
+                  <td>港股</td>
+                  <td>估值/分散</td>
+                  <td>恒生指数 / 恒生科技 联接（QDII/港股通）</td>
+                  <td>波动大；注意汇率与流动性</td>
+                </tr>
+                <tr>
+                  <td>债券</td>
+                  <td>压舱石</td>
+                  <td>7-10 年国开债指数 / 短债基金</td>
+                  <td>信用风险；久期风险；费率低</td>
+                </tr>
+                <tr>
+                  <td>黄金</td>
+                  <td>对冲</td>
+                  <td>黄金 ETF 联接 A/C</td>
+                  <td>无利息；5-10% 足够；注意联接基金费率</td>
+                </tr>
+                <tr>
+                  <td>现金</td>
+                  <td>流动性</td>
+                  <td>货币基金 / 同业存单指数 7 天持有</td>
+                  <td>不追收益；注意 7 天持有期与限额</td>
+                </tr>
+                <tr>
+                  <td>REITs</td>
+                  <td>收益</td>
+                  <td>公募 REITs</td>
+                  <td>规模小、波动大；小比例</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="rule-list" style="margin-top: 16px">
+            <div class="rule">
+              <strong>场外交易时间：15:00 是分界线</strong>
+              <p>交易日 15:00 前提交一般按当日净值，15:00 后顺延到下一交易日；周末/节假日顺延。A 股联接通常 T+1 确认，QDII 常见 T+2 或更久；赎回款到账也更慢。买入前看清确认日和赎回到账日。</p>
+            </div>
+            <div class="rule">
+              <strong>A 类还是 C 类：看持有期和费率</strong>
+              <p>A 类有申购费（平台常打 1 折）但无销售服务费，适合长期持有；C 类 0 申购费但按年收销售服务费（0.1%-0.4%/年常见），适合短期或可能频繁调仓。不要凭感觉选，用下面基金池里的「费率测算」比较。</p>
+            </div>
+            <div class="rule">
+              <strong>费用结构：先看总持有成本</strong>
+              <p>申购费 + 赎回费（&lt;7 天通常 1.5% 惩罚性）+ 管理费 + 托管费 + 销售服务费（后三项每日从净值扣）。指数基金总费率越低越好；200 万，1%/年 = 2 万/年，省下的就是收益。</p>
+            </div>
+            <div class="rule">
+              <strong>限额与暂停：不是“你想买就能买”</strong>
+              <p>「单日累计申购限额」通常按基金账户/基金计算，拆成多笔订单不能绕过；暂停申购时只能等额度、换同类开放基金或考虑场内 ETF。不同销售平台的费率、额度、可买状态也可能不同，下单前以平台页面为准。</p>
+            </div>
+          </div>
+
+          <div class="callout info">
+            <strong>场外 vs 场内</strong>
+            <p>
+              场外（联接/LOF/普通开放式基金）：10 元起、可自动定投、A/C 可选，适合大多数上班族；缺点是 QDII 容易限购、确认慢、赎回到账慢。场内 ETF：交易灵活、费率低、通常不限购，但需要证券账户，并且要避开高溢价（溢价 5%-10% 时买入等于先亏一截）。QDII 场外限额时，场内 ETF 是备选，不是无脑替代。
+            </p>
+          </div>
+
+          <div class="buy-order">
+            <span><b>01</b>应急金</span><i>→</i>
+            <span><b>02</b>保险</span><i>→</i>
+            <span><b>03</b>高息债</span><i>→</i>
+            <span><b>04</b>核心组合</span><i>→</i>
+            <span><b>05</b>卫星/进攻</span>
+          </div>
+
+          <div class="callout">
+            <strong>费用</strong>
+            <p>
+              200 万，1% 的费用 = 2 万/年；低费率指数基金、少交易、注意 QDII 溢价和税费，省下的就是收益。具体费率、税费、额度以你的账户、平台和当地规则为准。
+            </p>
+          </div>
+
+          <div class="callout">
+            <strong>不要</strong>
+            <p>
+              非标理财、承诺 8% 保本、虚拟币、杠杆 ETF、单一股票/单一行业 all in、听消息、频繁交易。你要的是长期活着，不是一次赢。
+            </p>
+          </div>
+        </section>
+
+        <section id="funds">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">04 / OTC FUND POOL</p>
+              <h2>候选基金池：场外、费率、限购</h2>
+            </div>
+            <p>只列场外可申购/赎回的联接与指数基金，A/C 分列。不是推荐，而是可比较、可测算的候选池，帮你避开“费率刺客”和“根本买不进去”的标的。</p>
+          </div>
+
+          <div class="data-missing" id="dataMissing">
+            数据文件 <code>public/data/asset-data.js</code> 未加载。请在项目目录运行 <code>npm run data:refresh</code> 生成数据后刷新页面。
+          </div>
+          <div class="data-stamp">
+            <b>免费数据快照</b>
+            <span>基金数据抓取：<span id="fundStamp">—</span></span>
+            <span id="fundAge" class="fund-sub" style="display: inline; margin: 0"></span>
+            <span>· 来源：天天基金基金档案公开页面（jjfl）</span>
+            <span>· 刷新：<code>npm run data:refresh</code></span>
+          </div>
+
+          <div class="stat-chips" id="fundSummary"></div>
+
+          <div class="callout warn" id="qdiiAlert">
+            <strong>限购现实</strong>
+            <p>正在读取 QDII 限购数据…</p>
+          </div>
+
+          <div class="filter-row" style="margin-top: 14px">
+            <div class="filter-pills" id="fundFilters" role="group" aria-label="按类别筛选基金">
+              <button class="filter-pill is-active" type="button" data-fund-cat="all">全部</button>
+              <button class="filter-pill" type="button" data-fund-cat="A股宽基">A股宽基</button>
+              <button class="filter-pill" type="button" data-fund-cat="A股策略">A股策略</button>
+              <button class="filter-pill" type="button" data-fund-cat="港股">港股</button>
+              <button class="filter-pill" type="button" data-fund-cat="美股QDII">美股 QDII</button>
+              <button class="filter-pill" type="button" data-fund-cat="债券">债券</button>
+              <button class="filter-pill" type="button" data-fund-cat="黄金">黄金</button>
+              <button class="filter-pill" type="button" data-fund-cat="现金">现金</button>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="fundOpenOnly" />
+              仅看开放申购（未限购）
+            </label>
+          </div>
+
+          <p class="scroll-hint">← 左右滑动表格，查看全部列（规模 / 费率 / 限购 / 起购）→</p>
+          <div class="table-wrap">
+            <table class="fund-table">
+              <thead>
+                <tr>
+                  <th>指数 / 角色</th>
+                  <th>基金（代码）</th>
+                  <th>规模</th>
+                  <th>运作费 / 年</th>
+                  <th>申购费 / 赎回费</th>
+                  <th>状态与限购</th>
+                  <th>起购 / 定投</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="fundTbody">
+                <tr><td colspan="8" class="fund-empty">正在加载候选基金…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">
+            说明：运作费 = 管理费 + 托管费 + 销售服务费（按年从基金资产中计提，已体现在净值里）；申购费为天天基金页面展示的优惠费率（各平台不同，C 类通常 0）；赎回费仅列关键档位，完整阶梯见「费率与限购测算」。<strong>「暂停申购」按当前不可买处理</strong>，页面同时显示的限额仅作参考。规模为最近一期披露（截止日见数据快照）；「合并」为同一基金 A/C 份额规模合计，选基硬门槛应按合并规模看，避免被单一份额规模误导。本池只做费率/限购/规模/份额类别初筛，<strong>跟踪误差、经理变更、持仓风格漂移与清盘风险需查基金定期报告</strong>。
+          </p>
+
+          <div class="calc-grid" id="feeCalc">
+            <div class="calc-panel">
+              <h3>费率与限购测算 <span>ESTIMATOR</span></h3>
+              <p class="calc-desc">选一对 A/C 基金，输入金额和预计持有年限，估算一次性费用、持有成本与限购所需交易日。结果只用于比较，不是收益预测。</p>
+              <div class="field">
+                <label class="field-label" for="calcPairSelect"><span>选择 A/C 对照</span></label>
+                <select id="calcPairSelect" class="select-input" aria-label="选择要测算的基金对"></select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="calcFeeMode"><span>申购费口径</span></label>
+                <select id="calcFeeMode" class="select-input">
+                  <option value="discount">页面折后价（天天基金，常见 1 折）</option>
+                  <option value="original">原价（无折扣，银行/直销常见）</option>
+                </select>
+                <div class="field-hint">不同平台折扣不同；选「原价」可看没有折扣时 A 类是否还划算。</div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="calcAmountInput">
+                  <span>投入金额</span>
+                  <output id="calcAmountOut">¥1,000,000</output>
+                </label>
+                <input id="calcAmountInput" type="range" min="100000" max="10000000" step="50000" value="1000000" />
+                <div class="field-hint">用于测算的金额；可与上方模拟器的总金额不同，例如只算某类资产要投的部分。</div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="calcYearsInput">
+                  <span>预计持有期限</span>
+                  <output id="calcYearsOut">3 年</output>
+                </label>
+                <input id="calcYearsInput" type="range" min="0.5" max="10" step="0.5" value="3" />
+                <div class="field-hint" id="calcYearsHint">约 1,095 天；持有期决定赎回费档位和 A/C 谁更省。</div>
+              </div>
+              <div class="field-hint" style="margin-top: 12px">
+                估算口径：申购费 ≈ 金额 × 费率（固定费按每笔）；赎回费按持有天数匹配阶梯；运作费按年费率 × 年限简单折算。未计净值涨跌、税费、转换费与强制赎回条款。
+              </div>
+            </div>
+            <div class="calc-panel">
+              <h3 id="calcPairTitle">费率对照 <span id="calcPairMeta"></span></h3>
+              <p class="calc-desc" id="calcPairDesc">从上方基金池点击「测算」，或在这里选择一组 A/C 份额。</p>
+              <div class="fee-compare" id="feeCompare"></div>
+              <div class="fee-verdict" id="feeVerdict"></div>
+            </div>
+          </div>
+
+          <div class="callout warn" style="margin-top: 14px">
+            <strong>限购应对</strong>
+            <p>
+              当一只指数场外全部暂停或单日限额只有 5-10 元时，不要用“每天买 10 元”假装建仓：10 元/日 × 250 个交易日 ≈ 2,500 元/年，对大部分目标金额没有意义。可选：① 场内 ETF（先看 IOPV 溢价率，溢价高不追）；② 等额度恢复/基金公司公告；③ 用同类开放指数替代（会改变暴露，需记录原因）；④ 暂时放在短债/货币，等可执行再补。不要为了买而买高溢价。
+            </p>
+          </div>
+        </section>
+
+        <section id="valuation">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">05 / VALUATION DASHBOARD</p>
+              <h2>估值面板：用免费数据看贵不贵</h2>
+            </div>
+            <p>数据来自免费公开接口（韭圈儿指数估值），由脚本抓取为本地快照。估值不是开关，只用来微调“买多少”和定投倍数。</p>
+          </div>
+
+          <div class="data-stamp">
+            <b>免费数据快照</b>
+            <span>抓取时间：<span id="valStamp">—</span></span>
+            <span id="valAge" class="fund-sub" style="display: inline; margin: 0"></span>
+            <span>· 来源：韭圈儿指数估值 API（PE/PB/股息率/风险溢价及 10 年分位）+ 东方财富中美国债收益率</span>
+            <span>· 各指数数据日期见卡片</span>
+          </div>
+
+          <div class="val-summary stat-chips" id="valSummary"></div>
+          <div class="stat-chips" id="macroStrip" style="margin-top: -4px"></div>
+
+          <div class="rule-list">
+            <div class="rule">
+              <strong>三票制：PE 分位（1 票）</strong>
+              <p>近 10 年 PE 分位：&lt; 30% 记 +1 分，30%-70% 记 0 分，&gt; 70% 记 -1 分。分位越低越便宜。</p>
+            </div>
+            <div class="rule">
+              <strong>三票制：PB 分位（1 票）</strong>
+              <p>近 10 年 PB 分位：&lt; 30% 记 +1 分，30%-70% 记 0 分，&gt; 70% 记 -1 分。PB 对金融、周期、重资产更稳定。</p>
+            </div>
+            <div class="rule">
+              <strong>三票制：风险溢价分位（1 票）</strong>
+              <p>风险溢价(差值) = 1/PE - 10 年期国债收益率；分位越高，股票相对债券越便宜。分位 &gt; 70% 记 +1 分，30%-70% 记 0 分，&lt; 30% 记 -1 分。</p>
+            </div>
+            <div class="rule">
+              <strong>合成红绿灯</strong>
+              <p>总分 ≥ +2 → 绿灯（便宜，定投 1.5x，权益可超配 5-10pp）；总分 ≤ -1 → 红灯（偏贵，定投 0.5x，权益低配 5-10pp）；其余（0 或 +1）→ 黄灯（定投 1x，维持基准）。</p>
+            </div>
+          </div>
+
+          <div class="val-grid" id="valuationGrid">
+            <div class="calc-panel" style="grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: 11px">正在加载估值数据…</div>
+          </div>
+
+          <div class="callout info">
+            <strong>怎么用</strong>
+            <p>
+              估值只做“边际调节”：绿灯时也别把权益从 50% 一把加到 90%；红灯时也别清仓。单次超配/低配控制在 ±5-10 个百分点，且优先在定投金额和再平衡里体现。跨市场比较要小心：标普500、纳指100 的 PE/PB 分位与 A 股不是同一套历史区间，且它们的 ERP 使用对应市场国债收益率。
+            </p>
+          </div>
+          <div class="callout">
+            <strong>口径提醒</strong>
+            <p>
+              以上数据来自韭圈儿公开接口，PE/PB 计算方法和中证官网等数据商可能不同（例如同一指数 PE 可能相差 10%-40%），分位数不能跨数据源混用。恒生科技指数 2020 年才发布，历史分位只有约 5-6 年；数据是抓取时的快照，可能延迟或中断，重要决策前请核对最新数据。估值分位为历史统计，不代表未来一定会回归。
+            </p>
+          </div>
+        </section>
+
+        <section id="when">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">06 / WHEN TO BUY</p>
+              <h2>何时买：不猜底，用规则</h2>
+            </div>
+            <p>“什么时候买”不是预测哪天最低，而是决定：现在买多少、以后怎么加、什么时候再平衡。估值信号看上方实时面板，下面给出对应的动作。</p>
+          </div>
+
+          <div class="rule-list">
+            <div class="rule">
+              <strong>规则 1：不猜底</strong>
+              <p>时间在市场中 &gt; 择时。你不需要买在最低点，只需要在场上，并按计划加仓。</p>
+            </div>
+            <div class="rule">
+              <strong>规则 2：估值红绿灯</strong>
+              <p>估值不是开关，是仓位调节器。用上方实时面板的三票制总分：绿灯多买一点，红灯少买一点，不 all in / all out；单次偏离最多 ±5-10 个百分点。</p>
+            </div>
+            <div class="rule">
+              <strong>规则 3：大额分批</strong>
+              <p>基准 50% 立即 + 50% 分 6-12 个月；绿灯可首笔 60%-70%，红灯首笔 30%-40% 并拉长到 12 个月；拿不住就 12 个月定投。这是风险管理，不是预测涨跌。</p>
+            </div>
+            <div class="rule">
+              <strong>规则 4：再平衡</strong>
+              <p>每年一次，或触及资产偏离阈值（权益/债券 ±5pp、黄金 ±2pp、现金 ±3pp）；用新钱优先，卖高买低，不频繁。详见下方 07 节。</p>
+            </div>
+            <div class="rule">
+              <strong>规则 5：定投</strong>
+              <p>固定日期、自动扣款；涨也买、跌也买；大跌是定投买到更多份额的时候。</p>
+            </div>
+            <div class="rule">
+              <strong>规则 6：止盈/退出</strong>
+              <p>长期目标靠再平衡，不靠猜顶；3-5 年内要用的钱，提前降到债券/现金。</p>
+            </div>
+          </div>
+
+          <div class="traffic-grid" style="margin-top: 16px">
+            <div class="light green">
+              <h3><span class="dot"></span>绿灯：便宜</h3>
+              <p>三票总分 ≥ +2：PE、PB 分位偏低，或风险溢价分位偏高（至少两项给便宜票）</p>
+              <strong>定投 1.5x；权益可在目标上超配 5-10 个百分点</strong>
+            </div>
+            <div class="light yellow">
+              <h3><span class="dot"></span>黄灯：中性</h3>
+              <p>三票总分 0 或 +1：信号混合，或没有明显便宜/偏贵</p>
+              <strong>定投 1x；维持基准配置；按计划执行</strong>
+            </div>
+            <div class="light red">
+              <h3><span class="dot"></span>红灯：偏贵</h3>
+              <p>三票总分 ≤ -1：偏贵票多于便宜票（如 PE/PB 高分位，或 ERP 低分位）</p>
+              <strong>定投 0.5x；权益低配 5-10 个百分点；再平衡、多分批</strong>
+            </div>
+          </div>
+
+          <div class="callout">
+            <strong>提醒</strong>
+            <p>
+              估值不是精确择时工具，市场可以在高估区待很久，也可以在低估区继续跌。它只帮你调整“买多少”，不帮你预测“明天涨跌”。股权风险溢价 = 1/PE - 10 年期国债收益率（差值），这里用其历史分位而不是固定阈值；不同指数/口径会有差异，具体数值见上方估值面板。
+            </p>
+          </div>
+        </section>
+
+        <section id="build">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">07 / BUILD &amp; REBALANCE</p>
+              <h2>构建与调仓：把规则落到持仓</h2>
+            </div>
+            <p>选好目标只是开始。真正决定长期结果的，是：买哪些、每只买多少、什么时候调、以及限购时怎么不失控。</p>
+          </div>
+
+          <div class="subhead">
+            <h3>A. 构建：从目标到持仓的 6 步</h3>
+            <span>BUILD PLAYBOOK</span>
+          </div>
+          <div class="build-steps">
+            <div class="build-step">
+              <span class="num">01</span>
+              <h3>先把钱分成三笔</h3>
+              <ul>
+                <li><strong>应急金</strong>：6-12 个月生活费，放货币基金/存款，不参与风险配置。</li>
+                <li><strong>目标钱</strong>：3-5 年内要用的钱（首付、教育、结婚），只配保守/稳健档。</li>
+                <li><strong>长期钱</strong>：10 年以上不用的钱，才配成长/进取档；卫星桶亏光不影响生活。</li>
+              </ul>
+            </div>
+            <div class="build-step">
+              <span class="num">02</span>
+              <h3>写死战略配置与下限</h3>
+              <ul>
+                <li>用 01 表选一档，写下目标比例、可接受最大回撤、持有期限。</li>
+                <li>先算最大回撤金额：200 万 × -25% = -50 万；如果这让你睡不着，就降一档。</li>
+                <li>同时写下再平衡阈值：权益/债券 ±5pp、黄金 ±2pp、现金 ±3pp。</li>
+              </ul>
+            </div>
+            <div class="build-step">
+              <span class="num">03</span>
+              <h3>选基：少而精，4-6 只够用</h3>
+              <ul>
+                <li>每个指数只选 1 只；同指数 A/C 只选一个；总持仓控制在 4-6 只（不含货币）。</li>
+                <li>硬门槛：合并规模 ≥ 2 亿元（A+C 合计，太小有清盘/跟踪误差风险）；成立 ≥ 1 年；跟踪误差小；总费率低。</li>
+                <li>宽基指数优先 0.20%/年左右的运作费；QDII 0.6%-1.0%/年常见；超过 1.2%/年要非常小心。</li>
+                <li>场外必查：申购状态、单日限额、起购金额、确认/到账时间；限购时不要硬凑。</li>
+                <li>分红方式：积累期一般选「红利再投资」；提取期可改「现金分红」，以平台和基金规则为准。</li>
+              </ul>
+            </div>
+            <div class="build-step">
+              <span class="num">04</span>
+              <h3>按地区和资产落地</h3>
+              <ul>
+                <li>权益内部示例：A 股 75%（沪深300 50% + 中证500 15% + 中证红利 10%）、港股 10%（恒生指数）、美股 15%（标普500）。</li>
+                <li>想加恒生科技/纳指100：从对应区域里替换（如港股科技≤权益 10%、纳指≤权益 10%），不叠加成押注单一科技赛道。</li>
+                <li>债券内部：利率债 60% + 短债 40%；现金：货币/同业存单；黄金：黄金 ETF 联接。</li>
+              </ul>
+            </div>
+            <div class="build-step">
+              <span class="num">05</span>
+              <h3>执行买入：金额 × 估值 × 限购</h3>
+              <ul>
+                <li>先按目标算每只基金金额；单只基金金额不要超过单日限额，除非分多日。</li>
+                <li>大额分批：基准 50% 立即 + 50% 分 6-12 个月；绿灯首笔 60%-70%，红灯首笔 30%-40%。</li>
+                <li>定投固定在发薪后 1-3 天自动扣款；QDII 限购时不要设置超过限额的自动扣款。</li>
+                <li>交易日 15:00 前下单按当日净值；QDII T+2 确认，别用短期要用的钱。</li>
+              </ul>
+            </div>
+            <div class="build-step">
+              <span class="num">06</span>
+              <h3>记录、复核、不盯盘</h3>
+              <ul>
+                <li>记下每只基金：代码、份额类别、买入日期、金额、费率、触发原因。</li>
+                <li>每月看一次（只确认定投扣款成功）；每季度检查估值/限购/偏离；每年全面再平衡一次。</li>
+                <li>不按短期排名换基金；只因为费率、跟踪、限购或战略变化才换。</li>
+                <li>每年年底对照 IPS 复盘一次纪律执行，而不是只看收益。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="subhead">
+            <h3>场外落地清单（按当前模拟器生成）</h3>
+            <span id="buildMeta">目标 5-6% · 金额 ¥2,000,000 · 示例映射</span>
+          </div>
+          <p class="scroll-hint">← 左右滑动表格，查看全部列（金额 / 候选 / 费率 / 限购）→</p>
+          <div class="table-wrap">
+            <table class="build-table">
+              <thead>
+                <tr>
+                  <th>资产 / 指数</th>
+                  <th>占组合</th>
+                  <th>金额</th>
+                  <th>场外候选（A 类示例）</th>
+                  <th>费率（年 / 申购）</th>
+                  <th>当前状态 / 限购</th>
+                </tr>
+              </thead>
+              <tbody id="buildTbody">
+                <tr><td colspan="6" class="fund-empty">正在加载…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note" id="buildNote">
+            示例映射：权益内部 沪深300 50% / 中证500 15% / 中证红利 10% / 恒生指数 10% / 标普500 15%；债券内部 利率债 60% / 短债 40%；黄金、现金各按组合比例 100% 落地。仅为演示“怎么从配置表拆到场外基金”，不是推荐；金额会随上方模拟器变化。
+          </p>
+          <div class="callout warn" id="buildAlert">
+            <strong>限购提示</strong>
+            <p>正在检查当前清单里的限购/暂停项…</p>
+          </div>
+
+          <p class="table-note" style="margin-top: 12px">
+            <strong>组合穿透（按上面示例映射）</strong>：只看“权益 50%”不够，还要看地区与货币暴露；同一指数不要重复买（例如沪深300 与中证A500 高度重叠）。
+          </p>
+          <div class="stat-chips" id="xrayChips"></div>
+
+          <div class="subhead">
+            <h3>B. 再平衡：什么时候动、怎么动</h3>
+            <span>REBALANCING RULES</span>
+          </div>
+          <div class="rule-list">
+            <div class="rule">
+              <strong>规则 1：固定检查节奏</strong>
+              <p>每月只看不动（确认定投/自动扣款）；每季度检查估值、限购、偏离；每年做一次全面再平衡（固定日期，如生日或 12 月第一周）。只有触发阈值/现金流/目标变化才交易。</p>
+            </div>
+            <div class="rule">
+              <strong>规则 2：阈值带（pp = 百分点）</strong>
+              <p>权益 ±5pp、债券 ±5pp、黄金 ±2pp、现金 ±3pp。偏离 = 当前占比 − 目标占比。例如目标权益 50%，涨到 55.2% 即触发（+5.2pp）。单只基金/地区偏离 &gt; 5pp 时，优先在权益内部调整（减高配地区、补低配地区）。</p>
+            </div>
+            <div class="rule">
+              <strong>规则 3：现金流优先，卖在最后</strong>
+              <p>顺序：① 新钱/定投先补低配资产；② 分红/派息再投低配；③ 赎回高配买低配（同公司转换可能省申购费，规则以平台为准）；④ 只有偏离超阈值、目标变化或需要流动性时才卖出。</p>
+            </div>
+            <div class="rule">
+              <strong>规则 4：先看持有天数，再谈交易</strong>
+              <p>&lt; 7 天赎回几乎都是 1.5% 惩罚性赎回费，绝对避免；A 类再看 30/180/365/730 天档位，C 类看 7/30 天档位。每次再平衡的交易成本尽量控制在组合 0.1%-0.3% 以内；能用新钱就别卖。</p>
+            </div>
+            <div class="rule">
+              <strong>规则 5：估值 + 再平衡，不叠加成择时</strong>
+              <p>红灯且权益超配 &gt; 5pp：把权益减到目标或目标−5pp；绿灯且权益低配 &gt; 5pp：用新钱补到目标或目标+5pp。其余情况只按阈值带再平衡。估值不改变长期战略比例。</p>
+            </div>
+            <div class="rule">
+              <strong>规则 6：QDII 限购时的再平衡</strong>
+              <p>不要为了补美股而追高溢价场内 ETF。优先用新钱买开放资产；若美股长期被动低配 &gt; 5pp，评估低溢价时的场内 ETF 或书面调整战略权重。被动偏离不是“必须马上补齐”的理由。</p>
+            </div>
+            <div class="rule">
+              <strong>规则 7：只在这些时候改战略配置</strong>
+              <p>目标、期限、现金流、家庭责任或风险承受能力发生变化；不要因为短期涨跌、新闻或某个基金排名改。修改前更新 IPS，写下原因和日期；单次调整幅度建议 ≤ 5-10pp。</p>
+            </div>
+            <div class="rule">
+              <strong>规则 8：记录每次再平衡</strong>
+              <p>记下日期、触发原因（阈值/新钱/估值/目标变化）、每笔买卖金额和费率。每年复盘：成本、限购影响、纪律执行；不按 1 年收益高低换基金。</p>
+            </div>
+          </div>
+
+          <div class="callout info">
+            <strong>算例</strong>
+            <p>
+              200 万平衡组合（50/40/5/5）→ 权益 100 万、债券 80 万、黄金 10 万、现金 10 万。一年后权益涨到 116 万，债券 76 万，黄金 9 万，现金 9 万（合计 210 万）。权益占比 55.2%，比目标 50% 超 5.2pp → 触发再平衡。卖 11 万权益，买 8 万债券、1.5 万黄金、1.5 万现金，回到 50/40/5/5。若此时有 11 万新钱，可直接按缺口补债券/黄金/现金，减少卖出。
+            </p>
+          </div>
+
+          <div class="callout">
+            <strong>成本提醒</strong>
+            <p>
+              再平衡不是越频繁越好。每月/每季度小额调仓的申购费、赎回费和精力成本会累积；阈值带 + 年度检查 + 新钱优先，通常比“每月调回目标”更省费、更容易坚持。所有阈值是示例，可按你的资金量、平台费率和心理承受能力在 IPS 中微调。
+            </p>
+          </div>
+
+          <div class="subhead">
+            <h3>再平衡触发检查器</h3>
+            <span>REBALANCE CHECK</span>
+          </div>
+          <div class="rb-grid">
+            <div class="rb-card">
+              <h3>当前市值</h3>
+              <p class="calc-desc">默认带入上方模拟器的目标市值。修改任意一项，立即检查是否触发再平衡阈值。</p>
+              <div class="rb-inputs">
+                <div class="rb-input">
+                  <label for="rbEquity">权益（元）</label>
+                  <input id="rbEquity" data-rb="equity" type="number" min="0" step="10000" inputmode="numeric" />
+                </div>
+                <div class="rb-input">
+                  <label for="rbBond">债券（元）</label>
+                  <input id="rbBond" data-rb="bond" type="number" min="0" step="10000" inputmode="numeric" />
+                </div>
+                <div class="rb-input">
+                  <label for="rbGold">黄金（元）</label>
+                  <input id="rbGold" data-rb="gold" type="number" min="0" step="10000" inputmode="numeric" />
+                </div>
+                <div class="rb-input">
+                  <label for="rbCash">现金（元）</label>
+                  <input id="rbCash" data-rb="cash" type="number" min="0" step="10000" inputmode="numeric" />
+                </div>
+                <div class="rb-input full">
+                  <label for="rbNewMoney">本次新增资金（元，可选）</label>
+                  <input id="rbNewMoney" type="number" min="0" step="1000" value="0" inputmode="numeric" />
+                </div>
+              </div>
+              <div class="rb-actions">
+                <button class="mini-btn" type="button" id="rbReset">按当前模拟器配置重置</button>
+                <span class="rb-total" id="rbTotal">总计 —</span>
+              </div>
+              <div class="field-hint" style="margin-top: 10px">
+                阈值带：权益 ±5pp、债券 ±5pp、黄金 ±2pp、现金 ±3pp。偏离 = 当前占比 − 目标占比（百分点）；新增资金会先按目标缺口补低配，减少卖出。
+              </div>
+            </div>
+            <div class="rb-card">
+              <h3>偏离与动作</h3>
+              <div class="table-wrap" style="margin-top: 10px">
+                <table class="rb-table">
+                  <thead>
+                    <tr>
+                      <th>资产</th>
+                      <th>当前</th>
+                      <th>目标</th>
+                      <th>偏离</th>
+                      <th>阈值</th>
+                      <th>状态</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rbRows"></tbody>
+                </table>
+              </div>
+              <div class="rb-verdict" id="rbVerdict"></div>
+            </div>
+          </div>
+
+          <div class="subhead">
+            <h3>C. 用钱阶段、账户、汇率与大跌应对</h3>
+            <span>DECUMULATION &amp; GUARDRAILS</span>
+          </div>
+          <div class="rule-list">
+            <div class="rule">
+              <strong>先备 3-5 年支出</strong>
+              <p>进入提取期后，把 3-5 年要用的钱放现金/短债/到期国债，避免在下跌年份被迫卖权益；其余资金仍按目标配置。示例：每年支出 10 万，先备 30-50 万安全垫，再谈风险资产比例。</p>
+            </div>
+            <div class="rule">
+              <strong>提取顺序：先现金流，先高配</strong>
+              <p>优先用分红、利息、现金和短债；需要卖出时先卖超配资产，把提取和再平衡合并做，减少双边交易成本。每月/每季度固定转出，避免情绪化多提。</p>
+            </div>
+            <div class="rule">
+              <strong>动态提取护栏（示例）</strong>
+              <p>起始提取率 3%-4% 只是经验法则，不是保证。组合下跌 20%+ 时把当年支出压缩约 10%；上涨 20%+ 时可小幅提高，但不要把一次性高收益当成永久提高消费的依据。具体比例结合寿命、社保/养老金、医疗支出和顾问意见。</p>
+            </div>
+            <div class="rule">
+              <strong>大跌应对剧本（提前写）</strong>
+              <p>跌 10%：不看盘、照常定投；跌 20%：检查应急金/保险/再平衡阈值，不恐慌卖；跌 30%+：按 IPS 用新钱补低配，必要时再平衡，绝不上杠杆抄底。写下来，比临场决定可靠。</p>
+            </div>
+            <div class="rule">
+              <strong>账户与税：先放对账户</strong>
+              <p>个人养老金账户（年度额度以最新政策为准）可投 Y 份额指数基金，税延但通常锁定到退休，适合长期不用的钱；普通基金/证券账户保留流动性。医保、重疾/定寿、应急金先于投资。基金分红、QDII 预扣税、赎回到账时间等以基金合同和当地法规为准，必要时咨询税务/持牌顾问。</p>
+            </div>
+            <div class="rule">
+              <strong>汇率与地区风险</strong>
+              <p>港股/美股/黄金涉及港币/美元或美元计价，人民币升值会压低人民币计价收益。示例映射中海外权益约占权益的 25%（港股 10% + 美股 15%），不要把“全球分散”做成“汇率单边押注”；金额大的可用多币种账户或低溢价场内 ETF 分散执行风险。</p>
+            </div>
+          </div>
+          <div class="callout warn" style="margin-top: 14px">
+            <strong>提醒</strong>
+            <p>
+              提取率、账户税收、养老金额度和汇率判断高度依赖个人情况与最新政策；这里是通用框架，不是税务、法律或投资建议。
+            </p>
+          </div>
+        </section>
+
+        <section id="winrate">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">08 / WIN RATE</p>
+              <h2>胜率：不是每次都涨</h2>
+            </div>
+            <p>高胜率不是“买了就涨”，而是“长期达成目标的概率更高”。它来自时间、分散和纪律，不是预测。</p>
+          </div>
+
+          <div class="win-grid">
+            <div>
+              <div class="table-wrap">
+                <table class="win-table">
+                  <thead>
+                    <tr>
+                      <th>持有期</th>
+                      <th>保守</th>
+                      <th>平衡</th>
+                      <th>进取</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1 年</td>
+                      <td>较高</td>
+                      <td>中等</td>
+                      <td>较低</td>
+                    </tr>
+                    <tr>
+                      <td>3-5 年</td>
+                      <td>较高</td>
+                      <td>较高</td>
+                      <td>中高</td>
+                    </tr>
+                    <tr>
+                      <td>10 年+</td>
+                      <td>高</td>
+                      <td>高</td>
+                      <td>较高</td>
+                    </tr>
+                    <tr>
+                      <td>收益上限</td>
+                      <td>低</td>
+                      <td>中</td>
+                      <td>高</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="win-note">
+                历史经验示意，不是统计承诺；不同市场、起点、估值差异很大。权益比例越高，1 年正收益概率通常越低，但长期收益上限越高。
+              </p>
+            </div>
+
+            <div class="win-rules">
+              <h3>提高长期胜率的 7 条规则</h3>
+              <ul>
+                <li><strong>拉长持有期</strong>：10 年以上，别用 1 年的涨跌判断成败。</li>
+                <li><strong>分散</strong>：国内 + 全球 + 债券 + 黄金；不押单一市场/行业。</li>
+                <li><strong>低费用</strong>：200 万，1% 费用 = 2 万/年；省下的就是收益。</li>
+                <li><strong>定投/分批</strong>：降低买在最高点的风险，也降低你的后悔。</li>
+                <li><strong>估值定投</strong>：便宜多买、贵少买，不 all in / all out。</li>
+                <li><strong>再平衡</strong>：卖高买低，把风险拉回目标。</li>
+                <li><strong>不被迫卖出</strong>：应急金 + 保险 + 不加杠杆。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout">
+            <strong>胜率杀手</strong>
+            <p>追涨杀跌、高费用、杠杆、单一资产、没有应急金被迫卖出、频繁交易、听消息。它们不会让你一次亏光，但会让你长期跑输。</p>
+          </div>
+        </section>
+
+        <section id="ips">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">09 / ONE-PAGE IPS</p>
+              <h2>一页纸投资政策声明</h2>
+            </div>
+            <p>把规则写下来，贴在账户旁边。市场波动时，看规则，不看情绪。</p>
+          </div>
+
+          <div class="ips-card">
+            <h3>我的投资政策声明</h3>
+            <p>每季度检查一次，每年再平衡一次；不要每天看账户。写下来，比记在脑子里可靠。</p>
+            <div class="ips-grid">
+              <div class="ips-item"><b>GOAL</b>我的目标：____（例如：10 年后购买力 / 教育金 / 提前退休）</div>
+              <div class="ips-item"><b>HORIZON</b>期限：____ 年；这笔钱什么时候用？</div>
+              <div class="ips-item"><b>RISK</b>我能接受的最大回撤：____%；跌到 ____ 时我不会卖。</div>
+              <div class="ips-item"><b>ALLOCATION</b>目标配置：权益 __% / 债券 __% / 黄金 __% / 现金 __%</div>
+              <div class="ips-item"><b>FUNDS</b>每类 1 只，A/C 选：____；宽基为主，总费率 ≤ ____%/年</div>
+              <div class="ips-item"><b>CONTRIBUTION</b>每月投入：¥____；每年投入：¥____；扣款日：____</div>
+              <div class="ips-item"><b>ASSUMPTIONS</b>收益假设（费前）：权益 __% / 债券 __% / 黄金 __% / 现金 __%；通胀 __%</div>
+              <div class="ips-item"><b>COST</b>总费率目标：示例基金年运作费 ≤ ____%；申购费口径：折后 / 原价 ≤ ____%；一次性费用 ≤ ____%</div>
+              <div class="ips-item"><b>VALUATION</b>估值规则：绿灯 1.5x / 黄灯 1x / 红灯 0.5x；单次偏离 ≤ ____pp</div>
+              <div class="ips-item"><b>REBALANCE</b>再平衡：每年一次；阈值 权益 ±5pp / 债券 ±5pp / 黄金 ±2pp / 现金 ±3pp；用新钱优先</div>
+              <div class="ips-item"><b>LIMIT PLAN</b>限购预案：暂停/限购时改投 ____ 或场内 ETF（溢价 ≤ ____%）/ 等额度</div>
+              <div class="ips-item"><b>ACCOUNT &amp; TAX</b>账户：普通 / 个人养老金（Y 份额）；税后口径与赎回到账时间：____</div>
+              <div class="ips-item"><b>WITHDRAW</b>用钱阶段：先备 ____ 年支出；起始提取率 ____%；跌 20% 时支出压缩 ____%</div>
+              <div class="ips-item"><b>LIQUIDITY</b>应急金：____ 个月；放在：____；保险：____</div>
+              <div class="ips-item"><b>REVIEW</b>复盘日：每年 ____ 月；只检查纪律、成本、限购与跟踪误差</div>
+              <div class="ips-item"><b>NEVER</b>不做：杠杆 / all in / 非标 / 频繁交易 / 听消息 / 追高溢价 / 7 天内赎回</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="mistakes">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">10 / MISTAKES</p>
+              <h2>最常见的 8 个错误</h2>
+            </div>
+            <p>避开它们，比找到“圣杯策略”更有用。</p>
+          </div>
+          <div class="mistakes">
+            <div class="mistake">
+              <span class="x">×</span>
+              <div><strong>把 8% 当保本</strong><p>8% 需要权益风险；承诺保本高收益的，不是风险就是骗局。</p></div>
+            </div>
+            <div class="mistake">
+              <span class="x">×</span>
+              <div><strong>all in 单一资产</strong><p>单一股票、单一行业、单一房产；一次错，可能十年翻不了身。</p></div>
+            </div>
+            <div class="mistake">
+              <span class="x">×</span>
+              <div><strong>加杠杆</strong><p>杠杆放大收益，也放大回撤；爆仓会让你失去下一次机会。</p></div>
+            </div>
+            <div class="mistake">
+              <span class="x">×</span>
+              <div><strong>频繁交易 / 7 天内赎回</strong><p>7 天内赎回通常 1.5% 惩罚费，一次就吃掉很多年的超额收益；大多数择时长期跑输买入持有。</p></div>
+            </div>
+            <div class="mistake">
+              <span class="x">×</span>
+              <div><strong>没有应急金</strong><p>下跌时被迫卖出，是把浮亏变成实亏的最快方式。</p></div>
+            </div>
+            <div class="mistake">
+              <span class="x">×</span>
+              <div><strong>听消息/追热点</strong><p>你听到的时候，通常已经晚了；不懂的东西不碰。</p></div>
+            </div>
+            <div class="mistake">
+              <span class="x">×</span>
+              <div><strong>只看收益，不看费率</strong><p>同样是沪深300联接，运作费可能差 2-4 倍；C 类销售服务费按年收。200 万，1%/年 就是 2 万/年。</p></div>
+            </div>
+            <div class="mistake">
+              <span class="x">×</span>
+              <div><strong>忽视限购 / 追高溢价</strong><p>QDII 场外单日限 10 元还硬定投；场内 ETF 溢价 5% 以上仍追买。买不进去时，换方案比硬买更重要。</p></div>
+            </div>
+          </div>
+
+          <div class="disclaimer">
+            本文是教育性内容，不构成投资建议、税务建议或法律建议。所有预期收益、回撤、胜率均为历史经验或情景假设，不是承诺，也不代表未来表现。投资有风险，可能亏损本金；请根据自身目标、期限、现金流和风险承受能力做决定，必要时咨询持牌投资顾问。基金池、估值、费率、限购等数据来自免费公开接口的抓取快照，可能存在延迟、口径差异或错误，不构成任何产品推荐；具体产品的费率、税费、额度、汇率和规则以基金公司最新公告、销售平台及当地法规为准。
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        资产配置专题 · 从 3% 到 10% · 2026
+        <br />
+        <a href="./">← 返回 AI 副业实验室</a> · <a href="./dashboard.html">个人作战室</a> ·
+        <a href="./advisor-lab.html">顾问实验室</a> · 数据刷新：<code>npm run data</code>
+        <br />
+        相关文档：<code>2m-wealth-plan.md</code> / <code>wealth-strategy.md</code> · 数据源：韭圈儿指数估值公开接口、天天基金基金档案、东方财富中美国债收益率（快照）
+      </footer>
+    </div>
+
+    <script src="./data/asset-data.js"></script>
+    <script>
+      (() => {
+        const DATA = window.ASSET_DATA || null;
+
+        const PORTFOLIOS = [
+          {
+            id: 'p1',
+            name: '保守',
+            target: '3-4%',
+            equity: 20,
+            bond: 60,
+            gold: 10,
+            cash: 10,
+            expected: '3.0-4.0%',
+            drawdown: '-10~15%',
+            horizon: '1-3 年',
+            good: '1-3 年内要用的钱、极度厌恶波动、退休期',
+            bad: '想跑赢通胀、想 8%+ 的人',
+          },
+          {
+            id: 'p2',
+            name: '稳健',
+            target: '4-5%',
+            equity: 35,
+            bond: 50,
+            gold: 10,
+            cash: 5,
+            expected: '4.0-5.0%',
+            drawdown: '-15~20%',
+            horizon: '3-5 年',
+            good: '3-5 年不用的钱、能接受小波动、想比存款好一点',
+            bad: '不能接受任何浮亏的人',
+          },
+          {
+            id: 'p3',
+            name: '平衡',
+            target: '5-6%',
+            equity: 50,
+            bond: 40,
+            gold: 5,
+            cash: 5,
+            expected: '5.0-6.0%',
+            drawdown: '-22~28%',
+            horizon: '5-10 年',
+            good: '大多数人的起点；5-10 年不用的钱；能接受 20%+ 回撤',
+            bad: '1-3 年内要用的钱',
+          },
+          {
+            id: 'p4',
+            name: '成长',
+            target: '6-7%',
+            equity: 65,
+            bond: 25,
+            gold: 5,
+            cash: 5,
+            expected: '6.0-7.0%',
+            drawdown: '-30~35%',
+            horizon: '10 年以上',
+            good: '10 年以上；能接受 30% 回撤；想跑赢通胀',
+            bad: '短期要用的钱；不能承受浮亏的人',
+          },
+          {
+            id: 'p5',
+            name: '进取',
+            target: '7-8%',
+            equity: 80,
+            bond: 15,
+            gold: 3,
+            cash: 2,
+            expected: '7.0-8.0%',
+            drawdown: '-38~45%',
+            horizon: '10 年以上',
+            good: '10 年以上；强心脏；能坚持定投/再平衡',
+            bad: '容易在下跌时卖出的人',
+          },
+          {
+            id: 'p6',
+            name: '激进',
+            target: '8-10%',
+            equity: 95,
+            bond: 5,
+            gold: 0,
+            cash: 0,
+            expected: '8.0-10.0%（上沿，不保证）',
+            drawdown: '-45~55%',
+            horizon: '10 年以上',
+            good: '极少数人：能承受腰斩、全球分散、低成本、10 年以上、不加杠杆',
+            bad: '大多数人；短期要用的钱；不能接受腰斩的人',
+          },
+        ];
+
+        const BUILD_MAP = [
+          { asset: 'equity', group: 'cn_300', label: '沪深300', sub: 'A股核心宽基', within: 0.5, pick: '110020' },
+          { asset: 'equity', group: 'cn_500', label: '中证500', sub: 'A股中盘', within: 0.15, pick: '160119' },
+          { asset: 'equity', group: 'cn_dividend', label: '中证红利', sub: 'A股高股息/价值', within: 0.1, pick: '009051' },
+          { asset: 'equity', group: 'hk_hsi', label: '恒生指数', sub: '港股大盘', within: 0.1, pick: '000948' },
+          { asset: 'equity', group: 'us_sp500', label: '标普500', sub: '美股大盘（QDII）', within: 0.15, pick: null },
+          { asset: 'bond', group: 'bond_rate', label: '中债7-10年国开债', sub: '利率债/久期', within: 0.6, pick: '003358' },
+          { asset: 'bond', group: 'bond_short', label: '短债', sub: '中短债', within: 0.4, pick: '004672' },
+          { asset: 'gold', group: 'gold', label: '黄金ETF联接', sub: '黄金', within: 1, pick: '008142' },
+          { asset: 'cash', group: 'cash', label: '现金/货币', sub: '同业存单7天持有', within: 1, pick: '014430' },
+        ];
+
+        const RB_BANDS = { equity: 5, bond: 5, gold: 2, cash: 3 };
+        const RB_LABELS = { equity: '权益', bond: '债券', gold: '黄金', cash: '现金' };
+
+        const ASSUMPTION_SPREAD = { equity: 0.5, bond: 0.5, gold: 1, cash: 0.25 };
+        const ASSUMPTION_FALLBACK = { equity: 7.5, bond: 3, gold: 2, cash: 1.75, inflation: 2 };
+
+        const STRESSES = [
+          {
+            name: '2008 式全球衰退',
+            shocks: { equity: -45, bond: 5, gold: 5, cash: 0 },
+            desc: '权益 -45% · 债券 +5% · 黄金 +5% · 现金 0%',
+          },
+          {
+            name: '2015 式 A 股急跌',
+            shocks: { equity: -35, bond: 3, gold: 0, cash: 0 },
+            desc: '权益 -35% · 债券 +3% · 黄金/现金 0%',
+          },
+          {
+            name: '2022 式股债双杀',
+            shocks: { equity: -20, bond: -8, gold: 0, cash: 0 },
+            desc: '权益 -20% · 债券 -8% · 黄金/现金 0%',
+          },
+          {
+            name: '利率快速上行',
+            shocks: { equity: -15, bond: -10, gold: -3, cash: 0 },
+            desc: '权益 -15% · 债券 -10% · 黄金 -3% · 现金 0%',
+          },
+        ];
+
+        const QUIZ = [
+          {
+            key: 'horizon',
+            q: '1. 这笔钱计划多久不用？',
+            options: [
+              ['1 年以内', 0],
+              ['1-3 年', 1],
+              ['3-5 年', 2],
+              ['5-10 年', 3],
+              ['10 年以上', 4],
+            ],
+          },
+          {
+            key: 'behavior',
+            q: '2. 投入 100 万，半年跌到 85 万，你会怎么做？',
+            options: [
+              ['全部卖出，避免继续亏', 0],
+              ['卖一部分，降低焦虑', 1],
+              ['继续持有，按计划定投', 2],
+              ['再加仓，因为更便宜', 3],
+            ],
+          },
+          {
+            key: 'drawdown',
+            q: '3. 你能接受的最大账面回撤是多少？',
+            options: [
+              ['几乎不能亏（小于 10%）', 0],
+              ['10%-20%', 1],
+              ['20%-30%', 2],
+              ['30%-45%', 3],
+              ['45% 以上也扛得住', 4],
+            ],
+          },
+          {
+            key: 'buffer',
+            q: '4. 你的应急金和收入情况？',
+            options: [
+              ['没有应急金 / 收入不稳定', 0],
+              ['有 3-6 个月生活费', 1],
+              ['有 6-12 个月生活费', 2],
+              ['12 个月以上且收入稳定', 3],
+            ],
+          },
+          {
+            key: 'experience',
+            q: '5. 你的投资经验？',
+            options: [
+              ['只有存款 / 货币基金', 0],
+              ['买过债基 / 银行理财', 1],
+              ['买过指数基金 / ETF，经历过亏损', 2],
+              ['经历过 30%+ 回撤仍按计划持有', 3],
+            ],
+          },
+          {
+            key: 'goal',
+            q: '6. 这笔钱的首要目标？',
+            options: [
+              ['尽量不亏', 0],
+              ['跑赢存款 / 通胀', 1],
+              ['长期增值，接受波动', 2],
+              ['追求高增长，能接受高波动', 3],
+            ],
+          },
+        ];
+
+        let selected = 'p3';
+        let amount = 2000000;
+
+        let bucketMode = false;
+        let liqPct = 20;
+        let satPct = 10;
+
+        let fundCategory = 'all';
+        let fundOpenOnly = false;
+
+        let calcPairId = 'cn_300_efund';
+        let calcAmount = 1000000;
+        let calcYears = 3;
+        let feeMode = 'discount';
+
+        let lastQuiz = null;
+
+        const ASSET_STATE_KEY = 'asset-lab.state.v1';
+
+        const $ = (id) => document.getElementById(id);
+
+        function esc(value) {
+          return String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => {
+            switch (ch) {
+              case '&':
+                return '&amp;';
+              case '<':
+                return '&lt;';
+              case '>':
+                return '&gt;';
+              case '"':
+                return '&quot;';
+              default:
+                return '&#39;';
+            }
+          });
+        }
+
+        function fmt(value) {
+          return `¥${Math.round(Number(value) || 0).toLocaleString('zh-CN')}`;
+        }
+
+        function fmtPp(value) {
+          const n = Number(value) || 0;
+          return `${n > 0 ? '+' : ''}${n.toFixed(1)}pp`;
+        }
+
+        function fmtPct(value, digits = 1) {
+          if (value === null || value === undefined || Number.isNaN(Number(value))) return '—';
+          return `${Number(value).toFixed(digits)}%`;
+        }
+
+        function fmtSignedScore(n) {
+          return n > 0 ? `+${n}` : `${n}`;
+        }
+
+        function portfolio(id) {
+          return PORTFOLIOS.find((item) => item.id === id) || PORTFOLIOS[2];
+        }
+
+        function groupInfo(key) {
+          if (!DATA) return { key, name: key, category: '', role: '', note: '' };
+          return DATA.groups.find((g) => g.key === key) || { key, name: key, category: '', role: '', note: '' };
+        }
+
+        function pairInfo(id) {
+          if (!DATA) return { id, label: id, group: '', primary: false };
+          return DATA.pairs.find((p) => p.id === id) || { id, label: id, group: '', primary: false };
+        }
+
+        function pairFunds(pairId) {
+          if (!DATA) return [];
+          return DATA.funds.filter((f) => f.pairId === pairId);
+        }
+
+        function pairA(pairId) {
+          const list = pairFunds(pairId);
+          return list.find((f) => f.shareClass === 'A') || list.find((f) => f.shareClass !== 'C') || null;
+        }
+
+        function pairC(pairId) {
+          return pairFunds(pairId).find((f) => f.shareClass === 'C') || null;
+        }
+
+        function findFund(code) {
+          if (!DATA) return null;
+          return DATA.funds.find((f) => f.code === code) || null;
+        }
+
+        /* ----------------------------- 假设 / 收益 / 目标工具 ----------------------------- */
+
+        function numberFromInput(id, fallback) {
+          const el = $(id);
+          if (!el) return fallback;
+          const value = Number(el.value);
+          return Number.isFinite(value) ? value : fallback;
+        }
+
+        function readAssumptions() {
+          const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+          return {
+            equity: clamp(numberFromInput('assumeEquity', ASSUMPTION_FALLBACK.equity), -5, 20),
+            bond: clamp(numberFromInput('assumeBond', ASSUMPTION_FALLBACK.bond), -5, 15),
+            gold: clamp(numberFromInput('assumeGold', ASSUMPTION_FALLBACK.gold), -5, 15),
+            cash: clamp(numberFromInput('assumeCash', ASSUMPTION_FALLBACK.cash), -5, 10),
+            inflation: clamp(numberFromInput('assumeInflation', ASSUMPTION_FALLBACK.inflation), 0, 15),
+          };
+        }
+
+        function expectedRange(p) {
+          const a = readAssumptions();
+          const low =
+            (p.equity * (a.equity - ASSUMPTION_SPREAD.equity) +
+              p.bond * (a.bond - ASSUMPTION_SPREAD.bond) +
+              p.gold * (a.gold - ASSUMPTION_SPREAD.gold) +
+              p.cash * (a.cash - ASSUMPTION_SPREAD.cash)) /
+            100;
+          const high =
+            (p.equity * (a.equity + ASSUMPTION_SPREAD.equity) +
+              p.bond * (a.bond + ASSUMPTION_SPREAD.bond) +
+              p.gold * (a.gold + ASSUMPTION_SPREAD.gold) +
+              p.cash * (a.cash + ASSUMPTION_SPREAD.cash)) /
+            100;
+          const mid = (p.equity * a.equity + p.bond * a.bond + p.gold * a.gold + p.cash * a.cash) / 100;
+          return { low, high, mid };
+        }
+
+        function parseTargetRange(target) {
+          const m = String(target).match(/([\d.]+)\s*-\s*([\d.]+)/);
+          return m ? { low: Number(m[1]), high: Number(m[2]) } : null;
+        }
+
+        function parseDrawdownRange(drawdown) {
+          const nums = (String(drawdown).match(/\d+(?:\.\d+)?/g) || []).map(Number);
+          if (!nums.length) return { low: 0, high: 0 };
+          return { low: Math.min(...nums), high: Math.max(...nums) };
+        }
+
+        function investableAmount() {
+          if (!bucketMode) return amount;
+          const remain = Math.max(0, 100 - liqPct - satPct) / 100;
+          return amount * remain;
+        }
+
+        function portfolioOpFee(p) {
+          if (!DATA) return null;
+          let fee = 0;
+          BUILD_MAP.forEach((item) => {
+            const assetPct = p[item.asset] || 0;
+            if (!assetPct) return;
+            const fund = item.pick ? findFund(item.pick) : bestAForGroup(item.group);
+            if (!fund) return;
+            fee += (assetPct / 100) * item.within * (fund.fees ? fund.fees.opPct || 0 : 0);
+          });
+          return fee;
+        }
+
+        function futureValue(start, monthly, years, annualRatePct) {
+          const months = Math.round(years * 12);
+          if (months <= 0) return start;
+          const annual = annualRatePct / 100;
+          const rm = Math.pow(1 + annual, 1 / 12) - 1;
+          const growth = Math.pow(1 + rm, months);
+          let fv = start * growth;
+          if (monthly > 0) {
+            const annuity = Math.abs(rm) < 1e-12 ? months : ((growth - 1) / rm) * (1 + rm);
+            fv += monthly * annuity;
+          }
+          return fv;
+        }
+
+        function futureValueWithEarlyCrash(start, monthly, years, annualRatePct, crashDropPct, crashYears = 2) {
+          if (years <= crashYears) {
+            return futureValue(start, monthly, years, annualRatePct) * (1 + crashDropPct / 100);
+          }
+          const annual = annualRatePct / 100;
+          const rm = Math.pow(1 + annual, 1 / 12) - 1;
+          let balance = start;
+          for (let m = 0; m < crashYears * 12; m += 1) balance = (balance + monthly) * (1 + rm);
+          balance *= 1 + crashDropPct / 100;
+          const remainMonths = Math.round((years - crashYears) * 12);
+          for (let m = 0; m < remainMonths; m += 1) balance = (balance + monthly) * (1 + rm);
+          return balance;
+        }
+
+        function requiredAnnualReturn(start, monthly, years, target) {
+          if (!(target > 0) || !(years > 0)) return null;
+          const f = (annualRate) => futureValue(start, monthly, years, annualRate * 100) - target;
+          let lo = -0.9;
+          let hi = 2.0;
+          if (f(lo) > 0 || f(hi) < 0) return null;
+          for (let i = 0; i < 80; i += 1) {
+            const mid = (lo + hi) / 2;
+            if (f(mid) > 0) hi = mid;
+            else lo = mid;
+          }
+          return ((lo + hi) / 2) * 100;
+        }
+
+        function requiredMonthlyContribution(start, years, target, annualRatePct) {
+          const months = Math.round(years * 12);
+          if (months <= 0) return 0;
+          const annual = annualRatePct / 100;
+          const rm = Math.pow(1 + annual, 1 / 12) - 1;
+          const growth = Math.pow(1 + rm, months);
+          const withoutContrib = start * growth;
+          if (withoutContrib >= target) return 0;
+          if (Math.abs(rm) < 1e-12) return (target - withoutContrib) / months;
+          const annuity = ((growth - 1) / rm) * (1 + rm);
+          return (target - withoutContrib) / annuity;
+        }
+
+        function dataAgeInfo(iso) {
+          const t = Date.parse(iso || '');
+          if (!Number.isFinite(t)) return { text: '', stale: false };
+          const hours = Math.max(0, (Date.now() - t) / 3600000);
+          if (hours < 1) return { text: '（刚刚）', stale: false };
+          if (hours < 24) return { text: `（${Math.round(hours)} 小时前）`, stale: false };
+          const days = Math.round(hours / 24);
+          return { text: days > 7 ? `（已 ${days} 天，建议刷新）` : `（${days} 天前）`, stale: days > 7 };
+        }
+
+        function readAssetState() {
+          try {
+            const raw = window.localStorage.getItem(ASSET_STATE_KEY);
+            return raw ? JSON.parse(raw) : {};
+          } catch {
+            return {};
+          }
+        }
+
+        function applyAssetState(state) {
+          if (!state || typeof state !== 'object') return;
+          if (state.selected && PORTFOLIOS.some((p) => p.id === state.selected)) selected = state.selected;
+          if (Number.isFinite(Number(state.amount))) {
+            amount = Math.max(100000, Math.min(10000000, Number(state.amount)));
+          }
+          bucketMode = Boolean(state.bucketMode);
+          if (Number.isFinite(Number(state.liqPct))) liqPct = Math.max(0, Math.min(40, Number(state.liqPct)));
+          if (Number.isFinite(Number(state.satPct))) satPct = Math.max(0, Math.min(30, Number(state.satPct)));
+          if (typeof state.fundCategory === 'string') fundCategory = state.fundCategory;
+          fundOpenOnly = Boolean(state.fundOpenOnly);
+          if (typeof state.calcPairId === 'string' && DATA && DATA.pairs.some((p) => p.id === state.calcPairId)) {
+            calcPairId = state.calcPairId;
+          }
+          if (Number.isFinite(Number(state.calcAmount))) {
+            calcAmount = Math.max(100000, Math.min(10000000, Number(state.calcAmount)));
+          }
+          if (Number.isFinite(Number(state.calcYears))) {
+            calcYears = Math.max(0.5, Math.min(10, Number(state.calcYears)));
+          }
+          if (state.feeMode === 'original' || state.feeMode === 'discount') feeMode = state.feeMode;
+          const a = state.assumptions;
+          if (a && typeof a === 'object') {
+            const set = (id, value, lo, hi) => {
+              const el = $(id);
+              if (!el || !Number.isFinite(Number(value))) return;
+              el.value = Math.max(lo, Math.min(hi, Number(value)));
+            };
+            set('assumeEquity', a.equity, -5, 20);
+            set('assumeBond', a.bond, -5, 15);
+            set('assumeGold', a.gold, -5, 15);
+            set('assumeCash', a.cash, -5, 10);
+            set('assumeInflation', a.inflation, 0, 15);
+          }
+        }
+
+        function saveAssetState() {
+          try {
+            const state = {
+              selected,
+              amount,
+              bucketMode,
+              liqPct,
+              satPct,
+              fundCategory,
+              fundOpenOnly,
+              calcPairId,
+              calcAmount,
+              calcYears,
+              feeMode,
+              assumptions: readAssumptions(),
+              updatedAt: Date.now(),
+            };
+            window.localStorage.setItem(ASSET_STATE_KEY, JSON.stringify(state));
+          } catch {
+            // localStorage unavailable; keep working in memory.
+          }
+        }
+
+        function syncFundFilterUI() {
+          document.querySelectorAll('[data-fund-cat]').forEach((btn) => {
+            btn.classList.toggle('is-active', btn.dataset.fundCat === fundCategory);
+          });
+          const openOnly = $('fundOpenOnly');
+          if (openOnly) openOnly.checked = fundOpenOnly;
+        }
+
+        /* ----------------------------- 估值 ----------------------------- */
+
+        function valuationScore(v) {
+          const scoreOf = (pct, invert) => {
+            if (pct === null || pct === undefined) return 0;
+            if (!invert) {
+              if (pct < 30) return 1;
+              if (pct > 70) return -1;
+              return 0;
+            }
+            if (pct > 70) return 1;
+            if (pct < 30) return -1;
+            return 0;
+          };
+          const peScore = scoreOf(v.pePct, false);
+          const pbScore = scoreOf(v.pbPct, false);
+          const erpScore = scoreOf(v.erpPct, true);
+          const score = peScore + pbScore + erpScore;
+          const light = score >= 2 ? 'green' : score <= -1 ? 'red' : 'yellow';
+          return { peScore, pbScore, erpScore, score, light };
+        }
+
+        function lightLabel(light) {
+          if (light === 'green') return '绿灯 · 便宜';
+          if (light === 'red') return '红灯 · 偏贵';
+          return '黄灯 · 中性';
+        }
+
+        function lightAction(light) {
+          if (light === 'green') return { mult: '定投 1.5x', detail: '权益可在目标上超配 5-10pp' };
+          if (light === 'red') return { mult: '定投 0.5x', detail: '权益低配 5-10pp，再平衡/多分批' };
+          return { mult: '定投 1.0x', detail: '维持基准配置，按计划执行' };
+        }
+
+        function scoreClass(score) {
+          if (score > 0) return 'score-pos';
+          if (score < 0) return 'score-neg';
+          return 'score-zero';
+        }
+
+        function clampBar(pct) {
+          const n = Number(pct);
+          if (!Number.isFinite(n)) return 0;
+          return Math.max(2, Math.min(98, n));
+        }
+
+        function renderValuation() {
+          if (!DATA) return;
+          const grid = $('valuationGrid');
+          const summary = $('valSummary');
+          if (!grid) return;
+          const groups = { green: [], yellow: [], red: [] };
+          const cards = DATA.valuations.map((v) => {
+            const signal = valuationScore(v);
+            groups[signal.light].push(v);
+            const action = lightAction(signal.light);
+            const historyHtml = v.historyNote
+              ? `<span class="val-foot" style="display:block;margin-top:4px">${esc(v.historyNote)}</span>`
+              : '';
+            return `
+              <article class="val-card tone-${signal.light}">
+                <div class="val-head">
+                  <div>
+                    <strong>${esc(v.name)}</strong>
+                    <small>${esc(v.category)} · ${esc(v.role)} · <span style="white-space: nowrap">数据 ${esc(v.updateDate || '—')}</span></small>
+                  </div>
+                  <span class="val-light">${lightLabel(signal.light)}</span>
+                </div>
+                <div class="val-metrics">
+                  <div class="val-metric">
+                    <span>PE · 10年分位</span>
+                    <b>${v.pe != null ? v.pe.toFixed(2) : '—'}<em>${v.pePct != null ? v.pePct.toFixed(1) + '%' : '—'}</em></b>
+                    <div class="val-bar"><i style="left:${clampBar(v.pePct)}%"></i></div>
+                    <small>分位越低越便宜</small>
+                  </div>
+                  <div class="val-metric">
+                    <span>PB · 10年分位</span>
+                    <b>${v.pb != null ? v.pb.toFixed(2) : '—'}<em>${v.pbPct != null ? v.pbPct.toFixed(1) + '%' : '—'}</em></b>
+                    <div class="val-bar"><i style="left:${clampBar(v.pbPct)}%"></i></div>
+                    <small>分位越低越便宜</small>
+                  </div>
+                  <div class="val-metric">
+                    <span>股息率</span>
+                    <b>${v.dividendYield != null ? v.dividendYield.toFixed(2) : '—'}<em>%</em></b>
+                    <small>数据商标注：${esc(v.rawLabel || '—')}</small>
+                  </div>
+                  <div class="val-metric">
+                    <span>风险溢价(差值) · 分位</span>
+                    <b>${v.erp != null ? v.erp.toFixed(2) : '—'}<em>${v.erpPct != null ? v.erpPct.toFixed(1) + '%' : '—'}</em></b>
+                    <div class="val-bar"><i style="left:${clampBar(v.erpPct)}%"></i></div>
+                    <small>分位越高，股票相对债券越便宜</small>
+                  </div>
+                </div>
+                <div class="val-score">
+                  <span class="${scoreClass(signal.peScore)}">PE ${fmtSignedScore(signal.peScore)}</span>
+                  <span class="${scoreClass(signal.pbScore)}">PB ${fmtSignedScore(signal.pbScore)}</span>
+                  <span class="${scoreClass(signal.erpScore)}">ERP ${fmtSignedScore(signal.erpScore)}</span>
+                  <span class="${scoreClass(signal.score)}">总分 ${fmtSignedScore(signal.score)}</span>
+                </div>
+                <div class="val-action">
+                  <strong>${action.mult} · ${action.detail}</strong>
+                  ${historyHtml}
+                </div>
+              </article>
+            `;
+          });
+          grid.innerHTML = cards.join('');
+          if (summary) {
+            const names = (list) => (list.length ? list.map((v) => v.name).join('、') : '暂无');
+            summary.innerHTML = `
+              <span class="stat-chip green">绿灯 <b>${groups.green.length}</b> ${esc(names(groups.green))}</span>
+              <span class="stat-chip gold">黄灯 <b>${groups.yellow.length}</b> ${esc(names(groups.yellow))}</span>
+              <span class="stat-chip coral">红灯 <b>${groups.red.length}</b> ${esc(names(groups.red))}</span>
+              <span class="stat-chip">覆盖 <b>${DATA.valuations.length}</b> 个指数</span>
+            `;
+          }
+          renderMacroStrip();
+        }
+
+        function renderMacroStrip() {
+          const el = $('macroStrip');
+          if (!el) return;
+          const m = DATA && DATA.macro;
+          if (!m || m.china10y == null) {
+            el.innerHTML = '<span class="stat-chip">利率环境：未抓取（运行 npm run data:refresh）</span>';
+            return;
+          }
+          const fmt2 = (n) => (n == null || !Number.isFinite(Number(n)) ? '—' : `${Number(n).toFixed(2)}%`);
+          const spreadCN = m.china10y != null && m.china2y != null ? m.china10y - m.china2y : null;
+          const spreadUS = m.us10y != null && m.us2y != null ? m.us10y - m.us2y : null;
+          el.innerHTML = `
+            <span class="stat-chip">中国 10Y 国债 <b>${fmt2(m.china10y)}</b></span>
+            <span class="stat-chip">美国 10Y 国债 <b>${fmt2(m.us10y)}</b></span>
+            <span class="stat-chip">中国 10Y-2Y 利差 <b>${spreadCN == null ? '—' : `${spreadCN > 0 ? '+' : ''}${spreadCN.toFixed(2)}pp`}</b></span>
+            <span class="stat-chip">美国 10Y-2Y 利差 <b>${spreadUS == null ? '—' : `${spreadUS > 0 ? '+' : ''}${spreadUS.toFixed(2)}pp`}</b></span>
+            <span class="stat-chip">数据日期 <b>${esc(m.date || '—')}</b> <span>· 债券票息与久期决策参考</span></span>
+          `;
+        }
+
+        /* ----------------------------- 基金池 ----------------------------- */
+
+        function parseRateText(purchase) {
+          if (purchase.fixedYuan != null) return `每笔 ${fmt(purchase.fixedYuan)}`;
+          return `${purchase.ratePct != null ? purchase.ratePct : 0}%`;
+        }
+
+        function purchaseFee(fund, amountValue, mode = 'discount') {
+          const tiers = fund.purchaseTiers || [];
+          let tier = tiers.find(
+            (t) => amountValue >= (t.minYuan || 0) && (t.maxYuan == null || amountValue <= t.maxYuan + 0.005),
+          );
+          if (!tier) tier = tiers[tiers.length - 1] || { label: '全部金额', currentRatePct: 0, currentFixedYuan: null };
+          let ratePct = tier.currentRatePct;
+          let fixedYuan = tier.currentFixedYuan;
+          if (mode === 'original') {
+            if (tier.originalFixedYuan != null) {
+              fixedYuan = tier.originalFixedYuan;
+              ratePct = null;
+            } else if (tier.originalRatePct != null) {
+              ratePct = tier.originalRatePct;
+              fixedYuan = null;
+            }
+          }
+          let fee = 0;
+          if (fixedYuan != null) {
+            fee = fixedYuan;
+          } else {
+            const rate = (ratePct || 0) / 100;
+            fee = rate > 0 ? amountValue - amountValue / (1 + rate) : 0;
+          }
+          return {
+            fee,
+            ratePct,
+            fixedYuan,
+            rateText: parseRateText({ ratePct, fixedYuan }),
+            label: tier.label && tier.label !== '---' ? tier.label : '统一',
+          };
+        }
+
+        function redemptionFee(fund, amountValue, years) {
+          const days = Math.max(0, Math.round(years * 365));
+          const tiers = fund.redeemTiers || [];
+          let tier = tiers.find((t) => days >= (t.minDays || 0) && (t.maxDays == null || days <= t.maxDays));
+          if (!tier) tier = tiers[tiers.length - 1] || { ratePct: 0, label: '—' };
+          const ratePct = tier.ratePct || 0;
+          return {
+            fee: amountValue * (ratePct / 100),
+            ratePct,
+            days,
+            label: tier.label || '—',
+          };
+        }
+
+        function holdingFee(fund, amountValue, years) {
+          return amountValue * ((fund.fees ? fund.fees.opPct : 0) / 100) * years;
+        }
+
+        function totalFee(fund, amountValue, years, mode = 'discount') {
+          const purchase = purchaseFee(fund, amountValue, mode);
+          const redeem = redemptionFee(fund, amountValue, years);
+          const holding = holdingFee(fund, amountValue, years);
+          const total = purchase.fee + redeem.fee + holding;
+          return { purchase, redeem, holding, total, pct: amountValue > 0 ? (total / amountValue) * 100 : 0 };
+        }
+
+        function formatTradingDays(days) {
+          if (days === null || days === undefined || !Number.isFinite(days)) return '—';
+          if (days <= 1) return '1 个交易日';
+          const n = Math.round(days).toLocaleString('zh-CN');
+          if (days < 250) return `${n} 个交易日`;
+          const years = days / 250;
+          if (years < 10) return `${n} 个交易日（约 ${years.toFixed(1)} 年）`;
+          return `${n} 个交易日（约 ${Math.round(years)} 年）`;
+        }
+
+        function fundStatusMeta(fund, amountValue) {
+          const limitText = fund.dailyLimitText && fund.dailyLimitText !== '—' ? fund.dailyLimitText : '';
+          if (fund.purchaseStatus === '暂停申购') {
+            return {
+              kind: 'suspended',
+              label: '暂停申购',
+              sub: limitText ? `页面显示限额 ${limitText}，但当前按暂停申购处理` : '等待额度恢复或换标的',
+              days: null,
+            };
+          }
+          if (fund.purchaseStatus === '限大额') {
+            const lim = fund.dailyLimitYuan;
+            if (lim && lim > 0) {
+              const days = Math.ceil(amountValue / lim);
+              if (amountValue <= lim) {
+                return { kind: 'limited', label: `限大额 · ${limitText}/日`, sub: '当前金额在单日限额内，1 天可买', days: 1 };
+              }
+              return {
+                kind: days > 20 ? 'hard' : 'limited',
+                label: `限大额 · ${limitText}/日`,
+                sub: `当前金额约需 ${formatTradingDays(days)}`,
+                days,
+              };
+            }
+            return {
+              kind: 'limited',
+              label: '限大额',
+              sub: limitText ? `单日限额 ${limitText}` : '限额以平台为准',
+              days: null,
+            };
+          }
+          if (fund.purchaseStatus === '开放申购') {
+            if (fund.dailyLimitYuan && fund.dailyLimitYuan < 1e8 && amountValue > fund.dailyLimitYuan) {
+              const days = Math.ceil(amountValue / fund.dailyLimitYuan);
+              return {
+                kind: days > 20 ? 'hard' : 'limited',
+                label: '开放申购（大额限额）',
+                sub: `页面限额 ${limitText}/日，约需 ${formatTradingDays(days)}`,
+                days,
+              };
+            }
+            return {
+              kind: 'open',
+              label: '开放申购',
+              sub: !limitText && !fund.dailyLimitYuan
+                ? '限额以实际平台为准'
+                : fund.dailyLimitYuan && fund.dailyLimitYuan < 1e8
+                  ? `单日限额 ${limitText}`
+                  : '无实际限额',
+              days: 1,
+            };
+          }
+          return {
+            kind: 'limited',
+            label: fund.purchaseStatus || '未知',
+            sub: limitText ? `页面限额 ${limitText}` : '以平台为准',
+            days: null,
+          };
+        }
+
+        function statusBadgeClass(kind) {
+          if (kind === 'open') return 'open';
+          if (kind === 'limited') return 'limited';
+          return 'suspended';
+        }
+
+        function purchaseDisplay(fund) {
+          const tier = (fund.purchaseTiers || [])[0];
+          if (!tier) return { main: '—', sub: '' };
+          const main = tier.currentFixedYuan != null ? `每笔 ${tier.currentFixedYuan} 元` : `${tier.currentRatePct != null ? tier.currentRatePct : 0}%`;
+          let sub = '按金额分档';
+          if (fund.purchaseHasDiscount && tier.originalRatePct != null && tier.originalRatePct !== tier.currentRatePct) {
+            sub = `原 ${tier.originalRatePct}% → 折后`;
+          } else if ((tier.currentRatePct || 0) === 0 && tier.currentFixedYuan == null) {
+            sub = '无申购费';
+          }
+          return { main, sub };
+        }
+
+        function tierShort(tier) {
+          if (!tier) return '';
+          if (tier.maxDays === 6) return '<7天';
+          if ((tier.minDays || 0) === 0 && tier.maxDays != null) return `≤${tier.maxDays}天`;
+          if (tier.maxDays == null) return `≥${tier.minDays}天`;
+          return `${tier.minDays}-${tier.maxDays}天`;
+        }
+
+        function redeemDisplay(fund) {
+          const tiers = fund.redeemTiers || [];
+          if (!tiers.length) return '0%';
+          const zero = tiers.find((t) => (t.ratePct || 0) === 0 && (t.minDays || 0) > 0);
+          const first = tiers[0];
+          const parts = [];
+          if (first && (first.ratePct || 0) > 0) parts.push(`${tierShort(first)} ${first.ratePct}%`);
+          if (zero) parts.push(`${tierShort(zero)} 0%`);
+          return parts.length ? parts.join(' · ') : '0%';
+        }
+
+        function renderFundsStatic() {
+          if (!DATA) return;
+          const stamp = $('fundStamp');
+          const valStamp = $('valStamp');
+          if (stamp) stamp.textContent = DATA.generatedAt;
+          if (valStamp) valStamp.textContent = DATA.generatedAt;
+          const age = dataAgeInfo(DATA.generatedAtIso);
+          ['fundAge', 'valAge'].forEach((id) => {
+            const el = $(id);
+            if (!el) return;
+            el.textContent = age.text;
+            el.classList.toggle('stale', age.stale);
+          });
+          if ($('statFunds')) $('statFunds').textContent = DATA.funds.length;
+          if ($('statIndices')) $('statIndices').textContent = DATA.valuations.length;
+
+          const counts = { open: 0, limited: 0, suspended: 0 };
+          DATA.funds.forEach((f) => {
+            if (f.purchaseStatus === '开放申购') counts.open += 1;
+            else if (f.purchaseStatus === '限大额') counts.limited += 1;
+            else if (f.purchaseStatus === '暂停申购') counts.suspended += 1;
+          });
+          const summary = $('fundSummary');
+          if (summary) {
+            summary.innerHTML = `
+              <span class="stat-chip">候选 <b>${DATA.funds.length}</b> 个份额</span>
+              <span class="stat-chip green">开放申购 <b>${counts.open}</b></span>
+              <span class="stat-chip gold">限大额 <b>${counts.limited}</b></span>
+              <span class="stat-chip coral">暂停申购 <b>${counts.suspended}</b></span>
+            `;
+          }
+
+          const usFunds = DATA.funds.filter((f) => f.group === 'us_sp500' || f.group === 'us_ndx');
+          if (usFunds.length) {
+            const suspended = usFunds.filter((f) => f.purchaseStatus === '暂停申购').length;
+            const limited = usFunds.filter((f) => f.purchaseStatus === '限大额').length;
+            const limits = usFunds
+              .filter((f) => f.purchaseStatus === '限大额' && f.shareClass === 'A' && f.dailyLimitYuan)
+              .map((f) => f.dailyLimitYuan);
+            const maxLimit = limits.length ? Math.max(...limits) : 0;
+            const alert = $('qdiiAlert');
+            if (alert) {
+              alert.querySelector('p').innerHTML = `当前快照：标普500 / 纳指100 场外共 <strong>${usFunds.length}</strong> 个份额，其中 <strong>${suspended}</strong> 个暂停申购、<strong>${limited}</strong> 个限大额；未暂停的 A 类单日上限最高只有 <strong>${fmt(maxLimit)}</strong>。这不是你选错基金，而是 QDII 额度问题：场外无法大额建仓，需要场内 ETF（查溢价）、等额度或替代方案，详见下方「限购应对」。`;
+            }
+          }
+
+          const sel = $('calcPairSelect');
+          if (sel) {
+            sel.innerHTML = DATA.pairs
+              .map((p) => {
+                const g = groupInfo(p.group);
+                const a = pairA(p.id);
+                const c = pairC(p.id);
+                const prefixOf = (f) => (f && (f.shareClass === 'A' || f.shareClass === 'C') ? `${f.shareClass} ` : '');
+                const codes = [a ? prefixOf(a) + a.code : '', c ? prefixOf(c) + c.code : ''].filter(Boolean).join(' / ');
+                return `<option value="${esc(p.id)}">${esc(g.name)} · ${esc(p.label)}（${esc(codes || '单份额')}）</option>`;
+              })
+              .join('');
+            sel.value = calcPairId;
+          }
+
+          document.querySelectorAll('[data-fund-cat]').forEach((btn) => {
+            const cat = btn.dataset.fundCat;
+            const count = cat === 'all' ? DATA.funds.length : DATA.funds.filter((f) => groupInfo(f.group).category === cat).length;
+            btn.textContent = `${cat === 'all' ? '全部' : cat} ${count}`;
+          });
+        }
+
+        function renderFundPool() {
+          if (!DATA) return;
+          const tbody = $('fundTbody');
+          if (!tbody) return;
+          const list = DATA.funds.filter((f) => {
+            if (fundCategory !== 'all' && groupInfo(f.group).category !== fundCategory) return false;
+            if (fundOpenOnly && f.purchaseStatus !== '开放申购') return false;
+            return true;
+          });
+          if (!list.length) {
+            tbody.innerHTML = '<tr><td colspan="8" class="fund-empty">没有符合条件的基金：当前筛选下全部限购/暂停。取消「仅看开放申购」或换类别看看。</td></tr>';
+            return;
+          }
+          tbody.innerHTML = list
+            .map((f) => {
+              const g = groupInfo(f.group);
+              const pair = pairInfo(f.pairId);
+              const st = fundStatusMeta(f, 1000000);
+              const statusCls = statusBadgeClass(st.kind === 'hard' ? 'suspended' : st.kind);
+              const purchase = purchaseDisplay(f);
+              const clsLabel = f.shareClass === 'A' || f.shareClass === 'C' ? `${f.shareClass} 类` : esc(f.shareClass);
+              const noteParts = [];
+              if (f.catalogNote) noteParts.push(esc(f.catalogNote));
+              if (f.platformNote) noteParts.push(esc(f.platformNote));
+              const subNote = noteParts.length ? noteParts.join('；') : esc(f.type || '');
+              const pairScale = pairFunds(f.pairId).reduce((sum, x) => sum + (Number(x.scaleYi) || 0), 0);
+              const estYear = f.established ? String(f.established).slice(0, 4) : '';
+              const limitSub = st.kind === 'limited' || st.kind === 'hard' ? st.sub.replace('当前金额', '100 万时') : st.sub;
+              const selectedCls = f.pairId === calcPairId ? 'is-selected' : '';
+              return `
+                <tr data-fund-pair="${esc(f.pairId)}" class="${selectedCls}">
+                  <td>
+                    <span class="fund-cat">${esc(g.category)}</span>
+                    <span class="fund-role">${esc(g.name)}</span>
+                    <span class="fund-sub">${esc(g.role)}</span>
+                  </td>
+                  <td>
+                    <span class="fund-name">${esc(f.name)}<span class="code">${esc(f.code)}</span></span>
+                    <span class="fund-sub"><span class="badge cls">${clsLabel}</span> ${esc(pair.label)}${estYear ? ' · 成立 ' + esc(estYear) : ''}${subNote ? ' · ' + subNote : ''}</span>
+                  </td>
+                  <td>
+                    <span class="fee-main">${f.scaleYi != null ? f.scaleYi.toFixed(2) + ' 亿' : '—'}</span>
+                    <span class="fee-sub">${esc(f.scaleDate || '规模未披露')}${pairScale > 0 ? ' · 合并 ' + pairScale.toFixed(2) + ' 亿' : ''}</span>
+                  </td>
+                  <td>
+                    <span class="fee-main">${(f.fees.opPct || 0).toFixed(2)}%</span>
+                    <span class="fee-sub">${f.fees.mgmtPct}+${f.fees.custodyPct}+${f.fees.salesPct}</span>
+                  </td>
+                  <td>
+                    <span class="fee-main">${esc(purchase.main)}</span>
+                    <span class="fee-sub">${esc(purchase.sub)}</span>
+                    <span class="fee-sub">赎回 ${esc(redeemDisplay(f))}</span>
+                  </td>
+                  <td>
+                    <span class="status-main ${statusCls}">${esc(st.label)}</span>
+                    <span class="status-sub ${st.kind === 'hard' || st.kind === 'suspended' ? 'warn-text' : ''}">${esc(limitSub)}</span>
+                  </td>
+                  <td>
+                    <span class="fee-main">${esc(f.minPurchaseText || '—')}</span>
+                    <span class="fee-sub">定投 ${f.sipSupported ? '支持' + (f.minSipText && f.minSipText !== '---' ? ' ' + f.minSipText : '') : '不支持'}</span>
+                    <span class="fee-sub">${esc(f.confirmBuy || '确认日 —')} 确认</span>
+                  </td>
+                  <td>
+                    <button type="button" class="mini-btn ${f.pairId === calcPairId ? 'is-active' : ''}" data-calc-pair="${esc(f.pairId)}">测算</button>
+                  </td>
+                </tr>
+              `;
+            })
+            .join('');
+        }
+
+        /* ----------------------------- 费率测算 ----------------------------- */
+
+        function findBreakEven(aFund, cFund, amountValue, mode = 'discount') {
+          if (!aFund || !cFund) return null;
+          for (let y = 0.1; y <= 30.0001; y += 0.1) {
+            const a = totalFee(aFund, amountValue, y, mode).total;
+            const c = totalFee(cFund, amountValue, y, mode).total;
+            if (a < c - 0.005) return Number(y.toFixed(1));
+          }
+          return null;
+        }
+
+        function feeCardHtml(fund, amountValue, years, totals, otherTotals) {
+          if (!fund) {
+            return `
+              <div class="fee-card">
+                <div class="fee-card-head">
+                  <div><strong>—</strong><small>该基金对未提供此份额类别</small></div>
+                </div>
+                <div class="fee-result-note">无 A/C 对照：该基金在候选池中只列了一个份额类别。</div>
+              </div>
+            `;
+          }
+          const st = fundStatusMeta(fund, amountValue);
+          const isCheaper = Boolean(otherTotals && totals.total < otherTotals.total - 0.5);
+          const blocked = st.kind === 'suspended' || st.kind === 'hard';
+          const badgeCls = statusBadgeClass(st.kind === 'hard' ? 'suspended' : st.kind);
+          const classLabel = fund.shareClass === 'A' || fund.shareClass === 'C' ? `${fund.shareClass} 类` : esc(fund.shareClass);
+          return `
+            <div class="fee-card ${isCheaper ? 'is-cheaper' : ''} ${blocked ? 'is-blocked' : ''}">
+              <div class="fee-card-head">
+                <div>
+                  <strong>${esc(fund.name)}</strong>
+                  <small>${esc(fund.code)} · ${classLabel} · 运作费 ${(fund.fees.opPct || 0).toFixed(2)}%/年</small>
+                </div>
+                <span class="badge ${badgeCls}">${esc(fund.purchaseStatus)}</span>
+              </div>
+              <ul class="fee-lines">
+                <li><span>申购费（${esc(totals.purchase.label)}档）</span><span>${esc(totals.purchase.rateText)} · ${fmt(totals.purchase.fee)}</span></li>
+                <li><span>赎回费（约 ${Math.round(years * 365)} 天）</span><span>${totals.redeem.ratePct.toFixed(2)}% · ${fmt(totals.redeem.fee)}</span></li>
+                <li><span>运作费（${years} 年，费率×年限）</span><span>${fmt(totals.holding)}</span></li>
+                <li class="total"><span>合计估算（占投入 ${totals.pct.toFixed(2)}%）</span><span>${fmt(totals.total)}</span></li>
+              </ul>
+              <div class="fee-result-note ${st.kind === 'open' ? 'ok' : 'warn'}">
+                <strong>${esc(st.label)}</strong> · ${esc(st.sub)}
+              </div>
+              <div class="fee-result-note">
+                ${isCheaper ? '<strong>按当前金额与期限，这一档更省</strong> · ' : ''}${esc(fund.type || '')}${fund.platformNote ? ' · ' + esc(fund.platformNote) : ''}
+              </div>
+            </div>
+          `;
+        }
+
+        function renderFeeCalc() {
+          if (!DATA) return;
+          const pair = pairInfo(calcPairId);
+          const g = groupInfo(pair.group);
+          const aFund = pairA(calcPairId);
+          const cFund = pairC(calcPairId);
+
+          if ($('calcPairSelect')) $('calcPairSelect').value = calcPairId;
+          if ($('calcFeeMode')) $('calcFeeMode').value = feeMode;
+          if ($('calcAmountInput')) $('calcAmountInput').value = calcAmount;
+          if ($('calcYearsInput')) $('calcYearsInput').value = calcYears;
+          if ($('calcAmountOut')) $('calcAmountOut').textContent = fmt(calcAmount);
+          if ($('calcYearsOut')) $('calcYearsOut').textContent = `${calcYears} 年`;
+          if ($('calcYearsHint')) $('calcYearsHint').textContent = `约 ${Math.round(calcYears * 365)} 天；持有期决定赎回费档位和 A/C 谁更省。`;
+
+          const feeModeText = feeMode === 'original' ? '原价（无折扣）' : '页面折后价（天天基金）';
+          const classPrefix = (fund) => (fund && (fund.shareClass === 'A' || fund.shareClass === 'C') ? `${fund.shareClass} ` : '');
+          const title = $('calcPairTitle');
+          if (title) title.innerHTML = `${esc(g.name)} · ${esc(pair.label)} <span>${aFund ? classPrefix(aFund) + esc(aFund.code) : ''}${cFund ? ' / ' + classPrefix(cFund) + esc(cFund.code) : (aFund ? ' / 单份额' : '')}</span>`;
+          const desc = $('calcPairDesc');
+          if (desc) {
+            desc.textContent = cFund
+              ? `按投入 ${fmt(calcAmount)}、持有 ${calcYears} 年估算；申购费口径：${feeModeText}。A 类看申购费+赎回费阶梯，C 类看销售服务费+赎回费。`
+              : `该基金在候选池中只列了一个份额类别；按投入 ${fmt(calcAmount)}、持有 ${calcYears} 年估算单只成本与限购（申购费口径：${feeModeText}）。`;
+          }
+
+          const aTotals = aFund ? totalFee(aFund, calcAmount, calcYears, feeMode) : null;
+          const cTotals = cFund ? totalFee(cFund, calcAmount, calcYears, feeMode) : null;
+
+          const compare = $('feeCompare');
+          if (compare) {
+            compare.style.gridTemplateColumns = cFund && aFund ? '' : '1fr';
+            compare.innerHTML = [
+              feeCardHtml(aFund, calcAmount, calcYears, aTotals, cTotals),
+              cFund ? feeCardHtml(cFund, calcAmount, calcYears, cTotals, aTotals) : '',
+            ].join('');
+          }
+
+          const verdict = $('feeVerdict');
+          if (!verdict) return;
+          if (!aFund && !cFund) {
+            verdict.className = 'fee-verdict bad';
+            verdict.innerHTML = '<strong>未找到基金数据。</strong>';
+            return;
+          }
+
+          const aInfo = aFund ? fundStatusMeta(aFund, calcAmount) : null;
+          const cInfo = cFund ? fundStatusMeta(cFund, calcAmount) : null;
+          const hard = (info) => Boolean(info && (info.kind === 'suspended' || info.days === null || (info.days != null && info.days > 20)));
+          const hardA = hard(aInfo);
+          const hardC = hard(cInfo);
+
+          if (aFund && cFund) {
+            const diff = Math.abs(aTotals.total - cTotals.total);
+            const cheaper = aTotals.total < cTotals.total - 0.5 ? 'A 类' : cTotals.total < aTotals.total - 0.5 ? 'C 类' : '两者接近';
+            const be = findBreakEven(aFund, cFund, calcAmount, feeMode);
+            let beText = '按当前费率，30 年内 C 类更省或两者接近。';
+            if (be !== null) {
+              beText = be <= 0.2 ? '按当前费率，从很短的持有期起 A 类就更省（仍要避开 7 天内 1.5% 赎回费）。' : `按当前费率，持有约 ${be.toFixed(1)} 年以上 A 类更省（粗略估算）。`;
+            }
+            if (hardA || hardC) {
+              const describeHard = (info, cls) =>
+                info.kind === 'suspended'
+                  ? `${cls}暂停申购`
+                  : `${cls}按当前金额约需 ${formatTradingDays(info.days)}`;
+              const hardText = [hardA ? describeHard(aInfo, 'A 类') : '', hardC ? describeHard(cInfo, 'C 类') : '']
+                .filter(Boolean)
+                .join('、');
+              verdict.className = 'fee-verdict bad';
+              verdict.innerHTML = `
+                <p><strong>先看能不能买：</strong>按 ${fmt(calcAmount)} 的投入，${esc(hardText)}，场外基本无法按计划建仓。</p>
+                <p><strong>费率对比：</strong>持有 ${calcYears} 年，A 类估算总成本 ${fmt(aTotals.total)}（${aTotals.pct.toFixed(2)}%），C 类 ${fmt(cTotals.total)}（${cTotals.pct.toFixed(2)}%），${cheaper}更省。但<strong>费率再低，买不到也没用</strong>：优先考虑场内 ETF（先查溢价率）、同类开放替代或等额度恢复；不要用 5-10 元/日硬定投来假装建仓。</p>
+              `;
+            } else {
+              verdict.className = 'fee-verdict';
+              verdict.innerHTML = `
+                <p><strong>结论：</strong>按投入 ${fmt(calcAmount)}、持有 ${calcYears} 年估算，A 类总成本约 ${fmt(aTotals.total)}（${aTotals.pct.toFixed(2)}%），C 类约 ${fmt(cTotals.total)}（${cTotals.pct.toFixed(2)}%）；${cheaper}更省${cheaper !== '两者接近' ? `约 ${fmt(diff)}` : ''}。${esc(beText)}</p>
+                <p>经验法则：长期持有（约 2-3 年以上）通常 A 类更省；短期或可能 1 年内调仓通常 C 类更省；仍以实际平台费率、申购折扣和你的持有期为准。申购费与赎回费是显性成本，管理费/托管费/销售服务费已按日在净值中扣除，这里是为了比较而单列。</p>
+              `;
+            }
+            return;
+          }
+
+          const only = aFund || cFund;
+          const onlyTotals = aFund ? aTotals : cTotals;
+          const onlyInfo = aFund ? aInfo : cInfo;
+          verdict.className = `fee-verdict ${hard(onlyInfo) ? 'bad' : ''}`;
+          const singleNote = only.platformNote
+            ? '下单前请在实际销售平台确认可买状态、限额与费率。'
+            : hard(onlyInfo)
+              ? '当前金额在场外受限，优先考虑场内 ETF / 同类开放替代 / 等待额度。'
+              : '当前金额在限额内可执行（仍需以平台实时状态为准）。';
+          verdict.innerHTML = `
+            <p><strong>单份额测算：</strong>${esc(only.name)}（${esc(only.code)}），按投入 ${fmt(calcAmount)}、持有 ${calcYears} 年，估算总成本约 ${fmt(onlyTotals.total)}（${onlyTotals.pct.toFixed(2)}%）。</p>
+            <p>${esc(onlyInfo.label)}：${esc(onlyInfo.sub)}。${only.platformNote ? esc(only.platformNote) + '。' : ''}${singleNote}</p>
+          `;
+        }
+
+        function bindFundEvents() {
+          const filterWrap = $('fundFilters');
+          if (filterWrap) {
+            filterWrap.addEventListener('click', (event) => {
+              const btn = event.target.closest('[data-fund-cat]');
+              if (!btn) return;
+              fundCategory = btn.dataset.fundCat;
+              filterWrap.querySelectorAll('[data-fund-cat]').forEach((b) => b.classList.toggle('is-active', b === btn));
+              renderFundPool();
+              saveAssetState();
+            });
+          }
+          const openOnly = $('fundOpenOnly');
+          if (openOnly) {
+            openOnly.addEventListener('change', (event) => {
+              fundOpenOnly = event.target.checked;
+              renderFundPool();
+              saveAssetState();
+            });
+          }
+          const tbody = $('fundTbody');
+          if (tbody) {
+            tbody.addEventListener('click', (event) => {
+              const row = event.target.closest('[data-fund-pair]');
+              if (!row) return;
+              const pairId = row.dataset.fundPair;
+              if (!pairId) return;
+              calcPairId = pairId;
+              if ($('calcPairSelect')) $('calcPairSelect').value = pairId;
+              renderFundPool();
+              renderFeeCalc();
+              saveAssetState();
+            });
+          }
+        }
+
+        function bindFeeCalculatorEvents() {
+          const sel = $('calcPairSelect');
+          if (sel) {
+            sel.addEventListener('change', (event) => {
+              calcPairId = event.target.value;
+              renderFundPool();
+              renderFeeCalc();
+              saveAssetState();
+            });
+          }
+          const amountInput = $('calcAmountInput');
+          if (amountInput) {
+            amountInput.addEventListener('input', (event) => {
+              calcAmount = Number(event.target.value);
+              renderFeeCalc();
+              saveAssetState();
+            });
+          }
+          const yearsInput = $('calcYearsInput');
+          if (yearsInput) {
+            yearsInput.addEventListener('input', (event) => {
+              calcYears = Number(event.target.value);
+              renderFeeCalc();
+              saveAssetState();
+            });
+          }
+          const feeModeInput = $('calcFeeMode');
+          if (feeModeInput) {
+            feeModeInput.addEventListener('change', (event) => {
+              feeMode = event.target.value;
+              renderFeeCalc();
+              saveAssetState();
+            });
+          }
+        }
+
+        /* ----------------------------- 落地清单 ----------------------------- */
+
+        function bestAForGroup(groupKey) {
+          if (!DATA) return null;
+          const list = DATA.funds.filter((f) => f.group === groupKey && (f.shareClass === 'A' || f.shareClass === '货币'));
+          if (!list.length) return null;
+          const score = (f) => {
+            if (f.purchaseStatus === '开放申购') return 100 - (f.fees.opPct || 0);
+            if (f.purchaseStatus === '限大额') {
+              const lim = f.dailyLimitYuan || 0;
+              return 50 + (lim > 0 ? Math.min(20, Math.log10(lim + 1)) : 0) - (f.fees.opPct || 0);
+            }
+            return 0;
+          };
+          return list.slice().sort((a, b) => {
+            const sa = score(a);
+            const sb = score(b);
+            if (sb !== sa) return sb - sa;
+            const pa = pairInfo(a.pairId).primary ? 1 : 0;
+            const pb = pairInfo(b.pairId).primary ? 1 : 0;
+            if (pa !== pb) return pb - pa;
+            if ((a.fees.opPct || 0) !== (b.fees.opPct || 0)) return (a.fees.opPct || 0) - (b.fees.opPct || 0);
+            return (b.scaleYi || 0) - (a.scaleYi || 0);
+          })[0];
+        }
+
+        function renderBuildList() {
+          if (!DATA) return;
+          const tbody = $('buildTbody');
+          if (!tbody) return;
+          const p = portfolio(selected);
+          const investable = investableAmount();
+          if ($('buildMeta')) {
+            $('buildMeta').textContent = bucketMode
+              ? `目标 ${p.target} · ${p.name} · 核心 ${fmt(investable)}（总资金 ${fmt(amount)}）· 示例映射`
+              : `目标 ${p.target} · ${p.name} · 金额 ${fmt(investable)} · 示例映射`;
+          }
+          const rows = [];
+          const constrained = [];
+
+          BUILD_MAP.forEach((item) => {
+            const assetPct = p[item.asset] || 0;
+            if (!assetPct) return;
+            const weightPct = assetPct * item.within;
+            const slice = (investable * weightPct) / 100;
+            if (slice <= 0) return;
+            const fund = item.pick ? findFund(item.pick) : bestAForGroup(item.group);
+            if (!fund) return;
+            const g = groupInfo(item.group);
+            const pair = pairInfo(fund.pairId);
+            const st = fundStatusMeta(fund, slice);
+            const purchase = purchaseFee(fund, slice);
+            const statusCls = st.kind === 'open' ? 'ok' : st.kind === 'limited' ? 'limited' : 'warn';
+            if (st.kind === 'suspended' || st.kind === 'hard' || (st.days !== null && st.days > 1)) {
+              constrained.push({ item, fund, weightPct, slice, st });
+            }
+            rows.push(`
+              <tr>
+                <td>
+                  <span class="fund-cat">${esc(g.category)}</span>
+                  <span class="fund-name" style="font-size: 11px">${esc(item.label)}</span>
+                  <span class="fund-sub">${esc(item.sub || g.name)}</span>
+                </td>
+                <td><span class="build-amount">${weightPct.toFixed(2)}%</span></td>
+                <td><span class="build-amount">${fmt(slice)}</span></td>
+                <td>
+                  <span class="fund-name" style="font-size: 10.5px">${esc(fund.name)}<span class="code">${esc(fund.code)}</span></span>
+                  <span class="fund-sub">${esc(fund.shareClass)} 类 · ${esc(pair.label)}</span>
+                </td>
+                <td>
+                  <span class="fee-main">${(fund.fees.opPct || 0).toFixed(2)}% / ${esc(purchase.rateText)}</span>
+                  <span class="fee-sub">运作费/年 · 申购费（${esc(purchase.label)}档）</span>
+                </td>
+                <td>
+                  <span class="build-status ${statusCls}">${esc(st.label)}</span>
+                  <span class="status-sub ${statusCls === 'warn' ? 'warn-text' : ''}">${esc(st.sub)}</span>
+                </td>
+              </tr>
+            `);
+          });
+
+          tbody.innerHTML = rows.length
+            ? rows.join('')
+            : '<tr><td colspan="6" class="fund-empty">当前配置暂无可落地项</td></tr>';
+
+          const alert = $('buildAlert');
+          if (alert) {
+            if (constrained.length) {
+              const sorted = constrained.slice().sort((a, b) => (b.st.days || 1e9) - (a.st.days || 1e9));
+              const desc = sorted
+                .map((x) => {
+                  const limitDays = x.st.days ? `，约需 ${esc(formatTradingDays(x.st.days))}` : '';
+                  return `<strong>${esc(x.item.label)}</strong>（${x.weightPct.toFixed(2)}%，${fmt(x.slice)}）：${esc(x.fund.name)} ${esc(x.st.label)}${limitDays}`;
+                })
+                .join('；');
+              alert.classList.remove('info');
+              alert.classList.add('warn');
+              alert.querySelector('strong').textContent = '限购提示';
+              alert.querySelector('p').innerHTML = `当前清单有场外受限项：${desc}。<br>应对：美股部分优先考虑场内 ETF（先查 IOPV 溢价率，不追高溢价）或等额度；也可以暂时用开放的港股/宽基/短债替代，并在 IPS 里记录原因。不要用每日 5-10 元的限额硬凑目标金额，也不要把“买不进”当成“看空”。`;
+            } else {
+              alert.classList.remove('warn');
+              alert.classList.add('info');
+              alert.querySelector('strong').textContent = '可执行性';
+              alert.querySelector('p').textContent = '当前清单所选场外基金按快照状态均可一次买入；下单前仍请确认平台实时状态、限额与费率。';
+            }
+          }
+
+          const xray = $('xrayChips');
+          if (xray) {
+            const aShare = p.equity * 0.75;
+            const hk = p.equity * 0.1;
+            const us = p.equity * 0.15;
+            const overseas = hk + us;
+            const equityShare = p.equity > 0 ? (overseas / p.equity) * 100 : 0;
+            xray.innerHTML = `
+              <span class="stat-chip">A 股 <b>${aShare.toFixed(1)}%</b></span>
+              <span class="stat-chip">港股 <b>${hk.toFixed(1)}%</b></span>
+              <span class="stat-chip">美股 <b>${us.toFixed(1)}%</b></span>
+              <span class="stat-chip green">债券 <b>${p.bond.toFixed(1)}%</b></span>
+              <span class="stat-chip gold">黄金 <b>${p.gold.toFixed(1)}%</b></span>
+              <span class="stat-chip">现金 <b>${p.cash.toFixed(1)}%</b></span>
+              <span class="stat-chip coral">海外权益 <b>${overseas.toFixed(1)}%</b>（占权益 ${equityShare.toFixed(0)}%）</span>
+              <span class="stat-chip">${bucketMode ? '按核心组合计' : '按可投资金额计'} · 含汇率暴露</span>
+            `;
+          }
+        }
+
+        /* ----------------------------- 再平衡检查器 ----------------------------- */
+
+        function readRebalanceInputs() {
+          return {
+            equity: Math.max(0, Number($('rbEquity') && $('rbEquity').value) || 0),
+            bond: Math.max(0, Number($('rbBond') && $('rbBond').value) || 0),
+            gold: Math.max(0, Number($('rbGold') && $('rbGold').value) || 0),
+            cash: Math.max(0, Number($('rbCash') && $('rbCash').value) || 0),
+          };
+        }
+
+        function readNewMoney() {
+          return Math.max(0, Number(($('rbNewMoney') && $('rbNewMoney').value) || 0) || 0);
+        }
+
+        function setRebalanceInputsFromPortfolio() {
+          const p = portfolio(selected);
+          const core = investableAmount();
+          const weights = { equity: p.equity, bond: p.bond, gold: p.gold, cash: p.cash };
+          const ids = { equity: 'rbEquity', bond: 'rbBond', gold: 'rbGold', cash: 'rbCash' };
+          Object.keys(weights).forEach((key) => {
+            const el = $(ids[key]);
+            if (el) el.value = Math.round((core * weights[key]) / 100);
+          });
+          const newMoneyEl = $('rbNewMoney');
+          if (newMoneyEl) newMoneyEl.value = 0;
+          renderRebalance();
+        }
+
+        function renderRebalance() {
+          const rowsEl = $('rbRows');
+          const verdict = $('rbVerdict');
+          const totalEl = $('rbTotal');
+          if (!rowsEl || !verdict) return;
+          const p = portfolio(selected);
+          const targets = { equity: p.equity, bond: p.bond, gold: p.gold, cash: p.cash };
+          const values = readRebalanceInputs();
+          const total = Object.values(values).reduce((sum, v) => sum + v, 0);
+          const newMoney = readNewMoney();
+          const finalTotal = total + newMoney;
+          if (totalEl) {
+            totalEl.textContent =
+              newMoney > 0 ? `现有 ${fmt(total)} + 新钱 ${fmt(newMoney)} = ${fmt(finalTotal)}` : `总计 ${fmt(total)}`;
+          }
+          if (!(total > 0)) {
+            rowsEl.innerHTML = '<tr><td colspan="6" class="fund-empty">请输入当前市值</td></tr>';
+            verdict.className = 'rb-verdict';
+            verdict.innerHTML = '<p><strong>请输入当前市值。</strong>四项之和需大于 0。</p>';
+            return;
+          }
+
+          const keys = ['equity', 'bond', 'gold', 'cash'];
+          const data = keys.map((key) => {
+            const current = values[key];
+            const currentPct = (current / total) * 100;
+            const targetPct = targets[key];
+            const drift = currentPct - targetPct;
+            const band = RB_BANDS[key];
+            const triggered = Math.abs(drift) > band + 1e-9;
+            const targetAmount = (targetPct / 100) * finalTotal;
+            const diff = targetAmount - current;
+            return { key, label: RB_LABELS[key], current, currentPct, targetPct, drift, band, triggered, diff };
+          });
+
+          rowsEl.innerHTML = data
+            .map(
+              (d) => `
+                <tr>
+                  <td>${d.label}<span class="fee-sub">${fmt(d.current)}</span></td>
+                  <td>${d.currentPct.toFixed(1)}%</td>
+                  <td>${d.targetPct}%</td>
+                  <td class="${d.drift > 0.05 ? 'pos' : d.drift < -0.05 ? 'neg' : ''}">${fmtPp(d.drift)}</td>
+                  <td>±${d.band}pp</td>
+                  <td class="${d.triggered ? 'trig' : 'ok'}">${d.triggered ? '触发' : '正常'}</td>
+                </tr>
+              `,
+            )
+            .join('');
+
+          const triggered = data.filter((d) => d.triggered);
+          const positives = data.filter((d) => d.diff > 1);
+          const totalPositive = positives.reduce((sum, d) => sum + d.diff, 0);
+          const ratio = newMoney > 0 && totalPositive > 0 ? Math.min(1, newMoney / totalPositive) : 0;
+          data.forEach((d) => {
+            d.newBuy = ratio > 0 && d.diff > 1 ? d.diff * ratio : 0;
+            d.sell = d.diff < -1 ? -d.diff : 0;
+            d.remainBuy = Math.max(0, d.diff - d.newBuy);
+          });
+
+          const toList = (field) =>
+            data
+              .filter((d) => d[field] >= 1)
+              .map((d) => ({ label: d.label, amount: d[field] }));
+          const listText = (items) => items.map((x) => `${x.label} ${fmt(x.amount)}`).join('、');
+          const newBuyList = toList('newBuy');
+          const sellList = toList('sell');
+          const remainBuyList = toList('remainBuy');
+
+          if (triggered.length) {
+            let tradeHtml = '';
+            if (newBuyList.length) {
+              tradeHtml += `<p><strong>新钱优先（${fmt(newMoney)}）：</strong>买入 ${esc(listText(newBuyList))}。</p>`;
+            }
+            if (sellList.length || remainBuyList.length) {
+              const label = newBuyList.length ? '仍需调整' : '回到目标比例的动作';
+              const sellText = sellList.length ? `卖出 ${esc(listText(sellList))}` : '';
+              const buyText = remainBuyList.length ? `买入 ${esc(listText(remainBuyList))}` : '';
+              tradeHtml += `<p><strong>${label}：</strong>${sellText}${sellText && buyText ? '；' : ''}${buyText}。</p>`;
+            } else if (!newBuyList.length) {
+              tradeHtml = '<p><strong>回到目标比例的动作：</strong>无需交易。</p>';
+            }
+            verdict.className = 'rb-verdict trigger';
+            verdict.innerHTML = `
+              <p><strong>触发再平衡：</strong>${triggered.map((d) => `${d.label} ${fmtPp(d.drift)}`).join('、')}，超过阈值带（${triggered.map((d) => `${d.label} ±${d.band}pp`).join('、')}）。</p>
+              ${tradeHtml}
+              <p>优先用新钱/分红补低配，减少卖出；卖出前检查持有天数（&lt;7 天通常 1.5% 赎回费）和各档赎回费；如果是 C 类，注意销售服务费和赎回费档位。</p>
+            `;
+          } else {
+            const maxAbs = data.slice().sort((a, b) => Math.abs(b.drift) - Math.abs(a.drift))[0];
+            if (newBuyList.length) {
+              verdict.className = 'rb-verdict';
+              verdict.innerHTML = `
+                <p><strong>未触发阈值：</strong>最大偏离 ${maxAbs.label} ${fmtPp(maxAbs.drift)}，在 ±${maxAbs.band}pp 阈值带内；本次无需卖出。</p>
+                <p><strong>新钱分配（${fmt(newMoney)}）：</strong>买入 ${esc(listText(newBuyList))}。按目标缺口/目标比例分配，用现金流慢慢回到目标；同时继续按年度检查执行一次全面再平衡。</p>
+              `;
+            } else {
+              const low = data
+                .filter((d) => d.drift < -0.05)
+                .sort((a, b) => a.drift - b.drift)
+                .map((d) => d.label);
+              verdict.className = 'rb-verdict';
+              verdict.innerHTML = `
+                <p><strong>未触发阈值：</strong>最大偏离 ${maxAbs.label} ${fmtPp(maxAbs.drift)}，在 ±${maxAbs.band}pp 阈值带内。</p>
+                <p>不需要交易。下月新增资金/定投优先补低配资产（${esc(low.join('、') || '无')}），用现金流慢慢回到目标；同时继续按年度检查执行一次全面再平衡。</p>
+              `;
+            }
+          }
+        }
+
+        function bindRebalanceEvents() {
+          ['rbEquity', 'rbBond', 'rbGold', 'rbCash', 'rbNewMoney'].forEach((id) => {
+            const el = $(id);
+            if (el) el.addEventListener('input', renderRebalance);
+          });
+          const reset = $('rbReset');
+          if (reset) reset.addEventListener('click', setRebalanceInputsFromPortfolio);
+        }
+
+        /* ----------------------------- 情景 / 目标 / 风险测评 ----------------------------- */
+
+        function renderScenario(p = portfolio(selected), core = investableAmount()) {
+          const a = readAssumptions();
+          const exp = expectedRange(p);
+          const opFeePct = portfolioOpFee(p);
+          const dd = parseDrawdownRange(p.drawdown);
+          const target = parseTargetRange(p.target);
+          const netMid = exp.mid - (opFeePct == null ? 0 : opFeePct);
+          const realMid = ((1 + netMid / 100) / (1 + a.inflation / 100) - 1) * 100;
+          if ($('simExpected')) $('simExpected').textContent = `${exp.low.toFixed(1)}-${exp.high.toFixed(1)}%`;
+
+          const gap = $('simGap');
+          if (gap) {
+            let title = '与目标区间基本匹配';
+            let body = `目标 ${p.target}，当前假设下费前区间 ${exp.low.toFixed(1)}%-${exp.high.toFixed(1)}%（中枢 ${exp.mid.toFixed(1)}%）。`;
+            let warn = false;
+            if (target && exp.mid < target.low - 0.05) {
+              warn = true;
+              title = '目标高于假设中枢';
+              body = `目标 ${p.target}，当前假设下费前区间 ${exp.low.toFixed(1)}%-${exp.high.toFixed(1)}%（中枢 ${exp.mid.toFixed(1)}%），中枢低于目标下沿 ${target.low}%。要达到目标，需要更高的长期回报（当前权益假设 ${a.equity}%）、更高权益/更长周期/更高风险，或下调目标；不要把 ${p.target} 当基准预测。`;
+            } else if (target && exp.low > target.high + 0.05) {
+              warn = true;
+              title = '假设区间高于目标';
+              body = `当前假设下费前区间 ${exp.low.toFixed(1)}%-${exp.high.toFixed(1)}% 高于目标 ${p.target}；可考虑降低风险或上调目标，但假设不是保证。`;
+            }
+            gap.className = `sim-gap${warn ? ' warn' : ''}`;
+            gap.innerHTML = `
+              <p><strong>${title}：</strong>${body}</p>
+              <p><strong>费后 / 实际：</strong>${opFeePct != null ? `按当前落地清单示例基金加权，年运作费约 ${opFeePct.toFixed(2)}% → 费后中枢约 ${netMid.toFixed(1)}%` : '示例基金费率未加载'}；再扣通胀 ${a.inflation.toFixed(1)}% → 实际中枢约 ${realMid.toFixed(1)}%。未计一次性申购/再平衡费与税。</p>
+              <p><strong>回撤金额：</strong>参考回撤 ${p.drawdown} × ${fmt(core)} ≈ 浮亏 ${fmt((core * dd.low) / 100)}-${fmt((core * dd.high) / 100)}，剩余约 ${fmt(core * (1 - dd.high / 100))}-${fmt(core * (1 - dd.low / 100))}${bucketMode ? '（按核心资金；流动性/卫星桶另算）' : ''}。</p>
+            `;
+          }
+
+          const metrics = $('assumeMetrics');
+          if (metrics) {
+            metrics.innerHTML = `
+              <div class="metric-box"><span>组合假设（费前中枢）</span><strong>${exp.mid.toFixed(1)}%</strong><small>区间 ${exp.low.toFixed(1)}%-${exp.high.toFixed(1)}%</small></div>
+              <div class="metric-box"><span>示例基金年运作费</span><strong>${opFeePct != null ? opFeePct.toFixed(2) + '%' : '—'}</strong><small>A 类示例加权，净值中已扣</small></div>
+              <div class="metric-box"><span>费后 / 实际中枢</span><strong>${netMid.toFixed(1)}% / ${realMid.toFixed(1)}%</strong><small>扣运作费 / 再扣通胀 ${a.inflation.toFixed(1)}%</small></div>
+              <div class="metric-box"><span>参考回撤金额（核心）</span><strong>${fmt((core * dd.high) / 100)}</strong><small>回撤上限侧 · 参考 ${p.drawdown}</small></div>
+            `;
+          }
+
+          const stressEl = $('stressGrid');
+          if (stressEl) {
+            stressEl.innerHTML = STRESSES.map((s) => {
+              const impactPct =
+                (p.equity * s.shocks.equity + p.bond * s.shocks.bond + p.gold * s.shocks.gold + p.cash * s.shocks.cash) / 100;
+              const pnl = (core * impactPct) / 100;
+              const remain = core + pnl;
+              const lossText = pnl < 0 ? `约浮亏 ${fmt(-pnl)}` : `约浮盈 ${fmt(pnl)}`;
+              return `
+                <div class="stress-card">
+                  <h4>${esc(s.name)}</h4>
+                  <span class="big">${impactPct.toFixed(1)}%</span>
+                  <span class="sub">${lossText} · 剩 ${fmt(remain)}<br>按核心资金 ${fmt(core)} 计</span>
+                  <span class="desc">${esc(s.desc)}</span>
+                </div>
+              `;
+            }).join('');
+          }
+
+          renderGoal(p);
+          if (lastQuiz) showQuizResult(lastQuiz);
+        }
+
+        function renderGoal(p = portfolio(selected)) {
+          const start = investableAmount();
+          if ($('goalStart')) $('goalStart').textContent = fmt(start);
+          const result = $('goalResult');
+          if (!result) return;
+          const a = readAssumptions();
+          const exp = expectedRange(p);
+          const opFeePct = portfolioOpFee(p);
+          const fee = opFeePct == null ? 0 : opFeePct;
+          const lowNet = exp.low - fee;
+          const midNet = exp.mid - fee;
+          const highNet = exp.high - fee;
+          const monthly = Math.max(0, numberFromInput('goalMonthly', 0));
+          const years = Math.max(1, Math.min(40, numberFromInput('goalYears', 10)));
+          const target = Math.max(0, numberFromInput('goalTarget', 0));
+          if (!(target > 0)) {
+            result.innerHTML = '<p class="calc-desc">请输入目标金额。</p>';
+            return;
+          }
+          const lowFV = futureValue(start, monthly, years, lowNet);
+          const midFV = futureValue(start, monthly, years, midNet);
+          const highFV = futureValue(start, monthly, years, highNet);
+          const deflator = Math.pow(1 + a.inflation / 100, years);
+          const reqRate = requiredAnnualReturn(start, monthly, years, target);
+          const reqMonthly = requiredMonthlyContribution(start, years, target, midNet);
+          const crashFV = futureValueWithEarlyCrash(start, monthly, years, midNet, -25, 2);
+          const gap = midFV - target;
+          const gapWarn = gap < 0;
+          const realLow = lowFV / deflator;
+          const realMid = midFV / deflator;
+          const realHigh = highFV / deflator;
+          result.innerHTML = `
+            <div class="goal-summary">
+              <div class="goal-sum"><span>悲观 · 年化 ${lowNet.toFixed(1)}%</span><strong>${fmt(lowFV)}</strong><small>实际购买力 ${fmt(realLow)}</small></div>
+              <div class="goal-sum"><span>基准 · 年化 ${midNet.toFixed(1)}%</span><strong>${fmt(midFV)}</strong><small>实际购买力 ${fmt(realMid)}</small></div>
+              <div class="goal-sum"><span>乐观 · 年化 ${highNet.toFixed(1)}%</span><strong>${fmt(highFV)}</strong><small>实际购买力 ${fmt(realHigh)}</small></div>
+            </div>
+            <div class="goal-note ${gapWarn ? 'warn' : ''}">
+              <p><strong>${gap >= 0 ? '按基准情景可达成目标' : '按基准情景有缺口'}：</strong>目标 ${fmt(target)}，基准${gap >= 0 ? `盈余 ${fmt(gap)}` : `缺口 ${fmt(-gap)}`}；实际购买力约 ${fmt(realMid)}（按通胀 ${a.inflation.toFixed(1)}% 折算）。</p>
+              <p><strong>需要的条件：</strong>按当前起始资金和月投，达到目标所需年化约 ${reqRate == null ? '超出可计算范围' : reqRate.toFixed(1) + '%'}（基准费后 ${midNet.toFixed(1)}%）；若按基准收益，所需月投约 ${fmt(reqMonthly)}（当前 ${fmt(monthly)}）。</p>
+              <p><strong>路径风险：</strong>如果前 2 年先跌 25%、之后回到中枢，终值约 ${fmt(crashFV)}，比基准少 ${fmt(Math.max(0, midFV - crashFV))}。这是应急金、分批和再平衡的价值。</p>
+            </div>
+            <p class="field-hint" style="margin-top: 8px">已扣示例基金年运作费约 ${fee.toFixed(2)}%；未含一次性申购/再平衡费、税与真实路径波动；定投按月初投入近似。</p>
+          `;
+        }
+
+        function renderQuizQuestions() {
+          const wrap = $('quizQuestions');
+          if (!wrap) return;
+          wrap.innerHTML = QUIZ.map(
+            (q) => `
+              <div class="quiz-q">
+                <h4>${esc(q.q)}</h4>
+                <div class="quiz-options">
+                  ${q.options
+                    .map(
+                      ([label, score]) =>
+                        `<label class="quiz-option"><input type="radio" name="quiz_${q.key}" value="${score}" /><span>${esc(label)}</span></label>`,
+                    )
+                    .join('')}
+                </div>
+              </div>
+            `,
+          ).join('');
+        }
+
+        function showQuizResult(state) {
+          const el = $('quizResult');
+          if (!el) return;
+          const rec = PORTFOLIOS[state.idx];
+          const exp = expectedRange(rec);
+          const dd = parseDrawdownRange(rec.drawdown);
+          const core = investableAmount();
+          const capNote = state.caps.length ? `<br><strong>能力约束：</strong>${state.caps.map(esc).join('；')}。` : '';
+          const rawNote =
+            state.idx < state.rawIdx
+              ? `<br>测评总分对应 <strong>${PORTFOLIOS[state.rawIdx].name} ${PORTFOLIOS[state.rawIdx].target}</strong>，但受期限/回撤承受/现金流/经验约束，下调为 <strong>${rec.name} ${rec.target}</strong>。`
+              : '';
+          el.className = 'quiz-result has-result';
+          el.innerHTML = `
+            <strong>建议档位：${rec.name} ${rec.target}</strong> · 总分 ${state.score}/20<br>
+            配置：权益 ${rec.equity}% / 债券 ${rec.bond}% / 黄金 ${rec.gold}% / 现金 ${rec.cash}%<br>
+            按当前假设：费前区间 ${exp.low.toFixed(1)}%-${exp.high.toFixed(1)}%，参考回撤 ${rec.drawdown}（按 ${fmt(core)} 约 ${fmt((core * dd.low) / 100)}-${fmt((core * dd.high) / 100)}）。
+            ${rawNote}${capNote}
+            <br><span class="field-hint">测评只做初步梳理，不构成适当性评估或投资建议；真正下单前再结合目标、应急金和保险安排确认。</span>
+            <br><button class="mini-btn" type="button" data-quiz-apply="${rec.id}">应用到模拟器</button>
+          `;
+        }
+
+        function bindQuizEvents() {
+          const submit = $('quizSubmit');
+          if (submit) {
+            submit.addEventListener('click', () => {
+              const answers = {};
+              let all = true;
+              QUIZ.forEach((q) => {
+                const checked = document.querySelector(`input[name="quiz_${q.key}"]:checked`);
+                if (!checked) {
+                  all = false;
+                  return;
+                }
+                answers[q.key] = Number(checked.value);
+              });
+              const result = $('quizResult');
+              if (!result) return;
+              if (!all) {
+                result.className = 'quiz-result';
+                result.textContent = '请完成全部 6 题后再计算。';
+                return;
+              }
+              const score = Object.values(answers).reduce((sum, v) => sum + v, 0);
+              const rawIdx = score <= 3 ? 0 : score <= 7 ? 1 : score <= 11 ? 2 : score <= 15 ? 3 : score <= 18 ? 4 : 5;
+              let maxIdx = 5;
+              const caps = [];
+              const cap = (idx, text) => {
+                maxIdx = Math.min(maxIdx, idx);
+                caps.push({ idx, text });
+              };
+              if (answers.horizon === 0) cap(0, '期限 <1 年 → 上限保守');
+              else if (answers.horizon === 1) cap(1, '期限 1-3 年 → 上限稳健');
+              else if (answers.horizon === 2) cap(2, '期限 3-5 年 → 上限平衡');
+              else if (answers.horizon === 3) cap(4, '期限 5-10 年 → 上限进取');
+              if (answers.drawdown === 0) cap(0, '回撤承受 <10% → 上限保守');
+              else if (answers.drawdown === 1) cap(1, '回撤承受 10%-20% → 上限稳健');
+              else if (answers.drawdown === 2) cap(2, '回撤承受 20%-30% → 上限平衡');
+              else if (answers.drawdown === 3) cap(4, '回撤承受 30%-45% → 上限进取');
+              if (answers.behavior === 0) cap(1, '跌 15% 会全部卖出 → 上限稳健');
+              else if (answers.behavior === 1) cap(2, '跌 15% 会卖一部分 → 上限平衡');
+              if (answers.buffer === 0) cap(2, '没有应急金/收入不稳定 → 上限平衡');
+              if (answers.experience === 0) cap(2, '没有权益投资经验 → 上限平衡');
+              else if (answers.experience === 1) cap(3, '只买过债基/理财 → 上限成长');
+              const idx = Math.min(rawIdx, maxIdx);
+              const bindingCaps = idx < rawIdx ? caps.filter((c) => c.idx === idx).map((c) => c.text) : [];
+              lastQuiz = { answers, score, rawIdx, idx, caps: [...new Set(bindingCaps)] };
+              showQuizResult(lastQuiz);
+            });
+          }
+          const result = $('quizResult');
+          if (result) {
+            result.addEventListener('click', (event) => {
+              const btn = event.target.closest('[data-quiz-apply]');
+              if (!btn) return;
+              selected = btn.dataset.quizApply;
+              render();
+              saveAssetState();
+              if ($('simulator')) $('simulator').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+          }
+        }
+
+        function bindScenarioEvents() {
+          const bucket = $('bucketMode');
+          if (bucket) {
+            bucket.addEventListener('change', (event) => {
+              bucketMode = event.target.checked;
+              render();
+              saveAssetState();
+            });
+          }
+          const liq = $('liqPctInput');
+          if (liq) {
+            liq.addEventListener('input', (event) => {
+              liqPct = Number(event.target.value);
+              render();
+              saveAssetState();
+            });
+          }
+          const sat = $('satPctInput');
+          if (sat) {
+            sat.addEventListener('input', (event) => {
+              satPct = Number(event.target.value);
+              render();
+              saveAssetState();
+            });
+          }
+          ['assumeEquity', 'assumeBond', 'assumeGold', 'assumeCash', 'assumeInflation'].forEach((id) => {
+            const el = $(id);
+            if (el) {
+              el.addEventListener('input', () => {
+                renderScenario();
+                saveAssetState();
+              });
+            }
+          });
+          ['goalMonthly', 'goalYears', 'goalTarget'].forEach((id) => {
+            const el = $(id);
+            if (el) el.addEventListener('input', () => renderGoal());
+          });
+        }
+
+        /* ----------------------------- 模拟器 & 初始化 ----------------------------- */
+
+        function render() {
+          const p = portfolio(selected);
+          const core = investableAmount();
+          const liqAmt = bucketMode ? (amount * liqPct) / 100 : 0;
+          const satAmt = bucketMode ? (amount * satPct) / 100 : 0;
+
+          $('simTarget').textContent = p.target;
+          $('simDrawdown').textContent = p.drawdown;
+          $('simHorizon').textContent = p.horizon;
+          $('simEquity').textContent = `${p.equity}%`;
+          $('simBond').textContent = `${p.bond}%`;
+          $('simGold').textContent = `${p.gold}%`;
+          $('simCash').textContent = `${p.cash}%`;
+          $('simGood').textContent = p.good;
+          $('simBad').textContent = p.bad;
+
+          $('simBar').innerHTML = `
+            <span style="width:${p.equity}%;background:#d9a441"></span>
+            <span style="width:${p.bond}%;background:#7fb77e"></span>
+            <span style="width:${p.gold}%;background:#f0c86b"></span>
+            <span style="width:${p.cash}%;background:#7dd3fc"></span>
+          `;
+
+          if ($('amountLabel')) $('amountLabel').textContent = bucketMode ? '总资金（含流动性/卫星桶）' : '可投资金额';
+          if ($('amountHint')) {
+            $('amountHint').textContent = bucketMode
+              ? '总资金先扣流动性桶和卫星桶，剩余核心资金按目标配置；目标收益/回撤按核心资金口径。'
+              : '拖动滑块；如果另有应急金/卫星桶，可直接用下方「先分桶」拆出核心资金。';
+          }
+          $('amountOut').textContent = fmt(amount);
+          $('breakdown').innerHTML = `
+            <div class="bd-row"><span><i style="background:#d9a441"></i>权益 ${p.equity}%</span><strong>${fmt((core * p.equity) / 100)}</strong></div>
+            <div class="bd-row"><span><i style="background:#7fb77e"></i>债券 ${p.bond}%</span><strong>${fmt((core * p.bond) / 100)}</strong></div>
+            <div class="bd-row"><span><i style="background:#f0c86b"></i>黄金 ${p.gold}%</span><strong>${fmt((core * p.gold) / 100)}</strong></div>
+            <div class="bd-row"><span><i style="background:#7dd3fc"></i>现金 ${p.cash}%</span><strong>${fmt((core * p.cash) / 100)}</strong></div>
+          `;
+
+          if ($('bucketFields')) $('bucketFields').style.display = bucketMode ? '' : 'none';
+          if ($('bucketMode')) $('bucketMode').checked = bucketMode;
+          if ($('liqPctInput')) $('liqPctInput').value = liqPct;
+          if ($('satPctInput')) $('satPctInput').value = satPct;
+          if ($('liqPctOut')) $('liqPctOut').textContent = `${liqPct}%`;
+          if ($('satPctOut')) $('satPctOut').textContent = `${satPct}%`;
+          $('coreAmt').textContent = fmt(core);
+          $('liquidAmt').textContent = fmt(liqAmt);
+          $('satAmt').textContent = fmt(satAmt);
+          if ($('bucketNote')) {
+            $('bucketNote').textContent = bucketMode
+              ? `分桶口径：核心 ${fmt(core)}（${100 - liqPct - satPct}%）按上方目标配置；流动性桶 ${fmt(liqAmt)} 放现金/短债，卫星桶 ${fmt(satAmt)} 亏光不影响生活，不参与上方收益/回撤口径。`
+              : '当前口径：全部金额按目标配置。若你有独立的应急金/卫星桶，请把它们从上方金额中剔除；或勾选上面的「先分桶」。';
+          }
+
+          document.querySelectorAll('[data-pill]').forEach((button) => {
+            button.classList.toggle('is-active', button.dataset.pill === p.id);
+          });
+          document.querySelectorAll('[data-row]').forEach((row) => {
+            row.classList.toggle('is-selected', row.dataset.row === p.id);
+          });
+
+          if (DATA) renderBuildList();
+          renderScenario(p, core);
+          setRebalanceInputsFromPortfolio();
+        }
+
+        function init() {
+          applyAssetState(readAssetState());
+          syncFundFilterUI();
+
+          document.querySelectorAll('[data-pill]').forEach((button) => {
+            button.addEventListener('click', () => {
+              selected = button.dataset.pill;
+              render();
+              saveAssetState();
+            });
+          });
+
+          document.querySelectorAll('[data-row]').forEach((row) => {
+            row.addEventListener('click', () => {
+              selected = row.dataset.row;
+              render();
+              saveAssetState();
+            });
+          });
+
+          const amountInput = $('amountInput');
+          if (amountInput) {
+            amountInput.addEventListener('input', (event) => {
+              amount = Number(event.target.value);
+              render();
+              saveAssetState();
+            });
+          }
+
+          renderQuizQuestions();
+          bindQuizEvents();
+          bindScenarioEvents();
+
+          if (DATA) {
+            const primary = DATA.pairs.find((p) => p.primary) || DATA.pairs[0];
+            if (!DATA.pairs.some((p) => p.id === calcPairId)) calcPairId = primary ? primary.id : calcPairId;
+            renderFundsStatic();
+            bindFundEvents();
+            bindFeeCalculatorEvents();
+            renderFundPool();
+            renderFeeCalc();
+            renderValuation();
+          } else {
+            const miss = $('dataMissing');
+            if (miss) miss.classList.add('is-visible');
+            const fundTbody = $('fundTbody');
+            if (fundTbody) fundTbody.innerHTML = '<tr><td colspan="8" class="fund-empty">数据未加载：请在项目目录运行 <code>npm run data:refresh</code> 后刷新页面。</td></tr>';
+            const valGrid = $('valuationGrid');
+            if (valGrid) valGrid.innerHTML = '<div class="calc-panel" style="grid-column:1/-1;text-align:center;color:var(--muted);font-size:11px">数据未加载：请运行 npm run data:refresh 后刷新页面。</div>';
+            const buildTbody = $('buildTbody');
+            if (buildTbody) buildTbody.innerHTML = '<tr><td colspan="6" class="fund-empty">数据未加载：请运行 npm run data:refresh 后刷新页面。</td></tr>';
+            const feeVerdict = $('feeVerdict');
+            if (feeVerdict) feeVerdict.textContent = '数据未加载，无法测算。';
+          }
+
+          bindRebalanceEvents();
+          render();
+          if (DATA) renderFeeCalc();
+        }
+
+        init();
+      })();
+    </script>
+  </body>
+</html>

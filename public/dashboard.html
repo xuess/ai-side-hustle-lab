@@ -1,0 +1,2156 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0d12" />
+    <meta
+      name="description"
+      content="个人作战室：把 AI 副业方向、90 天执行、预算、资产配置和实验记录放在一个页面。教育性工具，不构成投资建议。"
+    />
+    <title>个人作战室 · AI 副业 + 资产执行总览</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --bg: #0a0d12;
+        --surface: #11161e;
+        --surface-2: #161c26;
+        --line: rgba(244, 241, 232, 0.1);
+        --line-strong: rgba(244, 241, 232, 0.18);
+        --text: #f4f1e8;
+        --muted: #a6a8b1;
+        --muted-2: #6f727d;
+        --gold: #d9a441;
+        --gold-2: #f0c86b;
+        --green: #7fb77e;
+        --green-2: #a8d6a2;
+        --sky: #7dd3fc;
+        --coral: #ff7a45;
+        --violet: #c4b5fd;
+        --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+        --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong",
+          Georgia, "Times New Roman", serif;
+        --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(900px 600px at 85% -10%, rgba(217, 164, 65, 0.1), transparent 60%),
+          radial-gradient(800px 500px at -10% 25%, rgba(127, 183, 126, 0.06), transparent 60%),
+          var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      ::selection {
+        background: var(--gold);
+        color: #0a0d12;
+      }
+
+      .wrap {
+        width: min(1180px, calc(100% - 44px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border: 1px solid rgba(217, 164, 65, 0.4);
+        border-radius: 9px;
+        background: rgba(217, 164, 65, 0.08);
+        color: var(--gold);
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+      }
+
+      .brand-text strong {
+        font-size: 13px;
+      }
+
+      .brand-text small {
+        margin-top: 2px;
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.14em;
+      }
+
+      .top-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 14px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 10px;
+      }
+
+      .top-links a:hover {
+        color: var(--gold);
+      }
+
+      .hero {
+        padding: 62px 0 46px;
+      }
+
+      .eyebrow {
+        color: var(--gold);
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 16px 0 18px;
+        font-family: var(--serif);
+        font-size: clamp(36px, 5.2vw, 62px);
+        font-weight: 600;
+        letter-spacing: -0.045em;
+        line-height: 1.12;
+      }
+
+      h1 em {
+        color: var(--gold);
+        font-style: normal;
+      }
+
+      .lead {
+        max-width: 760px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.85;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.35fr 0.65fr;
+        gap: 30px;
+        align-items: end;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 10px 16px;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        color: var(--text);
+        font-size: 12px;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          border-color 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .btn:hover {
+        border-color: var(--gold);
+      }
+
+      .btn.primary {
+        border-color: var(--gold);
+        background: var(--gold);
+        color: #0a0d12;
+        font-weight: 700;
+      }
+
+      .btn.small {
+        padding: 7px 12px;
+        font-size: 11px;
+      }
+
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 30px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+      }
+
+      .stat {
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .stat span {
+        display: block;
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.04em;
+      }
+
+      .stat strong {
+        display: block;
+        margin-top: 5px;
+        color: var(--gold-2);
+        font-family: var(--mono);
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+
+      .stat small {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted-2);
+        font-size: 9px;
+        line-height: 1.5;
+      }
+
+      .risk-strip {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        margin: 18px 0 8px;
+        padding: 14px 16px;
+        border: 1px solid rgba(255, 122, 69, 0.28);
+        border-radius: 14px;
+        background: rgba(255, 122, 69, 0.05);
+      }
+
+      .risk-strip strong {
+        flex-shrink: 0;
+        color: var(--coral);
+        font-family: var(--mono);
+        font-size: 9px;
+        letter-spacing: 0.1em;
+      }
+
+      .risk-strip p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.75;
+      }
+
+      .data-stamp {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin: 14px 0 0;
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 9px;
+      }
+
+      .data-stamp b {
+        color: var(--green-2);
+        font-weight: 500;
+      }
+
+      section {
+        padding: 48px 0;
+        border-top: 1px solid var(--line);
+        scroll-margin-top: 20px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 28px;
+        margin-bottom: 22px;
+      }
+
+      .section-head h2 {
+        margin: 8px 0 0;
+        font-family: var(--serif);
+        font-size: clamp(26px, 3.4vw, 40px);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.2;
+      }
+
+      .section-head p {
+        max-width: 520px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+      }
+
+      .subhead {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin: 26px 0 12px;
+      }
+
+      .subhead h3 {
+        margin: 0;
+        font-size: 17px;
+        letter-spacing: -0.01em;
+      }
+
+      .subhead span {
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 9px;
+        text-align: right;
+      }
+
+      .card {
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+      }
+
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 15px;
+      }
+
+      .card > p {
+        margin: 0 0 14px;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.7;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 14px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .task-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .task {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 13px 14px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: rgba(0, 0, 0, 0.14);
+      }
+
+      .task + .task {
+        margin-top: 8px;
+      }
+
+      .task input {
+        width: 17px;
+        height: 17px;
+        margin-top: 3px;
+        accent-color: var(--gold);
+        cursor: pointer;
+      }
+
+      .task-main {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .task-text {
+        color: var(--text);
+        font-size: 12px;
+        line-height: 1.65;
+      }
+
+      .task-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 8px;
+      }
+
+      .task.done {
+        opacity: 0.55;
+      }
+
+      .task.done .task-text {
+        text-decoration: line-through;
+      }
+
+      .empty {
+        padding: 26px;
+        border: 1px dashed var(--line-strong);
+        border-radius: 16px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+        text-align: center;
+      }
+
+      .empty strong {
+        color: var(--text);
+      }
+
+      .progress {
+        height: 10px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.07);
+      }
+
+      .progress span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--green), var(--gold));
+        transition: width 0.25s ease;
+      }
+
+      .progress-label {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .progress-label strong {
+        color: var(--gold-2);
+        font-family: var(--mono);
+        font-size: 18px;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 9px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.5;
+      }
+
+      .chip b {
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 11px;
+      }
+
+      .chip.green b {
+        color: var(--green-2);
+      }
+
+      .chip.gold b {
+        color: var(--gold-2);
+      }
+
+      .chip.coral b {
+        color: var(--coral);
+      }
+
+      .kv {
+        display: grid;
+        grid-template-columns: 130px 1fr;
+        gap: 8px 14px;
+        margin: 0;
+      }
+
+      .kv dt {
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 9px;
+      }
+
+      .kv dd {
+        margin: 0;
+        color: var(--text);
+        font-size: 11px;
+        line-height: 1.65;
+      }
+
+      .callout {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-top: 14px;
+        padding: 13px 15px;
+        border: 1px solid rgba(217, 164, 65, 0.25);
+        border-radius: 12px;
+        background: rgba(217, 164, 65, 0.05);
+      }
+
+      .callout strong {
+        flex-shrink: 0;
+        color: var(--gold);
+        font-family: var(--mono);
+        font-size: 9px;
+        letter-spacing: 0.08em;
+      }
+
+      .callout p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.7;
+      }
+
+      .callout.warn {
+        border-color: rgba(255, 122, 69, 0.3);
+        background: rgba(255, 122, 69, 0.05);
+      }
+
+      .callout.warn strong {
+        color: var(--coral);
+      }
+
+      .callout.info {
+        border-color: rgba(125, 211, 252, 0.22);
+        background: rgba(125, 211, 252, 0.04);
+      }
+
+      .callout.info strong {
+        color: var(--sky);
+      }
+
+      .bar {
+        display: flex;
+        height: 12px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .bar span {
+        display: block;
+        height: 100%;
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 9px;
+      }
+
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .legend i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 7px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        font-family: var(--mono);
+        font-size: 8px;
+        font-weight: 500;
+        line-height: 1.6;
+        white-space: nowrap;
+      }
+
+      .badge.open {
+        color: var(--green-2);
+        border-color: rgba(127, 183, 126, 0.35);
+        background: rgba(127, 183, 126, 0.07);
+      }
+
+      .badge.limited {
+        color: var(--gold-2);
+        border-color: rgba(240, 200, 107, 0.4);
+        background: rgba(217, 164, 65, 0.08);
+      }
+
+      .badge.suspended {
+        color: var(--coral);
+        border-color: rgba(255, 122, 69, 0.4);
+        background: rgba(255, 122, 69, 0.08);
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 130px 150px 110px 110px 1fr auto;
+        gap: 8px;
+        align-items: end;
+      }
+
+      .field label {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--muted);
+        font-size: 9px;
+      }
+
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        padding: 9px 10px;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.2);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 11px;
+      }
+
+      .field textarea {
+        min-height: 40px;
+        resize: vertical;
+      }
+
+      .field input:focus,
+      .field select:focus,
+      .field textarea:focus {
+        outline: 1px solid var(--gold);
+        border-color: var(--gold);
+      }
+
+      .log-list {
+        margin: 12px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .log {
+        display: grid;
+        grid-template-columns: 96px 84px 1fr auto;
+        gap: 12px;
+        align-items: start;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.12);
+      }
+
+      .log + .log {
+        margin-top: 8px;
+      }
+
+      .log-date {
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 9px;
+        line-height: 1.6;
+      }
+
+      .log-type {
+        color: var(--gold-2);
+        font-family: var(--mono);
+        font-size: 9px;
+        line-height: 1.6;
+      }
+
+      .log-body {
+        color: var(--text);
+        font-size: 11px;
+        line-height: 1.65;
+      }
+
+      .log-body small {
+        display: block;
+        margin-top: 3px;
+        color: var(--muted-2);
+        font-size: 9px;
+      }
+
+      .log-actions {
+        display: flex;
+        gap: 6px;
+      }
+
+      .mini-btn {
+        padding: 6px 10px;
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        background: transparent;
+        color: var(--gold-2);
+        font-family: var(--sans);
+        font-size: 10px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          background 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .mini-btn:hover {
+        border-color: var(--gold);
+        background: rgba(217, 164, 65, 0.1);
+      }
+
+      .mini-btn.danger {
+        color: var(--coral);
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      table {
+        width: 100%;
+        min-width: 720px;
+        border-collapse: collapse;
+        font-size: 11px;
+      }
+
+      th,
+      td {
+        padding: 12px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      thead th {
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 9px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
+
+      td b {
+        color: var(--gold-2);
+        font-family: var(--mono);
+      }
+
+      .footer {
+        padding: 34px 0 50px;
+        border-top: 1px solid var(--line);
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 9px;
+        letter-spacing: 0.04em;
+        line-height: 1.9;
+      }
+
+      .footer a {
+        color: var(--gold-2);
+      }
+
+      .footer code {
+        color: var(--gold-2);
+      }
+
+      .data-missing {
+        display: none;
+        margin-bottom: 14px;
+        padding: 12px 14px;
+        border: 1px solid rgba(255, 122, 69, 0.3);
+        border-radius: 12px;
+        background: rgba(255, 122, 69, 0.06);
+        color: var(--coral);
+        font-size: 11px;
+        line-height: 1.7;
+      }
+
+      .data-missing.is-visible {
+        display: block;
+      }
+
+      .traffic-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .light {
+        padding: 15px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .light .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin-right: 6px;
+        border-radius: 50%;
+      }
+
+      .light.green .dot {
+        background: var(--green);
+        box-shadow: 0 0 10px rgba(127, 183, 126, 0.5);
+      }
+
+      .light.yellow .dot {
+        background: var(--gold);
+        box-shadow: 0 0 10px rgba(217, 164, 65, 0.5);
+      }
+
+      .light.red .dot {
+        background: var(--coral);
+        box-shadow: 0 0 10px rgba(255, 122, 69, 0.5);
+      }
+
+      .light h3 {
+        margin: 0 0 6px;
+        font-size: 13px;
+      }
+
+      .light p {
+        margin: 0 0 8px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.7;
+      }
+
+      .light strong {
+        display: block;
+        color: var(--text);
+        font-size: 10px;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 1080px) {
+        .stat-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .form-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 920px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+
+        .grid-2,
+        .grid-3,
+        .grid-4,
+        .traffic-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .wrap {
+          width: calc(100% - 32px);
+        }
+
+        .topbar {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 10px;
+          padding: 16px 0;
+        }
+
+        .top-links {
+          justify-content: flex-start;
+          gap: 10px;
+        }
+
+        h1 {
+          font-size: 34px;
+        }
+
+        .section-head {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .stat-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .subhead {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 4px;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .log {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+
+        .card,
+        .light {
+          padding: 16px;
+        }
+
+        section {
+          padding: 38px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="./">
+          <span class="brand-mark">HQ</span>
+          <span class="brand-text">
+            <strong>个人作战室</strong>
+            <small>PERSONAL HQ · 2026</small>
+          </span>
+        </a>
+        <nav class="top-links" aria-label="页面导航">
+          <a href="./#map">主站方向地图</a>
+          <a href="./#plan">90 天计划</a>
+          <a href="./#budget">预算</a>
+          <a href="./asset-allocation.html">资产配置</a>
+          <a href="./advisor-lab.html">顾问实验室</a>
+          <a href="#logs">实验记录</a>
+          <a href="#system">执行系统</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" style="border-top: 0">
+          <div class="hero-grid">
+            <div>
+              <p class="eyebrow">PERSONAL OPERATING SYSTEM</p>
+              <h1>
+                副业、执行、资产，<br />
+                <em>一个页面</em>。
+              </h1>
+              <p class="lead">
+                这里不教你“怎么暴富”。它把你已经选的方向、90 天任务、预算、资产配置和实验记录放在同一张桌上：
+                每周看一次，做三件事，记一笔账，再决定继续还是换方向。
+              </p>
+              <div class="hero-actions" style="margin-top: 22px">
+                <button class="btn primary" type="button" id="refreshBtn">读取本机状态</button>
+                <a class="btn" href="./#quiz">去选方向</a>
+                <a class="btn" href="./asset-allocation.html">去配置资产</a>
+              </div>
+            </div>
+            <div class="card">
+              <h3>怎么用这个页面</h3>
+              <p>
+                1. 在主站完成方向选择器和 90 天计划；<br />
+                2. 每周一打开这里，只做三件事；<br />
+                3. 每周五/周日把触达、报价、成交、耗时写进实验记录；<br />
+                4. 每月对照止损线和真实时薪，决定加码还是换方向。
+              </p>
+              <div class="chips">
+                <span class="chip">数据存在 <b>本机 localStorage</b></span>
+                <span class="chip">不联网上传</span>
+                <span class="chip">可导出 Markdown</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-grid" id="statGrid"></div>
+
+          <div class="risk-strip">
+            <strong>提醒</strong>
+            <p>
+              这是个人执行与教育工具，不是投资建议，也不承诺副业收入。所有收入区间、资产预期、估值和费率均为参考或情景假设；
+              副业有交付与合规风险，投资可能亏损本金。数据保存在本机浏览器，换设备请用导出功能备份。
+            </p>
+          </div>
+
+          <div class="data-stamp" id="dataStamp">正在读取数据快照…</div>
+        </section>
+
+        <section id="week">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">01 / THIS WEEK</p>
+              <h2>本周只做三件事</h2>
+            </div>
+            <p>任务来自主站 90 天计划，按顺序取前三件未完成的事。勾选会同步回主站；不要同时开三个方向。</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>当前实验</h3>
+              <p id="weekIntro">正在读取…</p>
+              <div class="progress" id="weekProgress"><span style="width: 0%"></span></div>
+              <div class="progress-label">
+                <span id="weekProgressText">—</span>
+                <strong id="weekProgressNum">0%</strong>
+              </div>
+              <ul class="task-list" id="weekTasks" style="margin-top: 16px"></ul>
+              <div class="callout" id="weekKill"></div>
+            </div>
+
+            <div class="card">
+              <h3>周节拍（20 小时/周）</h3>
+              <p>不要把 20 小时平均塞满。用固定节拍降低决策成本。</p>
+              <dl class="kv">
+                <dt>周一 30 分钟</dt>
+                <dd>定本周三件事 + 触达名单；不开新方向。</dd>
+                <dt>工作日 5×5</dt>
+                <dd>每天 5 条定向触达；不求回复率，先求具体。</dd>
+                <dt>周五 30 分钟</dt>
+                <dd>记账：触达/回复/意向/成交/耗时/AI 成本。</dd>
+                <dt>周日 45 分钟</dt>
+                <dd>复盘：哪一步卡住？下周只改一个变量。</dd>
+                <dt>每月 1 小时</dt>
+                <dd>对照止损线和净时薪，决定继续、调整还是换。</dd>
+              </dl>
+              <div class="callout info">
+                <strong>规则</strong>
+                <p>一次只跑一个方向；一个 90 天只验证一个核心假设；换方向前必须写原因和数据。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="subhead">
+            <h3>决策闸门：什么时候继续，什么时候停</h3>
+            <span>DECISION GATES</span>
+          </div>
+          <div class="traffic-grid">
+            <div class="light green">
+              <h3><span class="dot"></span>第 2 周末</h3>
+              <p>样品做出来了吗？有没有 20 个具体目标客户？</p>
+              <strong>继续条件：样品完成 + 至少 10 人看过并给出反馈。</strong>
+            </div>
+            <div class="light yellow">
+              <h3><span class="dot"></span>第 4 周末</h3>
+              <p>触达了多少人？有没有意向或定金？</p>
+              <strong>继续条件：触达 ≥ 50，意向 ≥ 3；否则先改话术/人群，不加预算。</strong>
+            </div>
+            <div class="light red">
+              <h3><span class="dot"></span>第 8 / 12 周</h3>
+              <p>有没有复购、转介绍或净时薪 ≥ 目标？</p>
+              <strong>触发止损线：按数据换方向或降级为副业实验，不要靠感觉坚持。</strong>
+            </div>
+          </div>
+        </section>
+
+        <section id="direction">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">02 / DIRECTION</p>
+              <h2>唯一方向与候选</h2>
+            </div>
+            <p>方向不是“最赚钱的”，是你今晚能开始、且愿意接触其客户的那个。前三个接近时，选失败成本最低的。</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card" id="directionCard">正在读取方向…</div>
+            <div class="card">
+              <h3>测评 Top 3</h3>
+              <p>来自主站方向选择器；分数只是决策辅助，不是命运。</p>
+              <div id="quizTop">还没有测评结果。</div>
+              <div class="hero-actions" style="margin-top: 14px">
+                <a class="btn small" href="./#quiz">重新测评</a>
+                <a class="btn small" href="./#map">看 16 个方向</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="budget">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">03 / BUDGET & CASH</p>
+              <h2>试错预算与净时薪</h2>
+            </div>
+            <p>预算不是“要花完的钱”，是“最多亏得起的实验钱”。先留缓冲，再谈获客和工具。</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card" id="budgetCard">正在读取预算…</div>
+            <div class="card" id="cashCard">正在计算现金流…</div>
+          </div>
+        </section>
+
+        <section id="asset">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">04 / ASSET SNAPSHOT</p>
+              <h2>资产配置快照</h2>
+            </div>
+            <p>这里只显示你在资产配置专题里保存的目标与快照；下单前以基金公司公告和销售平台为准。</p>
+          </div>
+
+          <div class="data-missing" id="assetMissing">
+            资产数据未加载。请在项目目录运行 <code>npm run data:refresh</code>，或直接打开资产配置专题。
+          </div>
+
+          <div class="grid-2">
+            <div class="card" id="assetCard">正在读取资产配置…</div>
+            <div class="card">
+              <h3>估值与利率快照</h3>
+              <p>三票制红绿灯与中美 10 年期国债；只用来微调定投倍数，不做择时承诺。</p>
+              <div id="valuationSummary">正在读取估值…</div>
+              <div class="callout warn" id="qdiiCallout">
+                <strong>QDII</strong>
+                <p>标普500 / 纳指100 场外常有限购或暂停。不要用每日 5-10 元硬凑目标金额；先查场内溢价或等额度。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="logs">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">05 / EXPERIMENT LOG</p>
+              <h2>实验记录与复盘</h2>
+            </div>
+            <p>没有记录就没有复盘。每周至少一笔：触达了多少、谁回复了、报了多少价、花了多少小时和 AI 成本。</p>
+          </div>
+
+          <div class="card">
+            <h3>新增一条记录</h3>
+            <p>建议周五记账、周日写复盘。金额可填收入（正）或支出（负），也可以留空。</p>
+            <form class="form-grid" id="logForm">
+              <div class="field">
+                <label for="logDate">日期</label>
+                <input id="logDate" type="date" required />
+              </div>
+              <div class="field">
+                <label for="logType">类型</label>
+                <select id="logType">
+                  <option value="触达">触达</option>
+                  <option value="报价">报价</option>
+                  <option value="成交">成交</option>
+                  <option value="交付">交付</option>
+                  <option value="复盘">复盘</option>
+                  <option value="支出">支出</option>
+                  <option value="其他">其他</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="logAmount">金额（元）</label>
+                <input id="logAmount" type="number" step="1" value="" placeholder="可空" />
+              </div>
+              <div class="field">
+                <label for="logHours">耗时（小时）</label>
+                <input id="logHours" type="number" step="0.5" min="0" value="" placeholder="可空" />
+              </div>
+              <div class="field">
+                <label for="logNote">发生了什么 / 下一步</label>
+                <textarea id="logNote" placeholder="例：触达 15 家本地商家，3 家看样片，1 家要报价；下一步改开场白。" required></textarea>
+              </div>
+              <button class="mini-btn" type="submit">保存记录</button>
+            </form>
+          </div>
+
+          <div class="subhead">
+            <h3>记录台账</h3>
+            <span id="logSummary">—</span>
+          </div>
+          <div class="chips" id="logChips" style="margin-bottom: 12px"></div>
+          <ul class="log-list" id="logList"></ul>
+
+          <div class="hero-actions" style="margin-top: 16px">
+            <button class="btn small" type="button" id="exportBtn">导出作战室 Markdown</button>
+            <button class="btn small" type="button" id="copyStateBtn">复制状态 JSON 备份</button>
+            <label class="btn small" for="importStateInput">
+              导入状态 JSON
+              <input id="importStateInput" type="file" accept="application/json,.json" hidden />
+            </label>
+            <button class="mini-btn danger" type="button" id="clearLogsBtn">清空实验记录</button>
+          </div>
+        </section>
+
+        <section id="system">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">06 / SYSTEM</p>
+              <h2>把平台变成习惯</h2>
+            </div>
+            <p>工具不产生结果，节拍才产生结果。下面是每周、每月、每季的最小动作。</p>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <h3>每周最小闭环</h3>
+              <p>
+                周一：定 3 件事 + 名单。<br />
+                工作日：每天 5 条触达。<br />
+                周五：写一笔实验记录。<br />
+                周日：复盘一个卡点，下周只改一个变量。
+              </p>
+            </div>
+            <div class="card">
+              <h3>每月决策</h3>
+              <p>
+                算净时薪 =（收入 − AI 成本）÷ 实际小时。<br />
+                对照：意向数、成交数、复购/转介绍。<br />
+                达标 → 提价 20-30% 或做套餐；不达标 → 改人群/话术；触发止损 → 换方向。
+              </p>
+            </div>
+            <div class="card">
+              <h3>每季更新基线</h3>
+              <p>
+                更新可用时间、现金流、应急金、保险与家庭约束；<br />
+                复盘上一个 90 天的唯一假设；<br />
+                只保留一个主方向 + 一个备选，其余写“放弃理由”。
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top: 14px">
+            <div class="card">
+              <h3>副业收入的去处（先防守，再进攻）</h3>
+              <p>
+                1. 先补 6-12 个月应急金；<br />
+                2. 医疗/重疾/定寿等保障先配齐；<br />
+                3. 还清高息债；<br />
+                4. 长期不用的钱才进入资产配置专题的核心组合；<br />
+                5. 生意再投入要有预算上限，不要用应急金追投。
+              </p>
+              <div class="hero-actions">
+                <a class="btn small" href="./asset-allocation.html">打开资产配置专题</a>
+              </div>
+            </div>
+            <div class="card">
+              <h3>不要做的事</h3>
+              <p>
+                不要同时跑视频 + 游戏 + Agent 三个方向；<br />
+                不要用“上限情景”当月度目标；<br />
+                不要为了买美股 QDII 追高溢价；<br />
+                不要把副业收入全部再投入，先留现金和保险；<br />
+                不要没有记录就复盘，也不要没有复盘就加预算。
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        个人作战室 · AI 副业实验室 · 2026
+        <br />
+        <a href="./">← 返回主站</a> · <a href="./asset-allocation.html">资产配置专题</a> ·
+        <a href="./advisor-lab.html">顾问实验室</a> · 数据刷新：<code>npm run data</code>
+        <br />
+        相关文档：<code>personal-operating-system.md</code> · <code>capital-ladder.md</code> ·
+        <code>00-personal-baseline.md</code> · <code>project-review-2026-12.md</code> · 教育性工具，不构成投资、税务或法律建议。
+      </footer>
+    </div>
+
+    <script src="./data/hq-data.js"></script>
+    <script src="./data/asset-data.js"></script>
+    <script>
+      (() => {
+        const HQ = window.HQ_DATA || null;
+        const ASSET = window.ASSET_DATA || null;
+
+        const KEYS = {
+          planDirection: 'ai-lab.planDirection.v1',
+          planDone: 'ai-lab.plan.v1',
+          planMeta: 'ai-lab.planMeta.v1',
+          quiz: 'ai-lab.quiz.v1',
+          quizResults: 'ai-lab.quizResults.v1',
+          budget: 'ai-lab.budget.v1',
+          assetState: 'asset-lab.state.v1',
+          logs: 'ai-lab.hqLogs.v1',
+        };
+
+        const PORTFOLIOS = [
+          { id: 'p1', name: '保守', target: '3-4%', equity: 20, bond: 60, gold: 10, cash: 10 },
+          { id: 'p2', name: '稳健', target: '4-5%', equity: 35, bond: 50, gold: 10, cash: 5 },
+          { id: 'p3', name: '平衡', target: '5-6%', equity: 50, bond: 40, gold: 5, cash: 5 },
+          { id: 'p4', name: '成长', target: '6-7%', equity: 65, bond: 25, gold: 5, cash: 5 },
+          { id: 'p5', name: '进取', target: '7-8%', equity: 80, bond: 15, gold: 3, cash: 2 },
+          { id: 'p6', name: '激进', target: '8-10%', equity: 95, bond: 5, gold: 0, cash: 0 },
+        ];
+
+        let logFilter = 'all';
+
+        const $ = (id) => document.getElementById(id);
+
+        function esc(value) {
+          return String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => {
+            if (ch === '&') return '&amp;';
+            if (ch === '<') return '&lt;';
+            if (ch === '>') return '&gt;';
+            if (ch === '"') return '&quot;';
+            return '&#39;';
+          });
+        }
+
+        function fmt(value) {
+          return `¥${Math.round(Number(value) || 0).toLocaleString('zh-CN')}`;
+        }
+
+        function readJSON(key, fallback) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+          } catch {
+            return fallback;
+          }
+        }
+
+        function writeJSON(key, value) {
+          try {
+            window.localStorage.setItem(key, JSON.stringify(value));
+          } catch {
+            // ignore
+          }
+        }
+
+        function daysBetween(from, to) {
+          return Math.max(0, Math.round((to - from) / 86400000));
+        }
+
+        function directionById(id) {
+          if (!HQ || !id) return null;
+          return HQ.directions.find((item) => item.id === id) || null;
+        }
+
+        function familyById(id) {
+          if (!HQ) return null;
+          return HQ.families.find((item) => item.id === id) || null;
+        }
+
+        function planFor(directionId) {
+          if (!HQ || !directionId) return [];
+          return HQ.plans[directionId] || [];
+        }
+
+        function flattenTasks(directionId) {
+          return planFor(directionId).flatMap((phase) =>
+            phase.tasks.map((task) => ({ ...task, phaseId: phase.id, phaseLabel: phase.label, range: phase.range })),
+          );
+        }
+
+        function valuationScore(v) {
+          const scoreOf = (pct, invert) => {
+            if (pct === null || pct === undefined) return 0;
+            if (!invert) {
+              if (pct < 30) return 1;
+              if (pct > 70) return -1;
+              return 0;
+            }
+            if (pct > 70) return 1;
+            if (pct < 30) return -1;
+            return 0;
+          };
+          const peScore = scoreOf(v.pePct, false);
+          const pbScore = scoreOf(v.pbPct, false);
+          const erpScore = scoreOf(v.erpPct, true);
+          const score = peScore + pbScore + erpScore;
+          const light = score >= 2 ? 'green' : score <= -1 ? 'red' : 'yellow';
+          return { peScore, pbScore, erpScore, score, light };
+        }
+
+        function expectedRange(portfolio, assumptions) {
+          const a = assumptions || { equity: 7.5, bond: 3, gold: 2, cash: 1.75 };
+          const spread = { equity: 0.5, bond: 0.5, gold: 1, cash: 0.25 };
+          const low =
+            (portfolio.equity * (a.equity - spread.equity) +
+              portfolio.bond * (a.bond - spread.bond) +
+              portfolio.gold * (a.gold - spread.gold) +
+              portfolio.cash * (a.cash - spread.cash)) /
+            100;
+          const high =
+            (portfolio.equity * (a.equity + spread.equity) +
+              portfolio.bond * (a.bond + spread.bond) +
+              portfolio.gold * (a.gold + spread.gold) +
+              portfolio.cash * (a.cash + spread.cash)) /
+            100;
+          const mid =
+            (portfolio.equity * a.equity + portfolio.bond * a.bond + portfolio.gold * a.gold + portfolio.cash * a.cash) /
+            100;
+          return { low, high, mid };
+        }
+
+        function statusBadge(status) {
+          if (status === '开放申购') return 'open';
+          if (status === '限大额') return 'limited';
+          return 'suspended';
+        }
+
+        function renderStats(context) {
+          const grid = $('statGrid');
+          if (!grid) return;
+          const items = [
+            { label: '当前方向', value: context.direction ? context.direction.name : '未选择', note: context.direction ? context.direction.hours : '先去主站选一个' },
+            {
+              label: '90 天进度',
+              value: `${context.progress}%`,
+              note: `${context.completedTasks}/${context.totalTasks} 任务`,
+            },
+            {
+              label: '实验周期',
+              value: context.startedAt ? `第 ${Math.max(1, Math.ceil((daysBetween(context.startedAt, Date.now()) + 1) / 7))} 周` : '未开始',
+              note: context.startedAt ? `${daysBetween(context.startedAt, Date.now())} 天` : '选择方向后自动记录',
+            },
+            { label: '预算剩余', value: fmt(context.remaining), note: `总额 ${fmt(context.budgetTotal)}` },
+            {
+              label: '资产目标',
+              value: context.portfolio ? context.portfolio.target : '未配置',
+              note: context.assetAmount ? fmt(context.assetAmount) : '打开资产专题',
+            },
+            { label: '实验记录', value: `${context.logs.length} 条`, note: context.logSummary },
+          ];
+          grid.innerHTML = items
+            .map(
+              (item) => `
+                <div class="stat">
+                  <span>${esc(item.label)}</span>
+                  <strong>${esc(item.value)}</strong>
+                  <small>${esc(item.note)}</small>
+                </div>
+              `,
+            )
+            .join('');
+        }
+
+        function renderWeek(context) {
+          const intro = $('weekIntro');
+          const tasksEl = $('weekTasks');
+          const killEl = $('weekKill');
+          const progressEl = $('weekProgress');
+          const progressText = $('weekProgressText');
+          const progressNum = $('weekProgressNum');
+
+          if (!context.direction) {
+            if (intro) intro.textContent = '还没有选择方向。先在主站做 3 分钟选择器，再回来执行。';
+            if (tasksEl) {
+              tasksEl.innerHTML = `
+                <li class="empty">
+                  <strong>没有 90 天任务。</strong><br />
+                  去 <a href="./#quiz">方向选择器</a> 选一个，或 <a href="./#map">看 16 个方向</a>。一次只选一个。
+                </li>
+              `;
+            }
+            if (killEl) killEl.style.display = 'none';
+            if (progressEl) progressEl.querySelector('span').style.width = '0%';
+            if (progressText) progressText.textContent = '—';
+            if (progressNum) progressNum.textContent = '0%';
+            return;
+          }
+
+          if (intro) {
+            intro.innerHTML = `<strong>${esc(context.direction.name)}</strong> · ${esc(context.direction.tagline)} · ${esc(context.direction.hours)}`;
+          }
+          if (progressEl) progressEl.querySelector('span').style.width = `${context.progress}%`;
+          if (progressText) progressText.textContent = `${context.completedTasks} / ${context.totalTasks} 已完成`;
+          if (progressNum) progressNum.textContent = `${context.progress}%`;
+
+          if (tasksEl) {
+            if (!context.nextTasks.length) {
+              tasksEl.innerHTML = `
+                <li class="empty">
+                  <strong>90 天任务已清空。</strong><br />
+                  复盘数据，写下一个 90 天实验；或按止损线换方向。不要立刻加预算。
+                </li>
+              `;
+            } else {
+              tasksEl.innerHTML = context.nextTasks
+                .map(
+                  (task) => `
+                    <li class="task ${context.done[task.id] ? 'done' : ''}">
+                      <input type="checkbox" data-task="${esc(task.id)}" ${context.done[task.id] ? 'checked' : ''} aria-label="完成任务" />
+                      <div class="task-main">
+                        <span class="task-text">${esc(task.text)}</span>
+                        <span class="task-meta"><span>${esc(task.phaseLabel)}</span><span>${esc(task.range)}</span></span>
+                      </div>
+                    </li>
+                  `,
+                )
+                .join('');
+            }
+          }
+
+          if (killEl) {
+            killEl.style.display = '';
+            killEl.innerHTML = `
+              <strong>止损线 / 周期</strong>
+              <p>
+                ${esc(context.direction.kill)}
+                ${
+                  context.startedAt
+                    ? `<br />当前为第 ${Math.max(1, Math.ceil((daysBetween(context.startedAt, Date.now()) + 1) / 7))} 周。`
+                    : '<br /><button class="mini-btn" type="button" data-start-cycle>开始 / 重置 90 天周期</button>'
+                }
+              </p>
+            `;
+          }
+        }
+
+        function renderDirection(context) {
+          const card = $('directionCard');
+          if (!card) return;
+          if (!context.direction) {
+            card.innerHTML = `
+              <h3>还没有主方向</h3>
+              <p>不要用“最赚钱”选方向。用三个标准：今晚能开始、你愿意接触它的客户、失败成本最低。</p>
+              <div class="hero-actions"><a class="btn small" href="./#quiz">去做方向选择器</a></div>
+            `;
+            return;
+          }
+          const d = context.direction;
+          const family = familyById(d.family);
+          card.innerHTML = `
+            <h3>${esc(d.name)}</h3>
+            <p>${esc(d.tagline)}</p>
+            <dl class="kv">
+              <dt>一句话交付</dt><dd>${esc(d.oneLiner)}</dd>
+              <dt>启动成本</dt><dd>¥${d.cost.min.toLocaleString('zh-CN')}-¥${d.cost.max.toLocaleString('zh-CN')}</dd>
+              <dt>报价</dt><dd>${esc(d.pricing.range)}</dd>
+              <dt>首单周期</dt><dd>${d.firstSale.min}-${d.firstSale.max} 周</dd>
+              <dt>月收入参考</dt><dd>¥${d.monthly.min.toLocaleString('zh-CN')}-¥${d.monthly.max.toLocaleString('zh-CN')}（非承诺）</dd>
+              <dt>时间</dt><dd>${esc(d.hours)}</dd>
+              <dt>交付物</dt><dd>${esc(d.deliverables.slice(0, 4).join('、'))}</dd>
+              <dt>获客渠道</dt><dd>${esc(d.channels.slice(0, 4).join('、'))}</dd>
+              <dt>风险</dt><dd>${esc(d.risks.slice(0, 2).join('；'))}</dd>
+              <dt>止损线</dt><dd>${esc(d.kill)}</dd>
+              <dt>家族</dt><dd>${family ? esc(family.label) : '—'}</dd>
+            </dl>
+            <div class="hero-actions" style="margin-top: 14px">
+              <a class="btn small" href="./#plan">打开 90 天计划</a>
+              <a class="btn small" href="./#scripts">去脚本库</a>
+            </div>
+          `;
+        }
+
+        function renderQuiz(context) {
+          const el = $('quizTop');
+          if (!el) return;
+          const results = context.quizResults;
+          if (!results || !Array.isArray(results.top) || results.top.length === 0) {
+            el.innerHTML = '<p class="empty">还没有测评结果。先做一次 3 分钟选择器。</p>';
+            return;
+          }
+          el.innerHTML = results.top
+            .map(
+              (item, index) => `
+                <div class="task" style="margin-bottom:8px">
+                  <span class="badge">${String(index + 1).padStart(2, '0')}</span>
+                  <div class="task-main">
+                    <span class="task-text">${esc(item.name)} · ${item.score}% 匹配</span>
+                    <span class="task-meta">${(item.reasons || []).slice(0, 3).map(esc).join(' · ')}</span>
+                  </div>
+                </div>
+              `,
+            )
+            .join('');
+        }
+
+        function renderBudget(context) {
+          const card = $('budgetCard');
+          const cash = $('cashCard');
+          if (!card) return;
+          const items = [
+            { key: 'tools', label: 'AI 工具', color: 'var(--sky)' },
+            { key: 'samples', label: '样品素材', color: 'var(--orange)' },
+            { key: 'traffic', label: '获客测试', color: 'var(--pink)' },
+            { key: 'buffer', label: '现金缓冲', color: 'var(--green)' },
+          ];
+          const budget = context.budget;
+          const allocated = items.reduce((sum, item) => sum + (Number(budget.items[item.key]) || 0), 0);
+          card.innerHTML = `
+            <h3>试错预算：${fmt(context.budgetTotal)}</h3>
+            <p>已分配 ${fmt(allocated)} · ${context.remaining >= 0 ? `剩余 ${fmt(context.remaining)}` : `超支 ${fmt(Math.abs(context.remaining))}`}</p>
+            <div class="bar">
+              ${items
+                .map(
+                  (item) =>
+                    `<span style="width:${Math.max(0, Math.min(100, ((Number(budget.items[item.key]) || 0) / context.budgetTotal) * 100))}%;background:${item.color}"></span>`,
+                )
+                .join('')}
+            </div>
+            <div class="legend">
+              ${items
+                .map(
+                  (item) =>
+                    `<span><i style="background:${item.color}"></i>${item.label} <b>${fmt(budget.items[item.key] || 0)}</b></span>`,
+                )
+                .join('')}
+            </div>
+            ${context.budgetWarnings.length ? `<div class="callout warn"><strong>预算警示</strong><p>${context.budgetWarnings.map(esc).join('<br />')}</p></div>` : ''}
+            <div class="hero-actions"><a class="btn small" href="./#budget">去调整预算</a></div>
+          `;
+
+          if (cash) {
+            const netTarget = Math.max(0, budget.target - budget.aiCost);
+            const hourly = netTarget / (Math.max(budget.hours, 2) * 4.33);
+            cash.innerHTML = `
+              <h3>净时薪目标</h3>
+              <p>目标 ${fmt(budget.target)}/月 − AI 成本 ${fmt(budget.aiCost)}/月 = 净目标 ${fmt(netTarget)}/月。</p>
+              <div class="progress"><span style="width:${Math.min(100, (hourly / 300) * 100)}%"></span></div>
+              <div class="progress-label">
+                <span>按每周 ${budget.hours} 小时</span>
+                <strong>${fmt(Math.round(hourly))}/小时</strong>
+              </div>
+              <dl class="kv" style="margin-top:14px">
+                <dt>客单 ¥300</dt><dd>${Math.ceil(netTarget / 300)} 单/月</dd>
+                <dt>客单 ¥1,000</dt><dd>${Math.ceil(netTarget / 1000)} 单/月</dd>
+                <dt>客单 ¥3,000</dt><dd>${Math.ceil(netTarget / 3000)} 单/月</dd>
+              </dl>
+              <div class="callout">
+                <strong>记账</strong>
+                <p>每月在下方记录真实收入、耗时和 AI 成本；真实净时薪低于这个目标太多时，先提价或换人群，不要硬扛。</p>
+              </div>
+            `;
+          }
+        }
+
+        function renderAsset(context) {
+          const card = $('assetCard');
+          const valEl = $('valuationSummary');
+          const missing = $('assetMissing');
+          if (missing) missing.classList.toggle('is-visible', !ASSET);
+          if (!card) return;
+          const state = context.assetState || {};
+          const portfolio = context.portfolio;
+          const assumptions = state.assumptions || { equity: 7.5, bond: 3, gold: 2, cash: 1.75, inflation: 2 };
+          if (!portfolio) {
+            card.innerHTML = `
+              <h3>还没有保存资产配置</h3>
+              <p>先打开资产配置专题，完成目标档位、金额、费率与限购检查；状态会自动保存在本机。</p>
+              <div class="hero-actions"><a class="btn small" href="./asset-allocation.html">打开资产配置专题</a></div>
+            `;
+          } else {
+            const exp = expectedRange(portfolio, assumptions);
+            const core = state.bucketMode
+              ? (Number(state.amount) || 0) * (1 - ((Number(state.liqPct) || 0) + (Number(state.satPct) || 0)) / 100)
+              : Number(state.amount) || 0;
+            card.innerHTML = `
+              <h3>${esc(portfolio.name)} ${esc(portfolio.target)}</h3>
+              <p>金额 ${fmt(state.amount || 0)}${state.bucketMode ? ` · 核心 ${fmt(core)}` : ''}</p>
+              <div class="bar">
+                <span style="width:${portfolio.equity}%;background:var(--gold)"></span>
+                <span style="width:${portfolio.bond}%;background:var(--green)"></span>
+                <span style="width:${portfolio.gold}%;background:var(--gold-2)"></span>
+                <span style="width:${portfolio.cash}%;background:var(--sky)"></span>
+              </div>
+              <div class="legend">
+                <span><i style="background:var(--gold)"></i>权益 <b>${portfolio.equity}%</b></span>
+                <span><i style="background:var(--green)"></i>债券 <b>${portfolio.bond}%</b></span>
+                <span><i style="background:var(--gold-2)"></i>黄金 <b>${portfolio.gold}%</b></span>
+                <span><i style="background:var(--sky)"></i>现金 <b>${portfolio.cash}%</b></span>
+              </div>
+              <dl class="kv" style="margin-top:14px">
+                <dt>假设区间</dt><dd>${exp.low.toFixed(1)}%-${exp.high.toFixed(1)}%（费前，非承诺）</dd>
+                <dt>通胀假设</dt><dd>${Number(assumptions.inflation || 2).toFixed(1)}%/年</dd>
+                <dt>资金分层</dt><dd>${state.bucketMode ? `流动性 ${state.liqPct}% · 卫星 ${state.satPct}%` : '全部金额按目标配置'}</dd>
+              </dl>
+              <div class="callout">
+                <strong>纪律</strong>
+                <p>副业收入先补应急金/保险/高息债，再进核心组合；QDII 限购时不要追高溢价。每年再平衡一次或触发阈值带。</p>
+              </div>
+              <div class="hero-actions"><a class="btn small" href="./asset-allocation.html">打开资产专题</a></div>
+            `;
+          }
+
+          if (valEl) {
+            if (!ASSET) {
+              valEl.innerHTML = '<p class="empty">资产数据未加载：运行 npm run data:refresh。</p>';
+            } else {
+              const groups = { green: [], yellow: [], red: [] };
+              ASSET.valuations.forEach((v) => {
+                const s = valuationScore(v);
+                groups[s.light].push(v.name);
+              });
+              valEl.innerHTML = `
+                <div class="chips">
+                  <span class="chip green">绿灯 <b>${groups.green.length}</b> ${esc(groups.green.join('、') || '无')}</span>
+                  <span class="chip gold">黄灯 <b>${groups.yellow.length}</b> ${esc(groups.yellow.join('、') || '无')}</span>
+                  <span class="chip coral">红灯 <b>${groups.red.length}</b> ${esc(groups.red.join('、') || '无')}</span>
+                </div>
+                ${
+                  ASSET.macro
+                    ? `<div class="chips" style="margin-top:8px">
+                        <span class="chip">中国10Y <b>${Number(ASSET.macro.china10y).toFixed(2)}%</b></span>
+                        <span class="chip">美国10Y <b>${Number(ASSET.macro.us10y).toFixed(2)}%</b></span>
+                        <span class="chip">数据日期 <b>${esc(ASSET.macro.date)}</b></span>
+                      </div>`
+                    : ''
+                }
+              `;
+            }
+          }
+        }
+
+        function logStats(logs) {
+          const income = logs
+            .filter((log) => ['成交', '交付'].includes(log.type) && Number(log.amount) > 0)
+            .reduce((sum, log) => sum + Number(log.amount), 0);
+          const spend = logs
+            .filter((log) => (log.type === '支出' || Number(log.amount) < 0) && Number(log.amount) !== 0)
+            .reduce((sum, log) => sum + Math.abs(Number(log.amount)), 0);
+          const hours = logs.reduce((sum, log) => sum + (Number(log.hours) || 0), 0);
+          const netHourly = hours > 0 ? (income - spend) / hours : 0;
+          return { income, spend, hours, netHourly };
+        }
+
+        function renderLogs(context) {
+          const list = $('logList');
+          const summary = $('logSummary');
+          const chips = $('logChips');
+          if (!list) return;
+          const logs = context.logs
+            .slice()
+            .sort((a, b) => String(b.date).localeCompare(String(a.date)) || (b.createdAt || 0) - (a.createdAt || 0));
+          const filtered = logs.filter((log) => {
+            if (logFilter === 'income') return ['成交', '交付'].includes(log.type) && Number(log.amount) > 0;
+            if (logFilter === 'spend') return log.type === '支出' || Number(log.amount) < 0;
+            if (logFilter === 'review') return log.type === '复盘';
+            return true;
+          });
+          const stats = logStats(logs);
+          if (summary) {
+            summary.textContent = `收入 ${fmt(stats.income)} · 支出 ${fmt(stats.spend)} · 耗时 ${stats.hours.toFixed(1)}h · 净时薪 ${
+              stats.netHourly ? fmt(stats.netHourly) + '/h' : '—'
+            }`;
+          }
+          if (chips) {
+            chips.innerHTML = `
+              <button class="chip ${logFilter === 'all' ? 'gold' : ''}" type="button" data-log-filter="all">全部 <b>${logs.length}</b></button>
+              <button class="chip ${logFilter === 'income' ? 'green' : ''}" type="button" data-log-filter="income">收入</button>
+              <button class="chip ${logFilter === 'spend' ? 'coral' : ''}" type="button" data-log-filter="spend">支出</button>
+              <button class="chip ${logFilter === 'review' ? 'gold' : ''}" type="button" data-log-filter="review">复盘</button>
+            `;
+          }
+          if (!filtered.length) {
+            list.innerHTML = '<li class="empty">还没有记录。第一笔可以从今晚触达 5 个人开始。</li>';
+            return;
+          }
+          list.innerHTML = filtered
+            .map(
+              (log) => `
+                <li class="log">
+                  <span class="log-date">${esc(log.date || '—')}</span>
+                  <span class="log-type">${esc(log.type)}</span>
+                  <div class="log-body">
+                    ${esc(log.note)}
+                    <small>
+                      ${Number(log.amount) ? `金额 ${fmt(log.amount)} · ` : ''}${Number(log.hours) ? `耗时 ${Number(log.hours)}h · ` : ''}记录于 ${new Date(log.createdAt || Date.now()).toLocaleString('zh-CN', { hour12: false })}
+                    </small>
+                  </div>
+                  <div class="log-actions">
+                    <button class="mini-btn danger" type="button" data-log-delete="${esc(log.id)}">删除</button>
+                  </div>
+                </li>
+              `,
+            )
+            .join('');
+        }
+
+        function buildContext() {
+          const directionId = readJSON(KEYS.planDirection, null) || (window.localStorage.getItem(KEYS.planDirection) || null);
+          const done = readJSON(KEYS.planDone, {});
+          const meta = readJSON(KEYS.planMeta, null);
+          const quizResults = readJSON(KEYS.quizResults, null);
+          const budgetRaw = readJSON(KEYS.budget, null);
+          const assetState = readJSON(KEYS.assetState, null);
+          const logs = readJSON(KEYS.logs, []);
+
+          const budget = budgetRaw || {
+            total: 10000,
+            items: { tools: 1500, samples: 1000, traffic: 1500, buffer: 6000 },
+            target: 5000,
+            hours: 20,
+            aiCost: 300,
+          };
+          const budgetItems = budget.items || {};
+          const allocated = ['tools', 'samples', 'traffic', 'buffer'].reduce(
+            (sum, key) => sum + (Number(budgetItems[key]) || 0),
+            0,
+          );
+          const budgetTotal = Number(budget.total) || 10000;
+          const warnings = [];
+          if ((Number(budgetItems.buffer) || 0) < budgetTotal * 0.5) warnings.push('现金缓冲低于预算 50%，先补缓冲。');
+          if ((Number(budgetItems.tools) || 0) > budgetTotal * 0.15) warnings.push('AI 工具订阅超过预算 15%。');
+          if ((Number(budgetItems.traffic) || 0) > budgetTotal * 0.15) warnings.push('获客测试超过预算 15%。');
+          if (allocated > budgetTotal) warnings.push(`预算超支 ${fmt(allocated - budgetTotal)}。`);
+
+          const direction = directionById(directionId);
+          const tasks = direction ? flattenTasks(directionId) : [];
+          const totalTasks = tasks.length;
+          const completedTasks = tasks.filter((task) => done[task.id]).length;
+          const progress = totalTasks ? Math.round((completedTasks / totalTasks) * 100) : 0;
+          const nextTasks = tasks.filter((task) => !done[task.id]).slice(0, 3);
+
+          const portfolio = PORTFOLIOS.find((item) => item.id === (assetState && assetState.selected)) || null;
+          const stats = logStats(logs);
+          return {
+            direction,
+            done,
+            meta,
+            quizResults,
+            budget,
+            budgetTotal,
+            remaining: budgetTotal - allocated,
+            budgetWarnings: warnings,
+            assetState,
+            portfolio,
+            assetAmount: assetState ? Number(assetState.amount) || 0 : 0,
+            tasks,
+            totalTasks,
+            completedTasks,
+            progress,
+            nextTasks,
+            startedAt: meta && Number(meta.startedAt) ? Number(meta.startedAt) : null,
+            logs,
+            logSummary: `收入 ${fmt(stats.income)} / 支出 ${fmt(stats.spend)}`,
+          };
+        }
+
+        function renderAll() {
+          const context = buildContext();
+          renderStats(context);
+          renderWeek(context);
+          renderDirection(context);
+          renderQuiz(context);
+          renderBudget(context);
+          renderAsset(context);
+          renderLogs(context);
+          const stamp = $('dataStamp');
+          if (stamp) {
+            const hqDate = HQ ? new Date(HQ.generatedAt).toLocaleString('zh-CN', { hour12: false }) : '未生成';
+            const assetDate = ASSET ? ASSET.generatedAt : '未生成';
+            stamp.innerHTML = `<b>HQ 数据</b><span>${esc(hqDate)}</span><span>· 资产快照：${esc(assetDate)}</span><span>· 刷新：<code>npm run data:hq</code> / <code>npm run data:refresh</code></span>`;
+          }
+        }
+
+        function exportMarkdown() {
+          const context = buildContext();
+          const lines = [];
+          lines.push('# 个人作战室快照', '', `生成时间：${new Date().toLocaleString('zh-CN', { hour12: false })}`, '');
+          lines.push('## 当前方向', '');
+          if (context.direction) {
+            const d = context.direction;
+            lines.push(
+              `- 方向：${d.name}`,
+              `- 一句话：${d.oneLiner}`,
+              `- 报价：${d.pricing.range}`,
+              `- 首单：${d.firstSale.min}-${d.firstSale.max} 周`,
+              `- 时间：${d.hours}`,
+              `- 止损线：${d.kill}`,
+              `- 90 天进度：${context.progress}%（${context.completedTasks}/${context.totalTasks}）`,
+              context.startedAt ? `- 开始时间：${new Date(context.startedAt).toLocaleDateString('zh-CN')}` : '',
+              '',
+            );
+          } else {
+            lines.push('- 未选择方向', '');
+          }
+          lines.push('## 本周三件事', '');
+          if (context.nextTasks.length) {
+            context.nextTasks.forEach((task) => lines.push(`- [${context.done[task.id] ? 'x' : ' '}] ${task.text}`));
+          } else {
+            lines.push('- 无未完成任务');
+          }
+          lines.push('', '## 测评 Top 3', '');
+          if (context.quizResults && context.quizResults.top) {
+            context.quizResults.top.forEach((item, index) => lines.push(`${index + 1}. ${item.name}（${item.score}%）`));
+          } else {
+            lines.push('- 未测评');
+          }
+          lines.push('', '## 预算', '');
+          lines.push(
+            `- 总额：${fmt(context.budgetTotal)}`,
+            `- 已分配：${fmt(context.budgetTotal - context.remaining)}`,
+            `- 剩余：${fmt(context.remaining)}`,
+            `- 目标月收入：${fmt(context.budget.target)}`,
+            `- AI 成本：${fmt(context.budget.aiCost)}`,
+            `- 每周小时：${context.budget.hours}`,
+            '',
+          );
+          lines.push('## 资产配置', '');
+          if (context.portfolio) {
+            lines.push(
+              `- 目标：${context.portfolio.name} ${context.portfolio.target}`,
+              `- 权益/债券/黄金/现金：${context.portfolio.equity}/${context.portfolio.bond}/${context.portfolio.gold}/${context.portfolio.cash}`,
+              `- 金额：${fmt(context.assetAmount)}`,
+              context.assetState && context.assetState.bucketMode
+                ? `- 资金分层：流动性 ${context.assetState.liqPct}% / 卫星 ${context.assetState.satPct}%`
+                : '- 资金分层：未启用',
+            );
+          } else {
+            lines.push('- 未配置');
+          }
+          lines.push('', '## 实验记录', '');
+          if (context.logs.length) {
+            context.logs
+              .slice()
+              .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+              .forEach((log) => {
+                lines.push(
+                  `- ${log.date} [${log.type}] ${log.note}` +
+                    (Number(log.amount) ? `（金额 ${fmt(log.amount)}）` : '') +
+                    (Number(log.hours) ? `（耗时 ${log.hours}h）` : ''),
+                );
+              });
+          } else {
+            lines.push('- 暂无记录');
+          }
+          const stats = logStats(context.logs);
+          lines.push(
+            '',
+            '## 台账汇总',
+            '',
+            `- 收入：${fmt(stats.income)}`,
+            `- 支出：${fmt(stats.spend)}`,
+            `- 耗时：${stats.hours}h`,
+            `- 净时薪：${stats.netHourly ? fmt(stats.netHourly) + '/h' : '—'}`,
+            '',
+            '---',
+            '',
+            '教育性工具，不构成投资建议；收入与资产数字均为记录或情景假设，不是承诺。',
+          );
+          const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const anchor = document.createElement('a');
+          anchor.href = url;
+          anchor.download = `个人作战室-${new Date().toISOString().slice(0, 10)}.md`;
+          document.body.appendChild(anchor);
+          anchor.click();
+          document.body.removeChild(anchor);
+          URL.revokeObjectURL(url);
+        }
+
+        function copyState() {
+          const state = {};
+          Object.values(KEYS).forEach((key) => {
+            const raw = window.localStorage.getItem(key);
+            if (raw) state[key] = raw;
+          });
+          const text = JSON.stringify({ exportedAt: new Date().toISOString(), state }, null, 2);
+          navigator.clipboard?.writeText(text).then(
+            () => alert('状态 JSON 已复制。粘贴到本地文件保存；换设备时用“导入状态 JSON”恢复。'),
+            () => alert('复制失败：请使用导出 Markdown 或手动备份 localStorage。'),
+          );
+        }
+
+        function importState(file) {
+          if (!file) return;
+          file
+            .text()
+            .then((text) => {
+              const parsed = JSON.parse(text);
+              const state = parsed && typeof parsed === 'object' && parsed.state && typeof parsed.state === 'object' ? parsed.state : parsed;
+              const validKeys = new Set(Object.values(KEYS));
+              let restored = 0;
+              Object.entries(state).forEach(([key, value]) => {
+                if (!validKeys.has(key)) return;
+                const raw = typeof value === 'string' ? value : JSON.stringify(value);
+                window.localStorage.setItem(key, raw);
+                restored += 1;
+              });
+              if (!restored) throw new Error('no valid keys');
+              renderAll();
+              alert(`已恢复 ${restored} 项本机状态。请检查方向、任务、预算和资产快照。`);
+            })
+            .catch((error) => {
+              alert(`导入失败：${error?.message || '文件格式不正确'}`);
+            });
+        }
+
+        function bindEvents() {
+          const refresh = $('refreshBtn');
+          if (refresh) refresh.addEventListener('click', renderAll);
+
+          const weekTasks = $('weekTasks');
+          if (weekTasks) {
+            weekTasks.addEventListener('change', (event) => {
+              const input = event.target.closest('[data-task]');
+              if (!input) return;
+              const id = input.dataset.task;
+              const done = readJSON(KEYS.planDone, {});
+              if (input.checked) done[id] = true;
+              else delete done[id];
+              writeJSON(KEYS.planDone, done);
+              renderAll();
+            });
+          }
+
+          const form = $('logForm');
+          if (form) {
+            form.addEventListener('submit', (event) => {
+              event.preventDefault();
+              const date = $('logDate').value || new Date().toISOString().slice(0, 10);
+              const type = $('logType').value;
+              const amountRaw = $('logAmount').value;
+              const hoursRaw = $('logHours').value;
+              const note = $('logNote').value.trim();
+              if (!note) return;
+              const logs = readJSON(KEYS.logs, []);
+              logs.push({
+                id: `log-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                date,
+                type,
+                amount: amountRaw === '' ? null : Number(amountRaw),
+                hours: hoursRaw === '' ? null : Number(hoursRaw),
+                note,
+                createdAt: Date.now(),
+              });
+              writeJSON(KEYS.logs, logs);
+              $('logAmount').value = '';
+              $('logHours').value = '';
+              $('logNote').value = '';
+              renderAll();
+            });
+          }
+
+          const logList = $('logList');
+          if (logList) {
+            logList.addEventListener('click', (event) => {
+              const btn = event.target.closest('[data-log-delete]');
+              if (!btn) return;
+              const id = btn.dataset.logDelete;
+              const logs = readJSON(KEYS.logs, []).filter((log) => log.id !== id);
+              writeJSON(KEYS.logs, logs);
+              renderAll();
+            });
+          }
+
+          const chips = $('logChips');
+          if (chips) {
+            chips.addEventListener('click', (event) => {
+              const btn = event.target.closest('[data-log-filter]');
+              if (!btn) return;
+              logFilter = btn.dataset.logFilter;
+              renderAll();
+            });
+          }
+
+          document.addEventListener('click', (event) => {
+            const btn = event.target.closest('[data-start-cycle]');
+            if (!btn) return;
+            const directionId = window.localStorage.getItem(KEYS.planDirection);
+            if (!directionId) {
+              alert('先在主站选择一个方向，再开始 90 天周期。');
+              return;
+            }
+            writeJSON(KEYS.planMeta, { directionId, startedAt: Date.now() });
+            renderAll();
+          });
+
+          const exportBtn = $('exportBtn');
+          if (exportBtn) exportBtn.addEventListener('click', exportMarkdown);
+          const copyBtn = $('copyStateBtn');
+          if (copyBtn) copyBtn.addEventListener('click', copyState);
+
+          const importInput = $('importStateInput');
+          if (importInput) {
+            importInput.addEventListener('change', (event) => {
+              const file = event.target.files && event.target.files[0];
+              importState(file);
+              event.target.value = '';
+            });
+          }
+
+          const clearBtn = $('clearLogsBtn');
+          if (clearBtn) {
+            clearBtn.addEventListener('click', () => {
+              if (!window.confirm('确定清空全部实验记录？此操作不可撤销。')) return;
+              writeJSON(KEYS.logs, []);
+              renderAll();
+            });
+          }
+        }
+
+        function init() {
+          const dateInput = $('logDate');
+          if (dateInput) dateInput.value = new Date().toISOString().slice(0, 10);
+          if (!HQ) {
+            const missing = document.createElement('div');
+            missing.className = 'data-missing is-visible';
+            missing.innerHTML = 'HQ 数据未加载：请运行 <code>npm run data:hq</code> 后刷新页面。';
+            document.querySelector('.hero')?.appendChild(missing);
+          }
+          bindEvents();
+          renderAll();
+        }
+
+        init();
+      })();
+    </script>
+  </body>
+</html>
